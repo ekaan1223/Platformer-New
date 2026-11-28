@@ -24,6 +24,10 @@ public class WeaponHitbox : MonoBehaviour // MonoBehaviour = a script Unity can 
     [Tooltip("ON = this weapon only hurts the player (use it for enemy weapons, so enemies don't hurt each other).")]
     public bool onlyHitPlayer = false;
 
+    // How much bigger the hurting box is than the BoxCollider (1 = same size). PlayerSwordAttack sets it for the
+    // player's sword (Hitbox Scale), enemy weapons keep 1.
+    [System.NonSerialized] public float SizeMultiplier = 1f;
+
     private BoxCollider box;                // the hurting part of the weapon (found in Awake)
     private bool isSwinging;                // true between StartSwing and StopSwing
     private Transform owner;                // who holds the weapon. Never hurt by their own weapon
@@ -70,7 +74,7 @@ public class WeaponHitbox : MonoBehaviour // MonoBehaviour = a script Unity can 
     {
         // The box in world space: its middle, half of its size (scaled like the weapon) and its rotation.
         Vector3 center = transform.TransformPoint(box.center);
-        Vector3 halfSize = Vector3.Scale(box.size, transform.lossyScale) * 0.5f;
+        Vector3 halfSize = Vector3.Scale(box.size, transform.lossyScale) * (0.5f * SizeMultiplier);
         halfSize = new Vector3(Mathf.Abs(halfSize.x), Mathf.Abs(halfSize.y), Mathf.Abs(halfSize.z)); // a negative scale must not make the box inside-out
 
         // Every solid collider inside the box. Triggers (like an enemy's head zone) are skipped.

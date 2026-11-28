@@ -16,7 +16,7 @@ using UnityEngine.InputSystem;    // gives us access to the new Input System (In
 //   - PlayerSwordAttack -> TryConsumeAttackPress, BeginAttack, EndAttack, ClearAttackPress, IsGrounded
 //   - PlayerStomp       -> Launch (the bounce), jumpHeight, VerticalVelocity, the Landed event (added automatically in Awake)
 //   - JumpPad           -> Launch, TryConsumeJumpPress, JumpHeld, VerticalVelocity, HorizontalVelocity, gravity
-//   - BossController    -> Teleport
+//   - BossRoundFight    -> Teleport, Launch
 //   - Ladder            -> StartClimbing, StopClimbing
 //   - Damageable (Inspector events) -> PlayHit, Die
 // So there is exactly ONE place that owns the speed and ONE place that decides the animation.
@@ -976,7 +976,7 @@ public class PlayerController : MonoBehaviour   // MonoBehaviour = a script Unit
         IsDead = true; // ReadMoveInput, Update, Rotate, ChooseAnimation and the public functions all check this
     }
 
-    // Instantly moves the player and clears its speed. Called by BossController (arena / respawn).
+    // Instantly moves the player and clears its speed. Called by BossRoundFight (round start / after falling).
     public void Teleport(Vector3 position, Quaternion rotation)
     {
         // A CharacterController puts the player back where IT thinks it is, so it has to be off while we move.
@@ -990,6 +990,14 @@ public class PlayerController : MonoBehaviour   // MonoBehaviour = a script Unit
         isOnEdge = false;                  // don't carry an edge push over to the new place
         edgePushVelocity = Vector3.zero;
         isLedgeLifting = false;            // ...or a ledge lift
+
+        // A teleport is a fresh start: give back the jumps and dashes, so a respawn never leaves the player
+        // unable to jump (they may have used them all while falling).
+        groundJumpAvailable = true;
+        airJumpsUsed = 0;
+        airDashesUsed = 0;
+        jumpCutAvailable = false;
+        lastLaunchTime = float.NegativeInfinity; // ground snapping works right away again
     }
 
     // =====================================================================================

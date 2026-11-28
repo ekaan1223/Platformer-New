@@ -31,6 +31,9 @@ public class PlayerSwordAttack : MonoBehaviour // MonoBehaviour = a script Unity
     [SerializeField, Min(0f)] private float damage = 1f; // damage of one hit (copied onto the weapon in Awake)
     [Tooltip("What the old ball can hit. Do NOT include the Player layer. (Not used when a Weapon is set.)")]
     [SerializeField] private LayerMask hitMask = ~0;
+    [Tooltip("Makes the hitbox bigger (or smaller) without touching the sword: 1 = the sword's own box, 1.3 = 30% bigger. " +
+             "Also used for the old ball.")]
+    [SerializeField, Min(0.1f)] private float hitboxScale = 1.3f;
 
     [Header("Old hitbox ball (only used when Weapon is empty; local space, origin at feet)")]
     [SerializeField] private Vector3 hitboxLocalOffset = new Vector3(0f, 0.2f, 0.3f);
@@ -91,7 +94,11 @@ public class PlayerSwordAttack : MonoBehaviour // MonoBehaviour = a script Unity
             return;
         }
 
-        if (weapon != null) weapon.damage = damage; // the sword hurts as much as set here
+        if (weapon != null)
+        {
+            weapon.damage = damage;              // the sword hurts as much as set here
+            weapon.SizeMultiplier = hitboxScale; // and its box is this much bigger
+        }
     }
 
     // OnDisable runs when the script is switched off or destroyed.
@@ -188,7 +195,7 @@ public class PlayerSwordAttack : MonoBehaviour // MonoBehaviour = a script Unity
     {
         Vector3 center = transform.TransformPoint(hitboxLocalOffset);
         // "NonAlloc" fills our ready-made list instead of making a new one every frame. count = how many it found.
-        int count = Physics.OverlapSphereNonAlloc(center, hitboxRadiusMeters, touchingBuffer, hitMask, QueryTriggerInteraction.Ignore);
+        int count = Physics.OverlapSphereNonAlloc(center, hitboxRadiusMeters * hitboxScale, touchingBuffer, hitMask, QueryTriggerInteraction.Ignore);
 
         for (int i = 0; i < count; i++)
         {
@@ -216,6 +223,6 @@ public class PlayerSwordAttack : MonoBehaviour // MonoBehaviour = a script Unity
         if (weapon != null) return;
         Gizmos.color = new Color(1f, 0.9f, 0f, 0.6f);          // yellow: not hurting
         if (phase == AttackPhase.Active) Gizmos.color = Color.red; // red: the blade can hurt right now
-        Gizmos.DrawWireSphere(transform.TransformPoint(hitboxLocalOffset), hitboxRadiusMeters);
+        Gizmos.DrawWireSphere(transform.TransformPoint(hitboxLocalOffset), hitboxRadiusMeters * hitboxScale);
     }
 }

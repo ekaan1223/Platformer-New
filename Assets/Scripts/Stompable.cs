@@ -3,7 +3,7 @@ using UnityEngine; // gives us access to Unity classes (MonoBehaviour, BoxCollid
 // STOMPABLE
 // Everything about being stomped lives here. Put it on anything the player should be able to stomp
 // (the Enemy prefab has one; remove it to make an enemy that can't be stomped).
-//   - The boss has one too, but BossController switches it OFF except during the finale.
+//   - The boss of the platform fight has one too, so a stomp on its head counts as a hit (BossHitTarget).
 // HEAD ZONE: in Awake it builds an invisible trigger box on top of the body, a bit WIDER than the body and reaching
 // a bit above and below the top. Falling into that box counts as a stomp, even if you only clip the edge of the head.
 // Bigger box = more forgiving. Select the enemy in the Scene view to see it (orange box).

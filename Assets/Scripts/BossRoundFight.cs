@@ -1,0 +1,550 @@
+using System.Collections;          // gives us IEnumerator, for coroutines (code that runs over several frames)
+using System.Collections.Generic;  // gives us List
+using Unity.Cinemachine;           // gives us CinemachineCamera / CinemachineCore, so the camera follows a teleport smoothly
+using UnityEngine;                 // gives us access to Unity classes (MonoBehaviour, Transform, Vector3, etc.)
+using UnityEngine.Events;          // gives us UnityEvent (the event lists you can fill in the Inspector)
+using UnityEngine.SceneManagement; // gives us SceneManager, for the scene name and loading the next scene
+
+// BOSS ROUND FIGHT
+// Runs the boss fight of the "Boss Level" scene (the level after Level 3). There are no memories in this level.
+//
+// The fight:
+//   1. INTRO   : BossIntro plays a short camera scene of the boss (skipped when the player retries after dying).
+//   2. ROUND   : the boss raises platforms out of the ground, one after another, along this round's path.
+//                The path leads to the boss (flat or climbing, see BossPlatformPath).
+//   3. HIT     : the player reaches the boss and hits it (sword or stomp, through BossHitTarget).
+//   4. KNOCKBACK: the boss throws the player in a big arc back to the start, the platforms sink, and the NEXT
+//                round starts there. It is harder:
+//                faster platforms, platforms that sink again after a while, a longer / higher path, enemies...
+//   5. After the hit in the LAST round the boss is defeated (event + optional next scene).
+//
+// Falling off the path does not kill the player: they go back to the start of the round and the round restarts.
+// Dying (enemies) reloads the scene, but the fight continues from the round the player was in (a checkpoint).
+//
+// All numbers of a round are set in the "Rounds" list below, so you can tune the fight without touching code.
+
+public class BossRoundFight : MonoBehaviour // MonoBehaviour = a script Unity can put on an object and call every frame
+{
+    // Everything about ONE round. [System.Serializable] lets Unity show it as a foldout in the Inspector.
+    [System.Serializable]
+    public class BossRound
+    {
+        [Tooltip("Just a name to find the round in the list (e.g. Round 1 - easy).")]
+        public string label = "Round";
+
+        [Header("Places")]
+        [Tooltip("The spots where the platforms rise this round (a BossPlatformPath object with children).")]
+        public BossPlatformPath path;
+        [Tooltip("Where the player starts this round (and goes back to after falling). Empty = where they are.")]
+        public Transform playerStartPoint;
+        [Tooltip("Optional. The boss moves here when the round starts (e.g. higher every round). Empty = stays.")]
+        public Transform bossPoint;
+
+        [Header("Platforms (smaller numbers = harder)")]
+        [Tooltip("Seconds between one platform rising and the next one.")]
+        [Min(0f)] public float secondsBetweenPlatforms = 1f;
+        [Tooltip("Seconds the warning marker shows before a platform rises.")]
+        [Min(0f)] public float warningSeconds = 0.6f;
+        [Tooltip("Seconds a platform needs to come up out of the ground (and to sink back).")]
+        [Min(0.05f)] public float riseSeconds = 0.5f;
+        [Tooltip("0 = platforms stay up until the round ends. More than 0 = each platform sinks again after this many " +
+                 "seconds and the path keeps rising again from the start (a death run: don't stop!).")]
+        [Min(0f)] public float platformLifetimeSeconds = 0f;
+        [Tooltip("Only with a lifetime: the pause before the path starts rising again from the first platform.")]
+        [Min(0f)] public float pauseBeforeRepeatSeconds = 1f;
+
+        [Header("Enemies (optional)")]
+        [Tooltip("Enemy prefabs (EnemyAI + Damageable). One is picked at random for each enemy.")]
+        public GameObject[] enemyPrefabs;
+        [Tooltip("How many enemies appear on the path platforms after the path has risen.")]
+        [Min(0)] public int enemyCount = 0;
+
+        [Header("Knockback after the hit")]
+        [Tooltip("How high the throw arc goes above its higher end (meters). The player always lands on the next round's start point.")]
+        [Min(0f)] public float knockbackHeight = 3f;
+        [Tooltip("How long the player is in the air during the throw (seconds).")]
+        [Min(0.2f)] public float knockbackFlightSeconds = 1.2f;
+
+        [Header("Events (music / lights / sound for this round)")]
+        public UnityEvent onRoundStarted;
+    }
+
+    // The steps of the fight. "enum" = a list of named choices.
+    private enum FightState { Waiting, Intro, Fighting, Knockback, Defeated }
+
+    [Header("References")]
+    [Tooltip("The boss object (it is moved to each round's Boss Point and turns to face the player).")]
+    [SerializeField] private Transform boss;
+    [Tooltip("Optional. The boss's Animator, for the hit / defeat triggers below.")]
+    [SerializeField] private Animator bossAnimator;
+    [Tooltip("Optional. The intro played before the first round.")]
+    [SerializeField] private BossIntro intro;
+    [Tooltip("ON = the intro plays before the first round. OFF = the fight starts right away (intro switched off for now).")]
+    [SerializeField] private bool playIntro = false;
+    [Tooltip("The platform prefab (it needs a RisingPlatform component and a solid collider).")]
+    [SerializeField] private RisingPlatform platformPrefab;
+
+    [Header("Rounds (in order, each one harder)")]
+    [SerializeField] private BossRound[] rounds;
+
+    [Header("Fight")]
+    [Tooltip("Seconds to wait after the intro (or after the scene loads) before the first round starts.")]
+    [SerializeField, Min(0f)] private float startDelaySeconds = 0.5f;
+    [Tooltip("How far under the ground a platform starts before it rises (meters).")]
+    [SerializeField, Min(0.1f)] private float riseDepth = 3f;
+    [Tooltip("If the player falls this far below their round start point, the round restarts.")]
+    [SerializeField, Min(0.5f)] private float fallDepth = 5f;
+    [Tooltip("Seconds to wait after the player LANDS from the boss's throw, before the next round's platforms start.")]
+    [SerializeField, Min(0f)] private float knockbackSeconds = 0.5f;
+    [Tooltip("ON = the boss always turns to look at the player.")]
+    [SerializeField] private bool bossFacesPlayer = true;
+    [SerializeField, Min(0f)] private float bossTurnDegreesPerSecond = 120f;
+
+    [Header("Boss animation triggers (empty = none)")]
+    [SerializeField] private string hitTrigger = "Hit";
+    [SerializeField] private string defeatTrigger = "Defeat";
+
+    [Header("After the boss is defeated")]
+    [Tooltip("Scene to load after the boss is defeated (e.g. an ending). Empty = stay. It must be in the Build Profiles scene list.")]
+    [SerializeField] private string nextSceneName = "";
+    [SerializeField, Min(0f)] private float nextSceneDelaySeconds = 3f;
+
+    [Header("Events (hook UI / sound / effects here)")]
+    [Tooltip("Fires every time the boss is hit and throws the player back.")]
+    [SerializeField] private UnityEvent onBossHit;
+    [Tooltip("Fires once, when the last round is won.")]
+    [SerializeField] private UnityEvent onDefeated;
+
+    // CHECKPOINT: "static" values live outside the scene, so they survive the reload after the player dies.
+    private static string checkpointScene = ""; // the scene the checkpoint belongs to
+    private static int checkpointRound;         // the round to continue from
+
+    private RisingPlatform[] platforms;                         // one platform per path spot, made once (the "pool")
+    private List<GameObject> spawnedEnemies = new List<GameObject>(); // enemies of the current round
+    private PlayerController player;                            // the scene's player (found in Start)
+    private CharacterController playerBody;                     // the player's body, switched off during the throw (found in Start)
+    private List<Transform> cameraTargets = new List<Transform>(); // what the cameras follow on the player (found in Start)
+    private Coroutine pathRoutine;                              // the running "raise the path" coroutine (null = none)
+
+    private FightState state = FightState.Waiting;
+    private int roundIndex;              // the round being fought now
+    private bool playerDied;             // true once the player died in this scene (so the checkpoint is kept)
+
+    // Static values could survive into the next Play session in the Editor. Clear them when Play starts.
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ClearCheckpointOnPlay()
+    {
+        checkpointScene = "";
+        checkpointRound = 0;
+    }
+
+    // ---- Setup ----------------------------------------------------------------
+
+    // Start runs once, after every Awake (so the player has set PlayerController.Current by now).
+    private void Start()
+    {
+        if (rounds == null || rounds.Length == 0 || platformPrefab == null)
+        {
+            Debug.LogError(name + ": add at least one Round and a Platform Prefab.", this);
+            enabled = false; // nothing to run
+            return;
+        }
+
+        player = PlayerController.Current;
+        if (player == null) Debug.LogWarning(name + ": can't find the player. Is the Player prefab in this scene?", this);
+        else
+        {
+            playerBody = player.GetComponent<CharacterController>();
+            FindCameraTargets();
+        }
+
+        CreatePlatforms();
+
+        // Retrying after dying in this same scene: continue from the saved round and skip the intro.
+        string sceneName = SceneManager.GetActiveScene().name;
+        int firstRound = 0;
+        bool showIntro = playIntro; // the Inspector switch above decides first
+        if (checkpointScene == sceneName && checkpointRound > 0 && checkpointRound < rounds.Length)
+        {
+            firstRound = checkpointRound;
+            showIntro = false;      // a retry after dying never shows the intro again
+        }
+
+        StartCoroutine(BeginFight(firstRound, showIntro));
+    }
+
+    // Makes all platforms ONCE (as many as the longest path needs), switched off. Rounds reuse them,
+    // so nothing is created or destroyed during the fight (no stutter from Instantiate / garbage).
+    private void CreatePlatforms()
+    {
+        int needed = 0;
+        for (int i = 0; i < rounds.Length; i++)
+        {
+            if (rounds[i].path != null && rounds[i].path.Count > needed) needed = rounds[i].path.Count;
+        }
+
+        platforms = new RisingPlatform[needed];
+        for (int i = 0; i < needed; i++)
+        {
+            platforms[i] = Instantiate(platformPrefab, transform); // children of this object, to keep the Hierarchy tidy
+            platforms[i].name = "Boss Platform " + (i + 1);
+            platforms[i].Hide();
+        }
+    }
+
+    // Plays the intro (if wanted), waits a moment, then starts the first round.
+    private IEnumerator BeginFight(int firstRound, bool playIntro)
+    {
+        if (playIntro && intro != null)
+        {
+            state = FightState.Intro;
+            yield return StartCoroutine(intro.Play(player)); // wait until the intro is over
+        }
+
+        yield return new WaitForSeconds(startDelaySeconds);
+        StartRound(firstRound, firstRound > 0); // the first round starts where the player already stands (no teleport);
+                                                // a retry from a later round puts them at that round's start
+    }
+
+    // ---- Every frame ----------------------------------------------------------
+
+    // Update runs every frame: remember if the player died, turn the boss, and check for falling.
+    private void Update()
+    {
+        if (player == null) return;
+
+        if (player.IsDead) playerDied = true;
+
+        if (bossFacesPlayer && boss != null && state != FightState.Defeated) TurnBossTowardsPlayer();
+
+        // Fell off the path during a round: back to the start of the round.
+        if (state == FightState.Fighting && !player.IsDead && player.transform.position.y < FallLimitY())
+        {
+            RestartRound();
+        }
+    }
+
+    // The height under which the player counts as "fallen" this round.
+    private float FallLimitY()
+    {
+        Transform start = rounds[roundIndex].playerStartPoint;
+        if (start != null) return start.position.y - fallDepth;
+        return boss.position.y - fallDepth - 10f; // no start point: a generous limit under the boss
+    }
+
+    // Turns the boss a little toward the player (only around the up axis, so it never tips over).
+    private void TurnBossTowardsPlayer()
+    {
+        Vector3 toPlayer = player.transform.position - boss.position;
+        toPlayer.y = 0f;
+        if (toPlayer.sqrMagnitude < 0.0001f) return; // standing on the same spot: no direction
+
+        Quaternion target = Quaternion.LookRotation(toPlayer, Vector3.up);
+        boss.rotation = Quaternion.RotateTowards(boss.rotation, target, bossTurnDegreesPerSecond * Time.deltaTime);
+    }
+
+    // ---- Rounds ---------------------------------------------------------------
+
+    // Starts round 'index': resets the platforms, places the boss (and the player if 'movePlayer'), and raises the path.
+    private void StartRound(int index, bool movePlayer)
+    {
+        roundIndex = index;
+        BossRound round = rounds[index];
+
+        // Save the checkpoint, so dying continues from this round.
+        checkpointScene = SceneManager.GetActiveScene().name;
+        checkpointRound = index;
+
+        ResetRoundObjects();
+        if (movePlayer) PlacePlayerAtStart(round);
+        if (round.bossPoint != null && boss != null) boss.SetPositionAndRotation(round.bossPoint.position, round.bossPoint.rotation);
+
+        if (Application.isEditor) Debug.Log(name + ": " + round.label + " (" + (index + 1) + "/" + rounds.Length + ") started.", this);
+        if (round.onRoundStarted != null) round.onRoundStarted.Invoke();
+
+        state = FightState.Fighting;
+        pathRoutine = StartCoroutine(RaisePath(round));
+    }
+
+    // The player fell: same round again from the start.
+    private void RestartRound()
+    {
+        BossRound round = rounds[roundIndex];
+        ResetRoundObjects();
+        PlacePlayerAtStart(round);
+        pathRoutine = StartCoroutine(RaisePath(round));
+    }
+
+    // Stops the path, hides every platform at once and removes this round's enemies.
+    private void ResetRoundObjects()
+    {
+        if (pathRoutine != null) StopCoroutine(pathRoutine);
+        pathRoutine = null;
+
+        for (int i = 0; i < platforms.Length; i++)
+        {
+            platforms[i].Hide();
+        }
+
+        ClearEnemies();
+    }
+
+    // Moves the player to the round's start point (if it has one).
+    private void PlacePlayerAtStart(BossRound round)
+    {
+        if (player == null || round.playerStartPoint == null) return;
+        TeleportPlayer(round.playerStartPoint.position, round.playerStartPoint.rotation);
+    }
+
+    // Moves the player instantly AND tells the cameras, so they jump along instead of swinging across the level.
+    // (PlayerController.Teleport also gives back the jumps and dashes.)
+    private void TeleportPlayer(Vector3 position, Quaternion rotation)
+    {
+        Vector3 delta = position - player.transform.position; // how far the player moves
+        player.Teleport(position, rotation);
+
+        for (int i = 0; i < cameraTargets.Count; i++)
+        {
+            CinemachineCore.OnTargetObjectWarped(cameraTargets[i], delta); // "this target jumped by delta": the camera jumps with it
+        }
+    }
+
+    // Finds the objects on the player that the Cinemachine cameras follow or look at (once, in Start).
+    private void FindCameraTargets()
+    {
+        CinemachineCamera[] cameras = FindObjectsByType<CinemachineCamera>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+        for (int i = 0; i < cameras.Length; i++)
+        {
+            AddCameraTarget(cameras[i].Follow);
+            AddCameraTarget(cameras[i].LookAt);
+        }
+    }
+
+    // Adds a camera target to the list if it is the player (or part of it) and not already in the list.
+    private void AddCameraTarget(Transform target)
+    {
+        if (target == null || !target.IsChildOf(player.transform)) return;
+        if (!cameraTargets.Contains(target)) cameraTargets.Add(target);
+    }
+
+    // Raises the platforms of the path one after another. With a lifetime it keeps repeating (death run).
+    private IEnumerator RaisePath(BossRound round)
+    {
+        if (round.path == null || round.path.Count == 0)
+        {
+            Debug.LogWarning(name + ": " + round.label + " has no path (or the path has no children).", this);
+            yield break;
+        }
+
+        int count = round.path.Count;
+        bool enemiesSpawned = false;
+
+        while (true) // stops when the coroutine is stopped (hit, fall, defeat)
+        {
+            for (int i = 0; i < count; i++)
+            {
+                RisingPlatform platform = platforms[i];
+                if (!platform.IsInUse) // still up from the last pass? leave it
+                {
+                    platform.Rise(round.path.GetPoint(i), round.path.GetRotation(i), riseDepth,
+                                  round.warningSeconds, round.riseSeconds, round.platformLifetimeSeconds);
+                }
+
+                if (round.secondsBetweenPlatforms > 0f) yield return new WaitForSeconds(round.secondsBetweenPlatforms);
+            }
+
+            // The whole path is coming up: put the enemies on it (once per round try).
+            if (!enemiesSpawned)
+            {
+                enemiesSpawned = true;
+                yield return new WaitForSeconds(round.warningSeconds + round.riseSeconds); // wait until the last platform is up
+                SpawnEnemies(round);
+            }
+
+            if (round.platformLifetimeSeconds <= 0f) yield break; // platforms stay up: nothing more to do
+            yield return new WaitForSeconds(round.pauseBeforeRepeatSeconds);
+        }
+    }
+
+    // ---- Enemies --------------------------------------------------------------
+
+    // Puts this round's enemies on random path platforms (never on the first one, where the player begins).
+    private void SpawnEnemies(BossRound round)
+    {
+        if (round.enemyCount <= 0 || round.enemyPrefabs == null || round.enemyPrefabs.Length == 0) return;
+
+        int count = round.path.Count;
+        for (int i = 0; i < round.enemyCount; i++)
+        {
+            GameObject prefab = round.enemyPrefabs[Random.Range(0, round.enemyPrefabs.Length)];
+            if (prefab == null) continue;
+
+            int spot = 0;
+            if (count > 1) spot = Random.Range(1, count); // 1..count-1, so the first platform stays free
+            Vector3 position = round.path.GetPoint(spot) + Vector3.up * 0.05f; // a tiny lift so it doesn't start inside the platform
+
+            Quaternion rotation = Quaternion.identity;
+            if (player != null)
+            {
+                Vector3 toPlayer = player.transform.position - position;
+                toPlayer.y = 0f;
+                if (toPlayer.sqrMagnitude > 0.0001f) rotation = Quaternion.LookRotation(toPlayer, Vector3.up); // look at the player
+            }
+
+            spawnedEnemies.Add(Instantiate(prefab, position, rotation));
+        }
+    }
+
+    // Removes every enemy of this round (dead ones are already null).
+    private void ClearEnemies()
+    {
+        for (int i = 0; i < spawnedEnemies.Count; i++)
+        {
+            if (spawnedEnemies[i] != null) Destroy(spawnedEnemies[i]);
+        }
+        spawnedEnemies.Clear();
+    }
+
+    // ---- The hit ----------------------------------------------------------------
+
+    // Called by BossHitTarget when the player hits the boss. Returns true if the hit counted.
+    public bool OnBossHit()
+    {
+        if (state != FightState.Fighting) return false; // intro, between rounds or already defeated: ignore
+
+        state = FightState.Knockback;
+        StartCoroutine(HitSequence());
+        return true;
+    }
+
+    // The boss throws the player back, the path sinks, then the next round starts (or the boss is defeated).
+    private IEnumerator HitSequence()
+    {
+        if (pathRoutine != null) StopCoroutine(pathRoutine);
+        pathRoutine = null;
+
+        BossRound round = rounds[roundIndex];
+        bool lastRound = roundIndex >= rounds.Length - 1;
+
+        if (bossAnimator != null && !string.IsNullOrEmpty(hitTrigger) && !lastRound) bossAnimator.SetTrigger(hitTrigger);
+        if (onBossHit != null) onBossHit.Invoke();
+
+        if (lastRound)
+        {
+            Defeat();
+            yield break;
+        }
+
+        // The path sinks back into the ground (the next round raises a new one).
+        for (int i = 0; i < platforms.Length; i++)
+        {
+            platforms[i].Sink();
+        }
+        ClearEnemies();
+
+        // Throw: the player flies in a big arc and lands on the next round's start point.
+        BossRound nextRound = rounds[roundIndex + 1];
+        if (player != null)
+        {
+            Transform landing = nextRound.playerStartPoint;
+            if (landing == null) landing = round.playerStartPoint; // the next round has no start point: use this round's
+            if (landing != null) yield return StartCoroutine(ThrowPlayer(landing.position, landing.rotation, round));
+        }
+
+        yield return new WaitForSeconds(knockbackSeconds);
+        StartRound(roundIndex + 1, false); // the throw already put the player at the start
+    }
+
+    // Moves the player along a curved path ("arc") from where they are to 'target' in the round's flight time.
+    // The player's controls and body are off during the flight, so nothing can stop the throw halfway
+    // (no walls, no air braking). At the end the player is placed exactly on the target and gets control back.
+    private IEnumerator ThrowPlayer(Vector3 target, Quaternion rotation, BossRound round)
+    {
+        player.PlayHit();                                   // the hit animation plays while flying
+        player.enabled = false;                             // no input during the throw
+        if (playerBody != null) playerBody.enabled = false; // a switched-off CharacterController lets us move the transform freely
+
+        Vector3 start = player.transform.position;
+        float peakHeight = Mathf.Max(start.y, target.y) + round.knockbackHeight; // the top of the arc
+        float middleBase = (start.y + target.y) * 0.5f;                           // the straight line's height in the middle
+        float flight = round.knockbackFlightSeconds;
+        float elapsed = 0f;
+
+        while (elapsed < flight)
+        {
+            elapsed += Time.deltaTime;
+            float t = Mathf.Clamp01(elapsed / flight); // 0 = start, 1 = landed
+
+            // Sideways: straight from start to target. Up/down: the straight line plus a "hill"
+            // that is 0 at both ends and reaches the peak in the middle (a parabola).
+            Vector3 position = Vector3.Lerp(start, target, t);
+            float hill = 4f * t * (1f - t);
+            position.y += hill * (peakHeight - middleBase);
+
+            player.transform.position = position;
+            yield return null; // wait one frame
+        }
+
+        if (playerBody != null) playerBody.enabled = true;
+        player.enabled = true;
+        player.Teleport(target, rotation); // exact landing spot, speeds cleared, jumps refilled
+    }
+
+    // ---- Defeat ---------------------------------------------------------------
+
+    // The last round was won: stop everything, clear the checkpoint, fire the event and load the next scene.
+    private void Defeat()
+    {
+        state = FightState.Defeated;
+        checkpointScene = ""; // a new visit to the boss level starts from the intro again
+        checkpointRound = 0;
+
+        ClearEnemies();
+        if (bossAnimator != null && !string.IsNullOrEmpty(defeatTrigger)) bossAnimator.SetTrigger(defeatTrigger);
+        if (Application.isEditor) Debug.Log(name + ": boss defeated!", this);
+        if (onDefeated != null) onDefeated.Invoke();
+
+        if (!string.IsNullOrEmpty(nextSceneName)) StartCoroutine(LoadNextScene());
+    }
+
+    // Waits a moment, then loads the scene after the boss.
+    private IEnumerator LoadNextScene()
+    {
+        yield return new WaitForSecondsRealtime(nextSceneDelaySeconds); // "Realtime" still counts if the game is frozen
+        GamePause.ResetAll();                                          // the next scene must not start frozen
+        SceneManager.LoadScene(nextSceneName);
+    }
+
+    // OnDestroy runs when the scene closes. If the player did NOT die (they quit to the menu, pressed restart,
+    // or went on to the next level), forget the checkpoint so the next visit starts with the intro.
+    private void OnDestroy()
+    {
+        if (!playerDied)
+        {
+            checkpointScene = "";
+            checkpointRound = 0;
+        }
+    }
+
+    // Scene view (select this object): yellow = player start points, red = boss points, one per round.
+    private void OnDrawGizmosSelected()
+    {
+        if (rounds == null) return;
+
+        for (int i = 0; i < rounds.Length; i++)
+        {
+            if (rounds[i] == null) continue;
+
+            if (rounds[i].playerStartPoint != null)
+            {
+                Gizmos.color = Color.yellow;
+                Gizmos.DrawWireSphere(rounds[i].playerStartPoint.position, 0.3f);
+            }
+            if (rounds[i].bossPoint != null)
+            {
+                Gizmos.color = Color.red;
+                Gizmos.DrawWireSphere(rounds[i].bossPoint.position, 0.5f);
+            }
+        }
+    }
+}
