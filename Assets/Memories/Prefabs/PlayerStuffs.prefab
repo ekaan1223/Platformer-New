@@ -332,10 +332,6 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 8300000, guid: 3085033eb809448c1aa04c41f2b036ae, type: 3}
     - target: {fileID: 473149653689628695, guid: 97b99bcb0e1751b48a99689cd434f20e, type: 3}
-      propertyPath: turnSpeed
-      value: 360
-      objectReference: {fileID: 0}
-    - target: {fileID: 473149653689628695, guid: 97b99bcb0e1751b48a99689cd434f20e, type: 3}
       propertyPath: walkSound
       value: 
       objectReference: {fileID: 8300000, guid: 38025832fbb2254429dd042621e613bc, type: 3}
@@ -438,14 +434,6 @@ PrefabInstance:
     - target: {fileID: 5389613121587529564, guid: 97b99bcb0e1751b48a99689cd434f20e, type: 3}
       propertyPath: totalAttackSeconds
       value: 0.8
-      objectReference: {fileID: 0}
-    - target: {fileID: 6807564297756252910, guid: 97b99bcb0e1751b48a99689cd434f20e, type: 3}
-      propertyPath: Damping.x
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6807564297756252910, guid: 97b99bcb0e1751b48a99689cd434f20e, type: 3}
-      propertyPath: Damping.y
-      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8236712207290819842, guid: 97b99bcb0e1751b48a99689cd434f20e, type: 3}
       propertyPath: m_Name

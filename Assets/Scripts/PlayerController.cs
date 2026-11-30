@@ -63,7 +63,8 @@ public class PlayerController : MonoBehaviour   // MonoBehaviour = a script Unit
 
     [Header("Rotation")]
     public bool faceCameraDirection = true; // ON = while walking, face where the camera looks (S walks backwards). OFF = turn toward the walking direction
-    public float turnSpeed = 720f;          // how fast the player turns (degrees per second)
+    public float turnSpeed = 720f;          // how fast the player turns at most (degrees per second)
+    public float turnSmoothSeconds = 0.1f;  // softens turning: bigger = smoother, lazier turns. 0 = turn at a fixed speed (the old, sharp feel)
     public float bodyTurnAngle = 35f;       // camera-facing mode: walking diagonally (W+D, W+A, S+D, S+A) turns the model this many degrees toward the walking side. 0 = off
 
     [Header("Jump")]
@@ -612,7 +613,16 @@ public class PlayerController : MonoBehaviour   // MonoBehaviour = a script Unit
         if (lookDirection.sqrMagnitude < 0.0001f) return; // no direction (standing still): keep the current rotation
 
         Quaternion target = Quaternion.LookRotation(lookDirection.normalized, Vector3.up); // the rotation that faces lookDirection
-        transform.rotation = Quaternion.RotateTowards(transform.rotation, target, turnSpeed * deltaTime); // turn toward it, at most turnSpeed degrees per second
+
+        // Soft turn: each frame cover a part of the remaining angle (fast at first, gently easing in at the end),
+        // instead of turning at one fixed speed and stopping dead. turnSmoothSeconds = 0 switches this off.
+        Quaternion wanted = target;
+        if (turnSmoothSeconds > 0f && !IsDashing)
+        {
+            float ease = 1f - Mathf.Exp(-deltaTime / turnSmoothSeconds); // same feel at any frame rate
+            wanted = Quaternion.Slerp(transform.rotation, target, ease);
+        }
+        transform.rotation = Quaternion.RotateTowards(transform.rotation, wanted, turnSpeed * deltaTime); // but never faster than turnSpeed degrees per second
     }
 
     // =====================================================================================
@@ -874,6 +884,13 @@ public class PlayerController : MonoBehaviour   // MonoBehaviour = a script Unit
     // =====================================================================================
 
     // Uses up a recent jump press. JumpPad calls this so the press bounces off the pad instead of doing a normal jump.
+    // How many double jumps were used since the player last stood on the ground (0 = still on the first jump).
+    // CameraHeightFollow reads it, so the camera can follow the first jump a bit more than the double jump.
+    public int AirJumpsUsed
+    {
+        get { return airJumpsUsed; }
+    }
+
     public bool TryConsumeJumpPress(float bufferSeconds)
     {
         if (!IsPressRecent(jumpPressedTime, bufferSeconds)) return false; // no recent press

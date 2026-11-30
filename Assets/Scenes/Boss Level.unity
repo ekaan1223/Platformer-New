@@ -300,6 +300,12 @@ MonoBehaviour:
   startDelaySeconds: 0.5
   riseDepth: 3
   fallDepth: 5
+  fallDamage: 1
+  fader: {fileID: 0}
+  fallFadeDarkness: 1
+  fallFadeOutSeconds: 0.4
+  fallFadeHoldSeconds: 0.15
+  fallFadeInSeconds: 0.6
   knockbackSeconds: 1.2
   bossFacesPlayer: 1
   bossTurnDegreesPerSecond: 120
@@ -1502,10 +1508,6 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 8300000, guid: 3085033eb809448c1aa04c41f2b036ae, type: 3}
     - target: {fileID: 473149653689628695, guid: 97b99bcb0e1751b48a99689cd434f20e, type: 3}
-      propertyPath: turnSpeed
-      value: 360
-      objectReference: {fileID: 0}
-    - target: {fileID: 473149653689628695, guid: 97b99bcb0e1751b48a99689cd434f20e, type: 3}
       propertyPath: walkSound
       value: 
       objectReference: {fileID: 8300000, guid: 38025832fbb2254429dd042621e613bc, type: 3}
@@ -1596,14 +1598,6 @@ PrefabInstance:
     - target: {fileID: 5389613121587529564, guid: 97b99bcb0e1751b48a99689cd434f20e, type: 3}
       propertyPath: totalAttackSeconds
       value: 0.8
-      objectReference: {fileID: 0}
-    - target: {fileID: 6807564297756252910, guid: 97b99bcb0e1751b48a99689cd434f20e, type: 3}
-      propertyPath: Damping.x
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6807564297756252910, guid: 97b99bcb0e1751b48a99689cd434f20e, type: 3}
-      propertyPath: Damping.y
-      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

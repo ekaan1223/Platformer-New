@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6045585536886448388}
+  - component: {fileID: 8430379538603803224}
   m_Layer: 0
   m_Name: Camera Target
   m_TagString: Untagged
@@ -31,6 +32,23 @@ Transform:
   m_Children: []
   m_Father: {fileID: 4820686046987058299}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8430379538603803224
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3643650586700984680}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f2579b3e006f6214e83c6870a89e7fd9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraHeightFollow
+  player: {fileID: 0}
+  groundFollowSharpness: 6
+  airRiseAllowance: 2.5
+  airFollowSharpness: 4
+  teleportDistance: 4
 --- !u!1 &8236712207290819842
 GameObject:
   m_ObjectHideFlags: 0
@@ -157,12 +175,13 @@ MonoBehaviour:
     m_Flags: 0
   walkSpeed: 4
   sprintSpeed: 6
-  groundAcceleration: 70
-  groundDeceleration: 110
+  groundAcceleration: 35
+  groundDeceleration: 45
   airAcceleration: 20
   airDeceleration: 25
   faceCameraDirection: 1
-  turnSpeed: 720
+  turnSpeed: 540
+  turnSmoothSeconds: 0.1
   bodyTurnAngle: 35
   jumpHeight: 1.3
   maxAirJumps: 1
@@ -225,6 +244,7 @@ MonoBehaviour:
   hitMask:
     serializedVersion: 2
     m_Bits: 385
+  hitboxScale: 1.3
   hitboxLocalOffset: {x: 0, y: 0.2, z: 0.25}
   hitboxRadiusMeters: 0.25
   windupSeconds: 0.06
@@ -435,7 +455,7 @@ MonoBehaviour:
   TargetOffset: {x: 0, y: 0, z: 0}
   TrackerSettings:
     BindingMode: 4
-    PositionDamping: {x: 1, y: 1, z: 1}
+    PositionDamping: {x: 0.4, y: 0.3, z: 0.4}
     AngularDampingMode: 0
     RotationDamping: {x: 1, y: 1, z: 1}
     QuaternionDamping: 1
@@ -506,7 +526,7 @@ MonoBehaviour:
       Offset: {x: 0, y: 0}
   CenterOnActivate: 1
   TargetOffset: {x: 0, y: 0, z: 0}
-  Damping: {x: 0.5, y: 0.5}
+  Damping: {x: 0, y: 0}
   Lookahead:
     Enabled: 0
     Time: 0
@@ -602,10 +622,12 @@ MonoBehaviour:
   target: {fileID: 6045585536886448388}
   obstacleLayers:
     serializedVersion: 2
-    m_Bits: 439
+    m_Bits: 275
   cameraRadius: 0.2
   minDistance: 0
   returnSpeed: 4
+  pullInSmoothSeconds: 0.05
+  snapInDistance: 0.75
 --- !u!114 &8730154962210438271
 MonoBehaviour:
   m_ObjectHideFlags: 0

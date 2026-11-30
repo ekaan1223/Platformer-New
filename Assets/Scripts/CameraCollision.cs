@@ -23,6 +23,10 @@ public class CameraCollision : CinemachineExtension // a CinemachineExtension is
 
     public float returnSpeed = 4f; // how fast (meters per second) the camera slides back out after a wall is gone
 
+    public float pullInSmoothSeconds = 0.05f; // small hits (less than snapInDistance) are followed smoothly over about this long. 0 = always instant (the old behaviour)
+
+    public float snapInDistance = 0.75f; // a hit that pulls the camera in MORE than this (meters) is followed instantly, so the camera never sits inside a real wall
+
     private float currentDistance = -1f; // the camera distance we used last frame (-1 means "first frame, nothing saved yet")
 
     // Cinemachine calls this function several times every frame, once after each step ("stage") of moving the camera.
@@ -90,7 +94,17 @@ public class CameraCollision : CinemachineExtension // a CinemachineExtension is
         }
         else if (allowedDistance < currentDistance) // a wall came between the camera and the target
         {
-            currentDistance = allowedDistance; // move in IMMEDIATELY so the camera is never inside the wall, even for one frame
+            if (pullInSmoothSeconds <= 0f || currentDistance - allowedDistance > snapInDistance)
+            {
+                currentDistance = allowedDistance; // a big jump (a real wall): move in IMMEDIATELY so the camera is never inside it
+            }
+            else
+            {
+                // A small change (the floor or a ledge edge brushing the ball): move in quickly but smoothly,
+                // so tiny hits don't make the camera pop back and forth (jitter).
+                float ease = 1f - Mathf.Exp(-deltaTime / pullInSmoothSeconds);
+                currentDistance = Mathf.Lerp(currentDistance, allowedDistance, ease);
+            }
         }
         else // the way is clear (or clearer than before)
         {

@@ -6826,7 +6826,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5949776051567980591, guid: 0d554acf16a1a364091375d7f8e31ec1, type: 3}
       propertyPath: groundDeceleration
-      value: 110
+      value: 45
       objectReference: {fileID: 0}
     - target: {fileID: 5949776051567980591, guid: 0d554acf16a1a364091375d7f8e31ec1, type: 3}
       propertyPath: dashCooldownSeconds
