@@ -30,6 +30,9 @@ public class PauseMenu : MonoBehaviour // MonoBehaviour = a script Unity can put
     public GameObject pausePanel;   // the pause menu UI. Hidden until the game is paused
     public GameObject optionsPanel; // the options UI. Opened from the pause menu
 
+    [Header("Look of the placeholder screens")]
+    public TMP_FontAsset font; // the font of every text on the pause / options screens (empty = TextMeshPro's default font)
+
     [Header("Input (empty = Esc / gamepad Start)")]
     public InputAction pauseAction = new InputAction("Pause", InputActionType.Button); // press to pause / go back
 
@@ -87,6 +90,7 @@ public class PauseMenu : MonoBehaviour // MonoBehaviour = a script Unity can put
     private void Update()
     {
         if (!pauseAction.WasPressedThisFrame()) return; // the pause key was not pressed this frame: nothing to do
+        if (DeathScreen.IsOpen) return;                  // the "YOU DIED" screen is up: no pause menu on top of it
 
         if (!IsPaused) Pause();                              // playing: open the pause menu
         else if (optionsPanel.activeSelf) CloseOptions();    // in the options: go back to the pause menu
@@ -235,6 +239,7 @@ public class PauseMenu : MonoBehaviour // MonoBehaviour = a script Unity can put
         GameObject textObject = new GameObject(words);             // a new object named after its text
         textObject.transform.SetParent(parent, false);             // put it on the screen
         TextMeshProUGUI text = textObject.AddComponent<TextMeshProUGUI>(); // the text itself
+        if (font != null) text.font = font;                        // our font (Victorian Supremacy), if one is set
         text.text = words;                                         // what it says
         text.fontSize = size;                                      // how big
         text.alignment = TextAlignmentOptions.Center;              // centred
