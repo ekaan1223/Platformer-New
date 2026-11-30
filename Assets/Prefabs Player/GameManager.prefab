@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 1834139589927826505}
   - component: {fileID: 6359214870331274917}
   - component: {fileID: 4810275936482017563}
+  - component: {fileID: 3374931418452779032}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -105,3 +106,28 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PauseMenu
   pausePanel: {fileID: 0}
   optionsPanel: {fileID: 0}
+  font: {fileID: 11400000, guid: f8340810af53fde4db19f637f8c03112, type: 2}
+  pauseAction:
+    m_Name: Pause
+    m_Type: 1
+    m_ExpectedControlType: 
+    m_Id: 36468646-2903-4d8d-b136-4b9ee57efac4
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings: []
+    m_Flags: 0
+--- !u!114 &3374931418452779032
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7612400907896979594}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9983c74c7b0d5624bbe7e5fd7c8038b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DeathScreen
+  deathPanel: {fileID: 0}
+  font: {fileID: 11400000, guid: f8340810af53fde4db19f637f8c03112, type: 2}
+  showDelaySeconds: 2

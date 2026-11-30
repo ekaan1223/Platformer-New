@@ -13,12 +13,14 @@ using UnityEngine.SceneManagement; // gives us SceneManager, for the scene name 
 //   2. ROUND   : the boss raises platforms out of the ground, one after another, along this round's path.
 //                The path leads to the boss (flat or climbing, see BossPlatformPath).
 //   3. HIT     : the player reaches the boss and hits it (sword or stomp, through BossHitTarget).
-//   4. KNOCKBACK: the boss throws the player in a big arc back to the start, the platforms sink, and the NEXT
+//   4. KNOCKBACK: the boss swings (attack animation) and throws the player in a big arc back to the start, the platforms sink, and the NEXT
 //                round starts there. It is harder:
 //                faster platforms, platforms that sink again after a while, a longer / higher path, enemies...
 //   5. After the hit in the LAST round the boss is defeated (event + optional next scene).
 //
-// Falling off the path does not kill the player: they go back to the start of the round and the round restarts.
+// Falling off the path costs health (Fall Damage) and puts the player back at the start of the round.
+// The platforms keep going where they were (they don't start rising from the beginning again).
+// Extra enemies: put EnemySpawnTrigger zones in the scene. They are reset with every round (enemies removed, zone armed again).
 // Dying (enemies) reloads the scene, but the fight continues from the round the player was in (a checkpoint).
 //
 // All numbers of a round are set in the "Rounds" list below, so you can tune the fight without touching code.
@@ -75,6 +77,9 @@ public class BossRoundFight : MonoBehaviour // MonoBehaviour = a script Unity ca
     [Header("References")]
     [Tooltip("The boss object (it is moved to each round's Boss Point and turns to face the player).")]
     [SerializeField] private Transform boss;
+    [Tooltip("The part of the boss that turns to face the player (the model + its hitbox), WITHOUT the platform it stands on. " +
+             "Empty = the whole boss object turns (then the platform turns too).")]
+    [SerializeField] private Transform bossTurnPart;
     [Tooltip("Optional. The boss's Animator, for the hit / defeat triggers below.")]
     [SerializeField] private Animator bossAnimator;
     [Tooltip("Optional. The intro played before the first round.")]
@@ -94,6 +99,18 @@ public class BossRoundFight : MonoBehaviour // MonoBehaviour = a script Unity ca
     [SerializeField, Min(0.1f)] private float riseDepth = 3f;
     [Tooltip("If the player falls this far below their round start point, the round restarts.")]
     [SerializeField, Min(0.5f)] private float fallDepth = 5f;
+    [Tooltip("Damage the player takes every time they fall off the path (0 = no damage).")]
+    [SerializeField, Min(0f)] private float fallDamage = 1f;
+    [Tooltip("Optional. The screen fade used when the player falls. Empty = one is made automatically.")]
+    [SerializeField] private ScreenFader fader;
+    [Tooltip("How dark the screen gets after a fall (0 = not at all, 1 = fully black).")]
+    [SerializeField, Range(0f, 1f)] private float fallFadeDarkness = 1f;
+    [Tooltip("Seconds the screen takes to go dark after the player falls.")]
+    [SerializeField, Min(0f)] private float fallFadeOutSeconds = 0.4f;
+    [Tooltip("Seconds the screen stays dark while the player is moved back.")]
+    [SerializeField, Min(0f)] private float fallFadeHoldSeconds = 0.15f;
+    [Tooltip("Seconds the screen takes to clear again after the player is back at the start.")]
+    [SerializeField, Min(0f)] private float fallFadeInSeconds = 0.6f;
     [Tooltip("Seconds to wait after the player LANDS from the boss's throw, before the next round's platforms start.")]
     [SerializeField, Min(0f)] private float knockbackSeconds = 0.5f;
     [Tooltip("ON = the boss always turns to look at the player.")]
@@ -103,6 +120,16 @@ public class BossRoundFight : MonoBehaviour // MonoBehaviour = a script Unity ca
     [Header("Boss animation triggers (empty = none)")]
     [SerializeField] private string hitTrigger = "Hit";
     [SerializeField] private string defeatTrigger = "Defeat";
+    [Tooltip("Played when the boss throws the player back (an attack swing). Empty = the Hit trigger above is used instead.")]
+    [SerializeField] private string throwTrigger = "Attack";
+    [Tooltip("Seconds between the start of the attack swing and the moment the player flies (the swing 'connects').")]
+    [SerializeField, Min(0f)] private float throwWindupSeconds = 0.8f; // the clown's attack_4 swing hits at about 0.8 s
+
+    [Header("Enemies rising out of the ground (round enemies)")]
+    [Tooltip("How far under the ground the round's enemies start (meters). 0 = they just appear.")]
+    [SerializeField, Min(0f)] private float enemyRiseDepth = 2f;
+    [Tooltip("How long their climb out of the ground takes (seconds).")]
+    [SerializeField, Min(0.05f)] private float enemyRiseSeconds = 1f;
 
     [Header("After the boss is defeated")]
     [Tooltip("Scene to load after the boss is defeated (e.g. an ending). Empty = stay. It must be in the Build Profiles scene list.")]
@@ -123,12 +150,15 @@ public class BossRoundFight : MonoBehaviour // MonoBehaviour = a script Unity ca
     private List<GameObject> spawnedEnemies = new List<GameObject>(); // enemies of the current round
     private PlayerController player;                            // the scene's player (found in Start)
     private CharacterController playerBody;                     // the player's body, switched off during the throw (found in Start)
+    private Damageable playerHealth;                           // the player's health, hurt when they fall (found in Start)
     private List<Transform> cameraTargets = new List<Transform>(); // what the cameras follow on the player (found in Start)
     private Coroutine pathRoutine;                              // the running "raise the path" coroutine (null = none)
+    private EnemySpawnTrigger[] spawnTriggers;                  // the enemy spawn zones in the scene (found in Start), reset with the round
 
     private FightState state = FightState.Waiting;
     private int roundIndex;              // the round being fought now
     private bool playerDied;             // true once the player died in this scene (so the checkpoint is kept)
+    private bool returningFromFall;      // true while the fall fade + teleport is running (so it doesn't start twice)
 
     // Static values could survive into the next Play session in the Editor. Clear them when Play starts.
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -155,10 +185,13 @@ public class BossRoundFight : MonoBehaviour // MonoBehaviour = a script Unity ca
         else
         {
             playerBody = player.GetComponent<CharacterController>();
+            playerHealth = player.GetComponentInChildren<Damageable>(); // the Damageable on the player (or a child)
             FindCameraTargets();
         }
 
         CreatePlatforms();
+        if (fader == null) fader = gameObject.AddComponent<ScreenFader>(); // no fader dragged in: make one on this object
+        spawnTriggers = FindObjectsByType<EnemySpawnTrigger>(FindObjectsInactive.Include, FindObjectsSortMode.None); // only once
 
         // Retrying after dying in this same scene: continue from the saved round and skip the intro.
         string sceneName = SceneManager.GetActiveScene().name;
@@ -218,9 +251,9 @@ public class BossRoundFight : MonoBehaviour // MonoBehaviour = a script Unity ca
         if (bossFacesPlayer && boss != null && state != FightState.Defeated) TurnBossTowardsPlayer();
 
         // Fell off the path during a round: back to the start of the round.
-        if (state == FightState.Fighting && !player.IsDead && player.transform.position.y < FallLimitY())
+        if (state == FightState.Fighting && !player.IsDead && !returningFromFall && player.transform.position.y < FallLimitY())
         {
-            RestartRound();
+            StartCoroutine(ReturnAfterFall());
         }
     }
 
@@ -233,14 +266,18 @@ public class BossRoundFight : MonoBehaviour // MonoBehaviour = a script Unity ca
     }
 
     // Turns the boss a little toward the player (only around the up axis, so it never tips over).
+    // Only the "Boss Turn Part" turns, so the platform under the boss stays still.
     private void TurnBossTowardsPlayer()
     {
-        Vector3 toPlayer = player.transform.position - boss.position;
+        Transform turner = bossTurnPart;
+        if (turner == null) turner = boss; // no turn part set: turn the whole boss
+
+        Vector3 toPlayer = player.transform.position - turner.position;
         toPlayer.y = 0f;
         if (toPlayer.sqrMagnitude < 0.0001f) return; // standing on the same spot: no direction
 
         Quaternion target = Quaternion.LookRotation(toPlayer, Vector3.up);
-        boss.rotation = Quaternion.RotateTowards(boss.rotation, target, bossTurnDegreesPerSecond * Time.deltaTime);
+        turner.rotation = Quaternion.RotateTowards(turner.rotation, target, bossTurnDegreesPerSecond * Time.deltaTime);
     }
 
     // ---- Rounds ---------------------------------------------------------------
@@ -266,13 +303,32 @@ public class BossRoundFight : MonoBehaviour // MonoBehaviour = a script Unity ca
         pathRoutine = StartCoroutine(RaisePath(round));
     }
 
-    // The player fell: same round again from the start.
-    private void RestartRound()
+    // The player fell: they lose some health, the screen slowly goes dark, they are moved back to the round's
+    // start point, and the screen slowly clears again.
+    // The platforms, the rising path and the enemies are NOT reset: everything carries on where it was.
+    private IEnumerator ReturnAfterFall()
     {
-        BossRound round = rounds[roundIndex];
-        ResetRoundObjects();
-        PlacePlayerAtStart(round);
-        pathRoutine = StartCoroutine(RaisePath(round));
+        returningFromFall = true;
+
+        if (fallDamage > 0f && playerHealth != null)
+        {
+            playerHealth.TakeDamage(fallDamage, Vector3.up); // the fall hurts
+        }
+
+        yield return StartCoroutine(fader.FadeTo(fallFadeDarkness, fallFadeOutSeconds)); // slowly darker (the player keeps falling)
+
+        bool dead = player.IsDead || (playerHealth != null && playerHealth.IsDead);
+        if (dead)
+        {
+            returningFromFall = false;
+            yield break; // that was the last health: the screen stays dark and the death screen takes over
+        }
+
+        PlacePlayerAtStart(rounds[roundIndex]);                   // back to the start, while the screen is dark
+        if (fallFadeHoldSeconds > 0f) yield return new WaitForSeconds(fallFadeHoldSeconds);
+        yield return StartCoroutine(fader.FadeTo(0f, fallFadeInSeconds)); // slowly clear again
+
+        returningFromFall = false;
     }
 
     // Stops the path, hides every platform at once and removes this round's enemies.
@@ -391,11 +447,14 @@ public class BossRoundFight : MonoBehaviour // MonoBehaviour = a script Unity ca
                 if (toPlayer.sqrMagnitude > 0.0001f) rotation = Quaternion.LookRotation(toPlayer, Vector3.up); // look at the player
             }
 
-            spawnedEnemies.Add(Instantiate(prefab, position, rotation));
+            GameObject enemy = Instantiate(prefab, position, rotation);   // made on the platform first...
+            RiseFromGround.Begin(enemy, enemyRiseDepth, enemyRiseSeconds); // ...then it climbs up out of the ground
+            spawnedEnemies.Add(enemy);
         }
     }
 
-    // Removes every enemy of this round (dead ones are already null).
+    // Removes every enemy of this round (dead ones are already null), and resets the spawn trigger zones
+    // so their enemies disappear too and they work again.
     private void ClearEnemies()
     {
         for (int i = 0; i < spawnedEnemies.Count; i++)
@@ -403,6 +462,12 @@ public class BossRoundFight : MonoBehaviour // MonoBehaviour = a script Unity ca
             if (spawnedEnemies[i] != null) Destroy(spawnedEnemies[i]);
         }
         spawnedEnemies.Clear();
+
+        if (spawnTriggers == null) return;
+        for (int i = 0; i < spawnTriggers.Length; i++)
+        {
+            if (spawnTriggers[i] != null) spawnTriggers[i].ResetTrigger();
+        }
     }
 
     // ---- The hit ----------------------------------------------------------------
@@ -426,13 +491,27 @@ public class BossRoundFight : MonoBehaviour // MonoBehaviour = a script Unity ca
         BossRound round = rounds[roundIndex];
         bool lastRound = roundIndex >= rounds.Length - 1;
 
-        if (bossAnimator != null && !string.IsNullOrEmpty(hitTrigger) && !lastRound) bossAnimator.SetTrigger(hitTrigger);
         if (onBossHit != null) onBossHit.Invoke();
 
         if (lastRound)
         {
             Defeat();
             yield break;
+        }
+
+        // The boss swings at the player (attack animation). Without an attack trigger it plays the hit animation.
+        string swing = throwTrigger;
+        if (string.IsNullOrEmpty(swing)) swing = hitTrigger;
+        if (bossAnimator != null && !string.IsNullOrEmpty(swing)) bossAnimator.SetTrigger(swing);
+
+        // Wind-up: the player is held still until the swing "connects", then the throw starts.
+        if (player != null && throwWindupSeconds > 0f)
+        {
+            player.enabled = false;                             // no input while the boss swings
+            if (playerBody != null) playerBody.enabled = false; // no falling while the boss swings
+            yield return new WaitForSeconds(throwWindupSeconds);
+            if (playerBody != null) playerBody.enabled = true;  // ThrowPlayer below switches them off again for the flight
+            player.enabled = true;
         }
 
         // The path sinks back into the ground (the next round raises a new one).
@@ -500,6 +579,10 @@ public class BossRoundFight : MonoBehaviour // MonoBehaviour = a script Unity ca
         checkpointRound = 0;
 
         ClearEnemies();
+        for (int i = 0; i < spawnTriggers.Length; i++) // the boss is beaten: no more enemies from the zones
+        {
+            if (spawnTriggers[i] != null) spawnTriggers[i].gameObject.SetActive(false);
+        }
         if (bossAnimator != null && !string.IsNullOrEmpty(defeatTrigger)) bossAnimator.SetTrigger(defeatTrigger);
         if (Application.isEditor) Debug.Log(name + ": boss defeated!", this);
         if (onDefeated != null) onDefeated.Invoke();
