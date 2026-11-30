@@ -14,7 +14,32 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   lines:
   - portrait: {fileID: 0}
+    border: {fileID: 0}
     speakerName: Woman
-    text: '"I''m broke."'
+    text: '"I do not even have a single copper to my name."'
     voiceLine: {fileID: 0}
-    secondsOnScreen: 2
+    secondsOnScreen: 5
+  - portrait: {fileID: 21300000, guid: 0ca7a54f1783256419c7cb3bee24b7ad, type: 3}
+    border: {fileID: 0}
+    speakerName: Ellis
+    text: '"Might you know where my friend has gone?"'
+    voiceLine: {fileID: 0}
+    secondsOnScreen: 5
+  - portrait: {fileID: 0}
+    border: {fileID: 0}
+    speakerName: Woman
+    text: '".."'
+    voiceLine: {fileID: 0}
+    secondsOnScreen: 5
+  - portrait: {fileID: 21300000, guid: f618e36549867d94396e0cffef4e4025, type: 3}
+    border: {fileID: 0}
+    speakerName: Ellis
+    text: '"...ma''am?" '
+    voiceLine: {fileID: 0}
+    secondsOnScreen: 5
+  - portrait: {fileID: 21300000, guid: 0ca7a54f1783256419c7cb3bee24b7ad, type: 3}
+    border: {fileID: 0}
+    speakerName: Ellis
+    text: ("Why will they not answer?")
+    voiceLine: {fileID: 0}
+    secondsOnScreen: 5

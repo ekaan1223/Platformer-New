@@ -14,7 +14,32 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   lines:
   - portrait: {fileID: 21300000, guid: 0ca7a54f1783256419c7cb3bee24b7ad, type: 3}
+    border: {fileID: 0}
     speakerName: Ellis
     text: '"Where''s Violet? I need to find her, she might be in trouble!"'
+    voiceLine: {fileID: 0}
+    secondsOnScreen: 5
+  - portrait: {fileID: 21300000, guid: 0ca7a54f1783256419c7cb3bee24b7ad, type: 3}
+    border: {fileID: 0}
+    speakerName: Ellis
+    text: "\"Look at this place\u2014it is covered in filth, and it smells awful.\""
+    voiceLine: {fileID: 0}
+    secondsOnScreen: 5
+  - portrait: {fileID: 21300000, guid: 0ca7a54f1783256419c7cb3bee24b7ad, type: 3}
+    border: {fileID: 0}
+    speakerName: Ellis
+    text: "\"The fog is so thick\u2014nothing can be seen through it.\""
+    voiceLine: {fileID: 0}
+    secondsOnScreen: 5
+  - portrait: {fileID: 21300000, guid: 0ca7a54f1783256419c7cb3bee24b7ad, type: 3}
+    border: {fileID: 0}
+    speakerName: Ellis
+    text: '"I feel... so cold?"'
+    voiceLine: {fileID: 0}
+    secondsOnScreen: 5
+  - portrait: {fileID: 21300000, guid: 0ca7a54f1783256419c7cb3bee24b7ad, type: 3}
+    border: {fileID: 0}
+    speakerName: Ellis
+    text: '"...how?"'
     voiceLine: {fileID: 0}
     secondsOnScreen: 5

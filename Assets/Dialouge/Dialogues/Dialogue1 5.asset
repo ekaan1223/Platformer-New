@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62bcc712b55e4eb4e918ec3554f81bc7, type: 3}
+  m_Name: Dialogue1 5
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueData
+  lines:
+  - portrait: {fileID: 21300000, guid: 6cf0c7431e7636944aaed42067e872a6, type: 3}
+    border: {fileID: 0}
+    speakerName: Ellis
+    text: "\"Everyone here is acting strangely. No one answered me\u2014one of them
+      even said I had been carved!\""
+    voiceLine: {fileID: 0}
+    secondsOnScreen: 5
+  - portrait: {fileID: 21300000, guid: 6cf0c7431e7636944aaed42067e872a6, type: 3}
+    border: {fileID: 0}
+    speakerName: Ellis
+    text: '"What is wrong with all of you?"'
+    voiceLine: {fileID: 0}
+    secondsOnScreen: 5

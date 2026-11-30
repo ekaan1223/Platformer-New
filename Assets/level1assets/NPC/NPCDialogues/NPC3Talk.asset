@@ -14,7 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   lines:
   - portrait: {fileID: 0}
+    border: {fileID: 0}
     speakerName: Woman
-    text: '"Please... help me."'
+    text: '"I beg of you, please help us; my husband is without work, and I can no
+      longer walk."'
     voiceLine: {fileID: 0}
     secondsOnScreen: 2
