@@ -6101,7 +6101,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &392432906
 RectTransform:
   m_ObjectHideFlags: 0
@@ -17339,7 +17339,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: -660.8614, w: -49.260406}
+  m_margin: {x: 0, y: 0, z: -585.18976, w: -49.260406}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -17362,14 +17362,14 @@ RectTransform:
   m_GameObject: {fileID: 1110307635}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.8696, y: 1.8696, z: 1.8696}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1813557590}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -235.90002, y: -160.00003}
+  m_AnchoredPosition: {x: -359, y: -376}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1110366480
@@ -23424,14 +23424,14 @@ RectTransform:
   m_GameObject: {fileID: 1456724241}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 2.301, y: 2.301, z: 2.301}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1813557590}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -235.90005, y: -102.000015}
+  m_AnchoredPosition: {x: -299, y: -285}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!4 &1458690732 stripped
@@ -24756,14 +24756,14 @@ RectTransform:
   m_GameObject: {fileID: 1562698504}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 2.9682698, y: 2.9682698, z: 2.9682698}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1813557590}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -390, y: -128}
+  m_AnchoredPosition: {x: -699, y: -388}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1001 &1564048899
