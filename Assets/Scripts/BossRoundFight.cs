@@ -18,6 +18,9 @@ using UnityEngine.SceneManagement; // gives us SceneManager, for the scene name 
 //                faster platforms, platforms that sink again after a while, a longer / higher path, enemies...
 //   5. After the hit in the LAST round the boss is defeated (event + optional next scene).
 //
+// Platforms: a path child WITH a RisingPlatform (placed by hand in the scene) is raised itself, with its own size.
+// A path child WITHOUT one (an empty spot) gets a copy of the Platform Prefab.
+//
 // Falling off the path costs health (Fall Damage) and puts the player back at the start of the round.
 // The platforms keep going where they were (they don't start rising from the beginning again).
 // Extra enemies: put EnemySpawnTrigger zones in the scene. They are reset with every round (enemies removed, zone armed again).
@@ -69,6 +72,15 @@ public class BossRoundFight : MonoBehaviour // MonoBehaviour = a script Unity ca
 
         [Header("Events (music / lights / sound for this round)")]
         public UnityEvent onRoundStarted;
+    }
+
+    // The platforms of ONE round, worked out once in Start. Number i in each array is path child number i.
+    // The spots are saved because a hand-placed platform moves away from its spot when it rises and sinks.
+    private class RoundPath
+    {
+        public RisingPlatform[] platforms; // the platform to raise: the hand-placed one, or a prefab copy
+        public Vector3[] spots;            // where it ends up
+        public Quaternion[] rotations;     // how it is turned
     }
 
     // The steps of the fight. "enum" = a list of named choices.
@@ -146,7 +158,8 @@ public class BossRoundFight : MonoBehaviour // MonoBehaviour = a script Unity ca
     private static string checkpointScene = ""; // the scene the checkpoint belongs to
     private static int checkpointRound;         // the round to continue from
 
-    private RisingPlatform[] platforms;                         // one platform per path spot, made once (the "pool")
+    private List<RisingPlatform> platforms = new List<RisingPlatform>(); // every platform of the fight (hand-placed ones and copies)
+    private RoundPath[] roundPaths;                             // one per round: which platforms rise and where (filled in Start)
     private List<GameObject> spawnedEnemies = new List<GameObject>(); // enemies of the current round
     private PlayerController player;                            // the scene's player (found in Start)
     private CharacterController playerBody;                     // the player's body, switched off during the throw (found in Start)
@@ -206,23 +219,77 @@ public class BossRoundFight : MonoBehaviour // MonoBehaviour = a script Unity ca
         StartCoroutine(BeginFight(firstRound, showIntro));
     }
 
-    // Makes all platforms ONCE (as many as the longest path needs), switched off. Rounds reuse them,
-    // so nothing is created or destroyed during the fight (no stutter from Instantiate / garbage).
+    // Prepares the platforms of every round ONCE, all hidden. Nothing is created or destroyed during the fight
+    // (no stutter from Instantiate / garbage).
     private void CreatePlatforms()
     {
-        int needed = 0;
-        for (int i = 0; i < rounds.Length; i++)
+        List<RisingPlatform> copies = new List<RisingPlatform>(); // the prefab copies, shared by all rounds (the "pool")
+        roundPaths = new RoundPath[rounds.Length];
+
+        for (int r = 0; r < rounds.Length; r++)
         {
-            if (rounds[i].path != null && rounds[i].path.Count > needed) needed = rounds[i].path.Count;
+            roundPaths[r] = BuildRoundPath(rounds[r].path, copies);
         }
 
-        platforms = new RisingPlatform[needed];
-        for (int i = 0; i < needed; i++)
+        // Hide them only after every spot was saved.
+        for (int i = 0; i < platforms.Count; i++)
         {
-            platforms[i] = Instantiate(platformPrefab, transform); // children of this object, to keep the Hierarchy tidy
-            platforms[i].name = "Boss Platform " + (i + 1);
             platforms[i].Hide();
         }
+
+        // A platform can only appear if its path object is on. Its platforms were just hidden, so nothing flashes up.
+        for (int r = 0; r < rounds.Length; r++)
+        {
+            BossPlatformPath path = rounds[r].path;
+            if (path == null) continue;
+            path.gameObject.SetActive(true);
+            if (!path.gameObject.activeInHierarchy)
+            {
+                Debug.LogWarning(name + ": a parent of " + path.name + " is switched off, so hand-placed platforms in it can't rise.", path);
+            }
+        }
+    }
+
+    // Finds the platform, spot and rotation for every child of 'path'. No path = empty arrays.
+    private RoundPath BuildRoundPath(BossPlatformPath path, List<RisingPlatform> copies)
+    {
+        int count = 0;
+        if (path != null) count = path.Count;
+
+        RoundPath result = new RoundPath();
+        result.platforms = new RisingPlatform[count];
+        result.spots = new Vector3[count];
+        result.rotations = new Quaternion[count];
+
+        int copiesUsed = 0; // how many prefab copies this round needs so far
+        for (int i = 0; i < count; i++)
+        {
+            result.spots[i] = path.GetPoint(i);
+            result.rotations[i] = path.GetRotation(i);
+
+            // Placed by hand? GetComponent also works on a switched-off object. Then this exact object is used.
+            RisingPlatform platform = path.transform.GetChild(i).GetComponent<RisingPlatform>();
+
+            if (platform == null) // only an empty spot: use a prefab copy
+            {
+                if (copiesUsed >= copies.Count) copies.Add(CreateCopy(copies.Count + 1)); // no free copy left: make one more
+                platform = copies[copiesUsed];
+                copiesUsed++;
+            }
+
+            result.platforms[i] = platform;
+            if (!platforms.Contains(platform)) platforms.Add(platform); // each platform only once in the list
+        }
+
+        return result;
+    }
+
+    // Makes one copy of the platform prefab.
+    private RisingPlatform CreateCopy(int number)
+    {
+        RisingPlatform copy = Instantiate(platformPrefab, transform); // a child of this object, to keep the Hierarchy tidy
+        copy.name = "Boss Platform " + number;
+        return copy;
     }
 
     // Plays the intro (if wanted), waits a moment, then starts the first round.
@@ -337,7 +404,7 @@ public class BossRoundFight : MonoBehaviour // MonoBehaviour = a script Unity ca
         if (pathRoutine != null) StopCoroutine(pathRoutine);
         pathRoutine = null;
 
-        for (int i = 0; i < platforms.Length; i++)
+        for (int i = 0; i < platforms.Count; i++)
         {
             platforms[i].Hide();
         }
@@ -392,17 +459,18 @@ public class BossRoundFight : MonoBehaviour // MonoBehaviour = a script Unity ca
             yield break;
         }
 
-        int count = round.path.Count;
+        RoundPath roundPath = roundPaths[roundIndex]; // this round's platforms and spots (saved in Start)
+        int count = roundPath.platforms.Length;
         bool enemiesSpawned = false;
 
         while (true) // stops when the coroutine is stopped (hit, fall, defeat)
         {
             for (int i = 0; i < count; i++)
             {
-                RisingPlatform platform = platforms[i];
+                RisingPlatform platform = roundPath.platforms[i]; // hand-placed or a copy
                 if (!platform.IsInUse) // still up from the last pass? leave it
                 {
-                    platform.Rise(round.path.GetPoint(i), round.path.GetRotation(i), riseDepth,
+                    platform.Rise(roundPath.spots[i], roundPath.rotations[i], riseDepth,
                                   round.warningSeconds, round.riseSeconds, round.platformLifetimeSeconds);
                 }
 
@@ -429,7 +497,8 @@ public class BossRoundFight : MonoBehaviour // MonoBehaviour = a script Unity ca
     {
         if (round.enemyCount <= 0 || round.enemyPrefabs == null || round.enemyPrefabs.Length == 0) return;
 
-        int count = round.path.Count;
+        RoundPath roundPath = roundPaths[roundIndex]; // the saved spots
+        int count = roundPath.spots.Length;
         for (int i = 0; i < round.enemyCount; i++)
         {
             GameObject prefab = round.enemyPrefabs[Random.Range(0, round.enemyPrefabs.Length)];
@@ -437,7 +506,7 @@ public class BossRoundFight : MonoBehaviour // MonoBehaviour = a script Unity ca
 
             int spot = 0;
             if (count > 1) spot = Random.Range(1, count); // 1..count-1, so the first platform stays free
-            Vector3 position = round.path.GetPoint(spot) + Vector3.up * 0.05f; // a tiny lift so it doesn't start inside the platform
+            Vector3 position = roundPath.spots[spot] + Vector3.up * 0.05f; // a tiny lift so it doesn't start inside the platform
 
             Quaternion rotation = Quaternion.identity;
             if (player != null)
@@ -515,7 +584,7 @@ public class BossRoundFight : MonoBehaviour // MonoBehaviour = a script Unity ca
         }
 
         // The path sinks back into the ground (the next round raises a new one).
-        for (int i = 0; i < platforms.Length; i++)
+        for (int i = 0; i < platforms.Count; i++)
         {
             platforms[i].Sink();
         }
