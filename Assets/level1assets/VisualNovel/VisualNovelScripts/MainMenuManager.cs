@@ -58,6 +58,7 @@ public class MainMenuManager : MonoBehaviour // MonoBehaviour = a script Unity c
     public void NewGame()
     {
         PlayerPrefs.DeleteAll();         // delete everything saved with PlayerPrefs
+        AudioSettingsMenu.Save();        // but keep the volume and mute settings
         PlayerPrefs.Save();              // write that to disk right away
         MemoryProgressStore.ResetAll();  // forget the collected main memories too
         StartGame();                     // load the first level

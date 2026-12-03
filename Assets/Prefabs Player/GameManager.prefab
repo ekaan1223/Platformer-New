@@ -107,6 +107,7 @@ MonoBehaviour:
   pausePanel: {fileID: 0}
   optionsPanel: {fileID: 0}
   font: {fileID: 11400000, guid: f8340810af53fde4db19f637f8c03112, type: 2}
+  soundControlsPrefab: {fileID: 6913272823192421420, guid: c853054c374ab0040a45032bd10c276c, type: 3}
   pauseAction:
     m_Name: Pause
     m_Type: 1

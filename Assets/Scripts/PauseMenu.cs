@@ -32,6 +32,7 @@ public class PauseMenu : MonoBehaviour // MonoBehaviour = a script Unity can put
 
     [Header("Look of the placeholder screens")]
     public TMP_FontAsset font; // the font of every text on the pause / options screens (empty = TextMeshPro's default font)
+    public GameObject soundControlsPrefab; // the volume slider and mute tick box shown on the options screen (empty = none)
 
     [Header("Input (empty = Esc / gamepad Start)")]
     public InputAction pauseAction = new InputAction("Pause", InputActionType.Button); // press to pause / go back
@@ -184,22 +185,28 @@ public class PauseMenu : MonoBehaviour // MonoBehaviour = a script Unity can put
         GameObject screen = MakeScreen("Placeholder Pause Screen"); // full-screen dark background
         MakeText(screen.transform, "PAUSED", 64, 220);              // the title near the top
 
-        MakeButton(screen.transform, "Continue", 100, Continue);     // each button: its text, its height on screen, and what it calls
-        MakeButton(screen.transform, "Options", 30, OpenOptions);
-        MakeButton(screen.transform, "Save Game", -40, SaveGame);
-        MakeButton(screen.transform, "Load Game", -110, LoadGame);
-        MakeButton(screen.transform, "Quit Game", -180, QuitGame);
+        MakeButton(screen.transform, "Continue", 30, new Vector2(360f, 56f), 100, Continue);     // each button: its text, font size, button size, height on screen, and what it calls
+        MakeButton(screen.transform, "Options", 30, new Vector2(360f, 56f), 30, OpenOptions);
+        MakeButton(screen.transform, "Save Game", 30, new Vector2(360f, 56f), -40, SaveGame);
+        MakeButton(screen.transform, "Load Game", 30, new Vector2(360f, 56f), -110, LoadGame);
+        MakeButton(screen.transform, "Quit Game", 30, new Vector2(360f, 56f), -180, QuitGame);
 
         return screen; // hand it back so Awake can put it in the Pause Panel slot
     }
 
-    // Builds the grey options screen: a title, a "coming soon" note and a Back button.
+    // Builds the grey options screen: a title, the sound controls (slider and mute) and a Back button.
     private GameObject BuildPlaceholderOptionsScreen()
     {
         GameObject screen = MakeScreen("Placeholder Options Screen"); // full-screen dark background
-        MakeText(screen.transform, "OPTIONS", 64, 220);                // the title
-        MakeText(screen.transform, "Coming soon", 32, 60);             // a note until the real options exist
-        MakeButton(screen.transform, "Back", -110, CloseOptions);      // back to the pause menu
+        Vector2 buttonSize = new Vector2(440f, 76f);                   // bigger buttons, so the bigger texts fit
+
+        MakeText(screen.transform, "OPTIONS", 96, 300);                // the title
+        if (soundControlsPrefab != null)                               // the sound controls are set in the Inspector...
+        {
+            GameObject controls = Instantiate(soundControlsPrefab, screen.transform, false); // ...so put a copy on the screen
+            controls.GetComponent<RectTransform>().anchoredPosition = new Vector2(0f, 50f);  // a bit above the middle
+        }
+        MakeButton(screen.transform, "Back", 45, buttonSize, -170, CloseOptions); // back to the pause menu
 
         return screen; // hand it back so Awake can put it in the Options Panel slot
     }
@@ -251,7 +258,7 @@ public class PauseMenu : MonoBehaviour // MonoBehaviour = a script Unity can put
     }
 
     // Makes a button with a label at height y that calls "onClick" when clicked.
-    private void MakeButton(Transform parent, string label, float y, UnityAction onClick)
+    private void MakeButton(Transform parent, string label, float fontSize, Vector2 buttonSize, float y, UnityAction onClick)
     {
         GameObject buttonObject = new GameObject(label + " Button"); // a new object named after the button
         buttonObject.transform.SetParent(parent, false);             // put it on the screen
@@ -260,11 +267,11 @@ public class PauseMenu : MonoBehaviour // MonoBehaviour = a script Unity can put
         Button button = buttonObject.AddComponent<Button>();         // makes it clickable (and lighter when hovered)
         button.onClick.AddListener(onClick);                         // what happens when it is clicked
         RectTransform rect = buttonObject.GetComponent<RectTransform>(); // its UI position/size
-        rect.sizeDelta = new Vector2(360f, 56f);                     // the button's size in pixels
+        rect.sizeDelta = buttonSize;                                 // the button's size in pixels
         rect.anchoredPosition = new Vector2(0f, y);                  // centred left/right, at height y
 
-        TextMeshProUGUI text = MakeText(buttonObject.transform, label, 30, 0f); // the label, in the middle of the button
-        text.rectTransform.sizeDelta = rect.sizeDelta;                          // as big as the button
+        TextMeshProUGUI text = MakeText(buttonObject.transform, label, fontSize, 0f); // the label, in the middle of the button
+        text.rectTransform.sizeDelta = rect.sizeDelta; // as big as the button
     }
 
     // Buttons only receive clicks if the scene has an EventSystem. Some levels have none, so add one if needed.
