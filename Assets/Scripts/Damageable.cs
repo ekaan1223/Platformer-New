@@ -34,10 +34,16 @@ public class Damageable : MonoBehaviour, IDamageable // IDamageable = "the sword
         get { return currentHealth <= 0f; }
     }
 
+    private DamageFlash damageFlash; // the red flash when hurt (only the player has one, null on everything else)
+
     // Awake runs once, when the object is created: start at full health.
     private void Awake()
     {
         currentHealth = maxHealth;
+
+        // Find the red flash. The player gets one by itself if it was not added by hand.
+        damageFlash = GetComponent<DamageFlash>();
+        if (damageFlash == null && GetComponent<PlayerController>() != null) damageFlash = gameObject.AddComponent<DamageFlash>();
     }
 
     // Called by the sword, stomps and enemy weapons (through IDamageable).
@@ -52,6 +58,8 @@ public class Damageable : MonoBehaviour, IDamageable // IDamageable = "the sword
         {
             Debug.Log(name + " took " + amount + " damage. Health: " + currentHealth + "/" + maxHealth, this);
         }
+
+        if (damageFlash != null && amount > 0f) damageFlash.Flash(); // the soft red flash (only for real damage)
 
         if (onDamaged != null) onDamaged.Invoke(); // hit reaction (animation, sound...)
 
