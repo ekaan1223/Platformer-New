@@ -46,6 +46,23 @@ public class Damageable : MonoBehaviour, IDamageable // IDamageable = "the sword
         if (damageFlash == null && GetComponent<PlayerController>() != null) damageFlash = gameObject.AddComponent<DamageFlash>();
     }
 
+    private bool skipFlash; // true only while fall damage is being taken
+
+    // Damage from a fall: the same as normal damage, but without the red flash.
+    // The fall code calls PlayFlash later, when the player is back on the ground and can be seen.
+    public void TakeFallDamage(float amount)
+    {
+        skipFlash = true;
+        TakeDamage(amount, Vector3.up);
+        skipFlash = false;
+    }
+
+    // Plays the red flash now (does nothing on objects without a DamageFlash).
+    public void PlayFlash()
+    {
+        if (damageFlash != null) damageFlash.Flash();
+    }
+
     // Called by the sword, stomps and enemy weapons (through IDamageable).
     public void TakeDamage(float amount, Vector3 hitDirection)
     {
@@ -59,7 +76,7 @@ public class Damageable : MonoBehaviour, IDamageable // IDamageable = "the sword
             Debug.Log(name + " took " + amount + " damage. Health: " + currentHealth + "/" + maxHealth, this);
         }
 
-        if (damageFlash != null && amount > 0f) damageFlash.Flash(); // the soft red flash (only for real damage)
+        if (!skipFlash && amount > 0f) PlayFlash(); // the soft red flash (only for real damage, and not for a fall)
 
         if (onDamaged != null) onDamaged.Invoke(); // hit reaction (animation, sound...)
 
