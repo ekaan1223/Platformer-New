@@ -47,24 +47,6 @@ public class EnemyWeaponAttack : MonoBehaviour // MonoBehaviour = a script Unity
     [Tooltip("After being hit it can't attack for this long (the length of its Hit animation). Hook OnHit to Damageable > On Damaged.")]
     public float hitStunSeconds = 0.75f;
 
-    [Header("Taking turns (breathing room for the player)")]
-    [Tooltip("ON = only one enemy attacks at a time. The others wait for their turn.")]
-    public bool waitForTurn = true;
-    [Tooltip("After one enemy's attack ends, the next enemy waits this long before it may start (seconds).")]
-    public float gapBetweenEnemyAttacksSeconds = 0.6f;
-
-    // Shared by ALL enemies (static = one value for the whole game, not one per enemy).
-    private static EnemyWeaponAttack currentAttacker; // the enemy whose turn it is (null = nobody is attacking)
-    private static float nextTurnTime;                // Time.time when the next enemy may start an attack
-
-    // Static values could survive into the next Play session in the Editor. Clear them when Play starts.
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    private static void ResetTurns()
-    {
-        currentAttacker = null;
-        nextTurnTime = 0f;
-    }
-
     private EnemyAI ai;                 // the enemy's movement (found in Awake)
     private Damageable health;          // the enemy's health (found in Awake). Dead enemies don't attack
     private Transform player;           // the player (found when needed)
@@ -104,7 +86,7 @@ public class EnemyWeaponAttack : MonoBehaviour // MonoBehaviour = a script Unity
 
         if (phase == AttackPhase.Ready) // not attacking: see if the player is close enough
         {
-            if (cooldownRemaining <= 0f && hitStunRemaining <= 0f && IsMyTurn() && IsPlayerInRange()) StartAttack();
+            if (cooldownRemaining <= 0f && hitStunRemaining <= 0f && IsPlayerInRange()) StartAttack();
             return;
         }
 
@@ -133,14 +115,6 @@ public class EnemyWeaponAttack : MonoBehaviour // MonoBehaviour = a script Unity
         return toPlayer.magnitude <= attackRangeMeters;
     }
 
-    // True if this enemy may start an attack now (nobody else is attacking and the gap after the last attack is over).
-    private bool IsMyTurn()
-    {
-        if (!waitForTurn) return true;                                        // this enemy doesn't wait for anyone
-        if (currentAttacker != null && currentAttacker != this) return false; // someone else is attacking
-        return Time.time >= nextTurnTime;                                     // the short break after the last attack is over
-    }
-
     // Finds the player: the scene's PlayerController (no searching, so it is fine to call often).
     private void FindPlayer()
     {
@@ -152,7 +126,6 @@ public class EnemyWeaponAttack : MonoBehaviour // MonoBehaviour = a script Unity
     {
         phase = AttackPhase.Windup;
         phaseSecondsRemaining = windupSeconds / attackSpeed;  // slower attack = longer windup
-        if (waitForTurn) currentAttacker = this;               // now it is our turn: the others wait
         ai.HoldStill = true;                                   // EnemyAI stops walking and faces the player
         if (enemyAnimation != null) enemyAnimation.PlayAttack(); // the Attack trigger in the Animator
         SetAnimationSpeed(attackSpeed);                          // the animation slows down by the same amount
@@ -186,11 +159,6 @@ public class EnemyWeaponAttack : MonoBehaviour // MonoBehaviour = a script Unity
         phase = AttackPhase.Ready;
         if (weapon != null) weapon.StopSwing();
         SetAnimationSpeed(1f); // back to normal speed for walking, getting hit and dying
-        if (currentAttacker == this) // our turn is over: give the player a short break, then the next enemy may attack
-        {
-            currentAttacker = null;
-            nextTurnTime = Time.time + gapBetweenEnemyAttacksSeconds;
-        }
         if (ai != null) ai.HoldStill = false;
     }
 

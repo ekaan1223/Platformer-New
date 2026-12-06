@@ -27,6 +27,10 @@ public abstract class MemoryPickup : MonoBehaviour // MonoBehaviour = a script U
     [Header("Events (hook VFX / sound / UI here)")]
     [SerializeField] private UnityEvent onCollected;
 
+    [Header("When collected")]
+    [Tooltip("Objects that are destroyed (removed from the scene) when this memory is collected (a wall, a barrier...).")]
+    [SerializeField] private GameObject[] destroyWhenCollected;
+
     private Collider[] colliders; // our own colliders, switched off when collected
     private bool collected;       // true once collected, so it can't be collected twice
 
@@ -100,6 +104,15 @@ public abstract class MemoryPickup : MonoBehaviour // MonoBehaviour = a script U
         HandleCollected();
         ShowCollectDialogue();
         if (onCollected != null) onCollected.Invoke();
+
+        // Remove the objects chosen in the Inspector.
+        if (destroyWhenCollected != null)
+        {
+            for (int i = 0; i < destroyWhenCollected.Length; i++)
+            {
+                if (destroyWhenCollected[i] != null) Destroy(destroyWhenCollected[i]);
+            }
+        }
 
         Destroy(gameObject, audioFadeOutSeconds); // wait for the sound to finish fading before the object disappears
         return true;

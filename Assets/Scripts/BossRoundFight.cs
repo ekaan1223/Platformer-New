@@ -137,6 +137,16 @@ public class BossRoundFight : MonoBehaviour // MonoBehaviour = a script Unity ca
     [Tooltip("Seconds between the start of the attack swing and the moment the player flies (the swing 'connects').")]
     [SerializeField, Min(0f)] private float throwWindupSeconds = 0.8f; // the clown's attack_4 swing hits at about 0.8 s
 
+    [Header("Boss moving to the next Boss Point (sinks into the ground, rises at the new point)")]
+    [Tooltip("How deep the boss sinks before it comes up at the next Boss Point (meters). At least the boss's height.")]
+    [SerializeField, Min(0f)] private float bossSinkDepthMeters = 4f;
+    [Tooltip("How long sinking down takes (seconds). 0 = the boss jumps there at once, like before.")]
+    [SerializeField, Min(0f)] private float bossSinkSeconds = 0.8f;
+    [Tooltip("How long the boss stays under the ground before rising (seconds).")]
+    [SerializeField, Min(0f)] private float bossWaitUnderSeconds = 0.2f;
+    [Tooltip("How long rising up at the new Boss Point takes (seconds).")]
+    [SerializeField, Min(0.01f)] private float bossRiseSeconds = 0.8f;
+
     [Header("Enemies rising out of the ground (round enemies)")]
     [Tooltip("How far under the ground the round's enemies start (meters). 0 = they just appear.")]
     [SerializeField, Min(0f)] private float enemyRiseDepth = 2f;
@@ -363,7 +373,13 @@ public class BossRoundFight : MonoBehaviour // MonoBehaviour = a script Unity ca
         if (movePlayer) PlacePlayerAtStart(round);
         // Move the boss to this round's Boss Point. The first round is skipped: there the boss stays
         // exactly where it was placed by hand in the scene.
-        if (index > 0 && round.bossPoint != null && boss != null) boss.SetPositionAndRotation(round.bossPoint.position, round.bossPoint.rotation);
+        if (index > 0 && round.bossPoint != null && boss != null)
+        {
+            // After a hit (the player was just thrown): the boss sinks and rises at the new point.
+            // A retry after dying (movePlayer = true): it is simply put there.
+            if (!movePlayer && bossSinkSeconds > 0f) StartCoroutine(MoveBossUnderground(round.bossPoint.position, round.bossPoint.rotation));
+            else boss.SetPositionAndRotation(round.bossPoint.position, round.bossPoint.rotation);
+        }
 
         if (Application.isEditor) Debug.Log(name + ": " + round.label + " (" + (index + 1) + "/" + rounds.Length + ") started.", this);
         if (round.onRoundStarted != null) round.onRoundStarted.Invoke();
@@ -641,6 +657,37 @@ public class BossRoundFight : MonoBehaviour // MonoBehaviour = a script Unity ca
         if (playerBody != null) playerBody.enabled = true;
         player.enabled = true;
         player.Teleport(target, rotation); // exact landing spot, speeds cleared, jumps refilled
+    }
+
+    // The boss sinks into the ground where it stands, moves under the new point, and rises up there.
+    private IEnumerator MoveBossUnderground(Vector3 targetPosition, Quaternion targetRotation)
+    {
+        // 1. Sink down where it stands.
+        Vector3 start = boss.position;
+        Vector3 under = start + Vector3.down * bossSinkDepthMeters;
+        yield return StartCoroutine(SlideBoss(start, under, bossSinkSeconds));
+
+        // 2. Jump under the new point (nobody sees it, the boss is under the ground).
+        Vector3 underTarget = targetPosition + Vector3.down * bossSinkDepthMeters;
+        boss.SetPositionAndRotation(underTarget, targetRotation);
+        if (bossWaitUnderSeconds > 0f) yield return new WaitForSeconds(bossWaitUnderSeconds);
+
+        // 3. Rise up at the new point.
+        yield return StartCoroutine(SlideBoss(underTarget, targetPosition, bossRiseSeconds));
+    }
+
+    // Moves the boss smoothly from 'from' to 'to' in 'seconds' (slow at the start and end).
+    private IEnumerator SlideBoss(Vector3 from, Vector3 to, float seconds)
+    {
+        float elapsed = 0f;
+        while (elapsed < seconds)
+        {
+            elapsed += Time.deltaTime;
+            float t = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / seconds)); // 0 -> 1, eased
+            boss.position = Vector3.Lerp(from, to, t);
+            yield return null; // wait one frame
+        }
+        boss.position = to;
     }
 
     // ---- Defeat ---------------------------------------------------------------
