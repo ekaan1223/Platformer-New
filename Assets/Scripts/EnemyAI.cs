@@ -68,6 +68,8 @@ public class EnemyAI : MonoBehaviour // MonoBehaviour = a script Unity can put o
     [SerializeField, Min(0f)] private float eyeHeightMeters = 0.3f;
 
     [Header("Chase (and giving up)")]
+    [Tooltip("ON = permanent aggro: chases the player all the time, without needing to see them, and never gives up.")]
+    [SerializeField] private bool alwaysChase = false;
     [SerializeField, Min(0f)] private float chaseSpeedMetersPerSecond = 1.8f;
     [Tooltip("Gives up if it hasn't SEEN the player for this long.")]
     [SerializeField, Min(0.1f)] private float loseSightSeconds = 3f;
@@ -125,6 +127,16 @@ public class EnemyAI : MonoBehaviour // MonoBehaviour = a script Unity can put o
     [Tooltip("The player is 'touched' when their body is within this distance of the enemy's body.")]
     [SerializeField, Min(0f)] private float contactPaddingMeters = 0.08f;
 
+    [Header("Knockback (when it gets hurt)")]
+    [Tooltip("How fast the enemy slides back when hit (m/s). 0 = no knockback.")]
+    [SerializeField, Min(0f)] private float knockbackSpeed = 3f;
+    [Tooltip("How long the slide lasts (seconds). It slows down to 0 over this time.")]
+    [SerializeField, Min(0.01f)] private float knockbackSeconds = 0.25f;
+    [Tooltip("If the sliding enemy bumps another enemy, that one is pushed too, with this part of the speed (0.6 = 60%).")]
+    [SerializeField, Range(0f, 1f)] private float knockbackChainPart = 0.6f;
+    [Tooltip("A push weaker than this is not passed on to other enemies (stops endless chains).")]
+    [SerializeField, Min(0f)] private float knockbackChainMinSpeed = 1f;
+
     [Header("Events (hook animation / sound / VFX)")]
     [SerializeField] private UnityEvent onPlayerSpotted;
     [SerializeField] private UnityEvent onPlayerLost;
@@ -164,6 +176,10 @@ public class EnemyAI : MonoBehaviour // MonoBehaviour = a script Unity can put o
     private float preferredSide = 1f;     // +1 = tries left turns first, -1 = right turns first
 
     private float stuckTimer;
+    private Vector3 knockbackDirection;   // which way it is being pushed (flat, length 1)
+    private float knockbackStartSpeed;    // how fast the push started
+    private float knockbackRemaining;     // seconds of push left (0 = not pushed)
+    private bool knockbackPassedOn;       // true once this push has been passed on to the enemies it bumped
     private Vector3 lastCheckPosition;
     private int stuckCount;
 
@@ -176,11 +192,78 @@ public class EnemyAI : MonoBehaviour // MonoBehaviour = a script Unity can put o
     // Set by EnemyWeaponAttack while it swings: true = stand still and face the player. Not saved, not in the Inspector.
     [System.NonSerialized] public bool HoldStill;
 
+    // Pushes the enemy back (Damageable calls this when it gets hurt). direction = where the hit pushes.
+    public void Knockback(Vector3 direction)
+    {
+        Push(direction, knockbackSpeed);
+    }
+
+    // Starts a push with the given speed. Also used when another sliding enemy bumps into this one.
+    private void Push(Vector3 direction, float speed)
+    {
+        direction.y = 0f;
+        if (speed <= 0f || direction.sqrMagnitude < 0.0001f) return; // no push (e.g. a stomp from above)
+        knockbackDirection = direction.normalized;
+        knockbackStartSpeed = speed;
+        knockbackRemaining = knockbackSeconds;
+        knockbackPassedOn = false;
+    }
+
+    // Moves the enemy while it is being pushed. Returns false when there is no push.
+    private bool UpdateKnockback(float deltaTime)
+    {
+        if (knockbackRemaining <= 0f) return false;
+
+        knockbackRemaining -= deltaTime;
+        float speed = knockbackStartSpeed * Mathf.Max(knockbackRemaining, 0f) / knockbackSeconds; // slows down to 0
+
+        // Never slide off a ledge, into a wall or into a hazard: the same check EnemyAI uses when walking.
+        if (!IsSafe(knockbackDirection, wallCheckDistanceMeters + speed * deltaTime))
+        {
+            knockbackRemaining = 0f;
+            speed = 0f;
+        }
+
+        if (!knockbackPassedOn) PassKnockbackOn(); // bumping another enemy pushes it too
+
+        Move(knockbackDirection * speed, transform.forward, deltaTime); // keeps facing the same way
+        return true;
+    }
+
+    // Pushes the enemies this one is touching right now (once per push).
+    private void PassKnockbackOn()
+    {
+        float chainSpeed = knockbackStartSpeed * knockbackChainPart;
+        if (chainSpeed < knockbackChainMinSpeed) return; // too weak to pass on
+
+        float touchDistance = controller.radius * 2f + contactPaddingMeters; // two bodies side by side
+        for (int i = 0; i < allEnemies.Count; i++)
+        {
+            EnemyAI other = allEnemies[i];
+            if (other == null || other == this || other.knockbackRemaining > 0f) continue; // skip itself and enemies already sliding
+
+            Vector3 offset = other.transform.position - transform.position;
+            if (Mathf.Abs(offset.y) > controller.height) continue; // on another floor
+            offset.y = 0f;
+            if (offset.magnitude > touchDistance) continue;        // not touching
+            if (Vector3.Dot(offset, knockbackDirection) <= 0f) continue; // behind us: we are sliding away from it
+
+            knockbackPassedOn = true;
+            other.Push(offset, chainSpeed); // pushed away from us
+        }
+    }
+
     // Moves this enemy's "home" (where its patrol path and chase leash are measured from).
     // The boss calls this after throwing an enemy, so it patrols and chases from where it LANDED.
     public void SetHomePosition(Vector3 position)
     {
         homePosition = position;
+    }
+
+    // Turns permanent aggro on or off. EnemySpawnTrigger calls this right after it makes an enemy.
+    public void SetAlwaysChase(bool value)
+    {
+        alwaysChase = value;
     }
 
     // Awake runs once, when the object is created.
@@ -233,6 +316,8 @@ public class EnemyAI : MonoBehaviour // MonoBehaviour = a script Unity can put o
 
         if (giveUpCooldownRemaining > 0f) giveUpCooldownRemaining -= deltaTime;
         if (damageCooldownRemaining > 0f) damageCooldownRemaining -= deltaTime;
+
+        if (UpdateKnockback(deltaTime)) return; // being pushed back: no walking, chasing or touch damage until it stops
 
         // Where it WANTS to go (zero = stand still), and how fast.
         Vector3 goal;
@@ -296,7 +381,9 @@ public class EnemyAI : MonoBehaviour // MonoBehaviour = a script Unity can put o
         if (player == null) FindPlayer(); // not found yet (spawns later?): keep looking, but only when thinking
         canSeePlayer = giveUpCooldownRemaining <= 0f && CanSeePlayer();
 
-        if (!isChasing && canSeePlayer && !IsTooFarFromHome()) // spotted: start chasing
+        bool startChase = canSeePlayer && !IsTooFarFromHome();   // normal enemy: it must see the player
+        if (alwaysChase && player != null) startChase = true;      // permanent aggro: it always knows where the player is
+        if (!isChasing && startChase) // spotted: start chasing
         {
             isChasing = true;
             chaseSecondsElapsed = 0f;
@@ -344,6 +431,7 @@ public class EnemyAI : MonoBehaviour // MonoBehaviour = a script Unity can put o
     private void UpdateChaseTimers(float deltaTime)
     {
         if (!isChasing) return;
+        if (alwaysChase && player != null) return; // permanent aggro: never gives up
 
         chaseSecondsElapsed += deltaTime;
         if (canSeePlayer) secondsSinceSeen = 0f;
@@ -603,6 +691,7 @@ public class EnemyAI : MonoBehaviour // MonoBehaviour = a script Unity can put o
         if (stuckCount < giveUpAfterStuckCount) return;
 
         stuckCount = 0;
+        if (isChasing && alwaysChase) return; // permanent aggro: keeps trying (the other side was already picked above)
         if (isChasing) GiveUp();
         else NextPatrolPoint();
     }

@@ -40,6 +40,10 @@ public class EnemySpawnTrigger : MonoBehaviour // MonoBehaviour = a script Unity
     [Tooltip("ON = works only once (until the boss fight resets it). OFF = works every time the player enters again.")]
     [SerializeField] private bool onlyOnce = true;
 
+    [Header("Behaviour")]
+    [Tooltip("ON = the enemies from this zone have permanent aggro: they chase the player all the time and never give up.")]
+    [SerializeField] private bool permanentAggro = false;
+
     private bool used;                                         // true once it has spawned (with onlyOnce)
     private List<GameObject> spawned = new List<GameObject>(); // the enemies this trigger made
     private Coroutine spawnRoutine;                            // the running spawn coroutine (null = none)
@@ -100,6 +104,13 @@ public class EnemySpawnTrigger : MonoBehaviour // MonoBehaviour = a script Unity
 
         GameObject enemy = Instantiate(prefab, point.position, rotation); // made at the real spot first...
         RiseFromGround.Begin(enemy, riseDepth, riseSeconds);              // ...then pushed down and rises back up
+
+        if (permanentAggro) // the box is ticked: this enemy always chases the player
+        {
+            EnemyAI ai = enemy.GetComponentInChildren<EnemyAI>();
+            if (ai != null) ai.SetAlwaysChase(true);
+        }
+
         spawned.Add(enemy);
     }
 

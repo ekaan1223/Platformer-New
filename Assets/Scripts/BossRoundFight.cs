@@ -361,7 +361,9 @@ public class BossRoundFight : MonoBehaviour // MonoBehaviour = a script Unity ca
 
         ResetRoundObjects();
         if (movePlayer) PlacePlayerAtStart(round);
-        if (round.bossPoint != null && boss != null) boss.SetPositionAndRotation(round.bossPoint.position, round.bossPoint.rotation);
+        // Move the boss to this round's Boss Point. The first round is skipped: there the boss stays
+        // exactly where it was placed by hand in the scene.
+        if (index > 0 && round.bossPoint != null && boss != null) boss.SetPositionAndRotation(round.bossPoint.position, round.bossPoint.rotation);
 
         if (Application.isEditor) Debug.Log(name + ": " + round.label + " (" + (index + 1) + "/" + rounds.Length + ") started.", this);
         if (round.onRoundStarted != null) round.onRoundStarted.Invoke();
@@ -379,7 +381,7 @@ public class BossRoundFight : MonoBehaviour // MonoBehaviour = a script Unity ca
 
         if (fallDamage > 0f && playerHealth != null)
         {
-            playerHealth.TakeDamage(fallDamage, Vector3.up); // the fall hurts
+            playerHealth.TakeFallDamage(fallDamage); // the fall hurts (the red flash waits until the player is back)
         }
 
         yield return StartCoroutine(fader.FadeTo(fallFadeDarkness, fallFadeOutSeconds)); // slowly darker (the player keeps falling)
@@ -394,6 +396,9 @@ public class BossRoundFight : MonoBehaviour // MonoBehaviour = a script Unity ca
         PlacePlayerAtStart(rounds[roundIndex]);                   // back to the start, while the screen is dark
         if (fallFadeHoldSeconds > 0f) yield return new WaitForSeconds(fallFadeHoldSeconds);
         yield return StartCoroutine(fader.FadeTo(0f, fallFadeInSeconds)); // slowly clear again
+
+        // Now the player is back on the path and can be seen, so play the red flash.
+        if (fallDamage > 0f && playerHealth != null) playerHealth.PlayFlash();
 
         returningFromFall = false;
     }

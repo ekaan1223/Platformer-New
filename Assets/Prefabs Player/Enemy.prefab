@@ -334,7 +334,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Stompable
   stompDamage: 3
   headWidthMultiplier: 1.88
-  headHeightMeters: 0.15
+  headHeightMeters: 0.05
   topContactToleranceMeters: 0.1
 --- !u!114 &1846203957104528311
 MonoBehaviour:

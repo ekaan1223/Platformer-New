@@ -34,7 +34,8 @@ public class Damageable : MonoBehaviour, IDamageable // IDamageable = "the sword
         get { return currentHealth <= 0f; }
     }
 
-    private DamageFlash damageFlash; // the red flash when hurt (only the player has one, null on everything else)
+    private DamageFlash damageFlash; // the red flash when hurt (the player and enemies have one, null on everything else)
+    private EnemyAI enemyAI;         // set only on enemies: pushed back when hurt
 
     // Awake runs once, when the object is created: start at full health.
     private void Awake()
@@ -44,6 +45,10 @@ public class Damageable : MonoBehaviour, IDamageable // IDamageable = "the sword
         // Find the red flash. The player gets one by itself if it was not added by hand.
         damageFlash = GetComponent<DamageFlash>();
         if (damageFlash == null && GetComponent<PlayerController>() != null) damageFlash = gameObject.AddComponent<DamageFlash>();
+
+        // Enemies get the red flash too, and they are pushed back when hurt.
+        enemyAI = GetComponent<EnemyAI>();
+        if (damageFlash == null && enemyAI != null) damageFlash = gameObject.AddComponent<DamageFlash>();
     }
 
     private bool skipFlash; // true only while fall damage is being taken
@@ -79,6 +84,8 @@ public class Damageable : MonoBehaviour, IDamageable // IDamageable = "the sword
         if (!skipFlash && amount > 0f) PlayFlash(); // the soft red flash (only for real damage, and not for a fall)
 
         if (onDamaged != null) onDamaged.Invoke(); // hit reaction (animation, sound...)
+
+        if (enemyAI != null && amount > 0f && !IsDead) enemyAI.Knockback(hitDirection); // enemies slide back a bit
 
         if (!IsDead) return; // still alive: done
 

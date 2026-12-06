@@ -22,12 +22,14 @@ public class DamageFlash : MonoBehaviour
 
     private const float RisePart = 0.2f; // the first 20% of the time gets redder, the rest fades out
 
-    private static int BaseColorId = Shader.PropertyToID("_BaseColor"); // the property name turned into a number once
+    private static int BaseColorId = Shader.PropertyToID("_BaseColor"); // the property name turned into a number once (URP Lit)
+    private static int OldColorId = Shader.PropertyToID("_Color");      // the colour name of older shaders (Standard), used when there is no _BaseColor
 
     // These three lists go together: number i in each one describes the same material.
     private List<Renderer> renderers = new List<Renderer>(); // the model part
     private List<int> materialSlots = new List<int>();       // which material of that part
     private List<Color> normalColors = new List<Color>();    // the normal colour of that material
+    private List<int> colorIds = new List<int>();            // which colour property that material uses (_BaseColor or _Color)
 
     private MaterialPropertyBlock block; // the colour override, reused every frame
     private float timer;                 // seconds since the flash started
@@ -47,12 +49,16 @@ public class DamageFlash : MonoBehaviour
             for (int slot = 0; slot < materials.Length; slot++)
             {
                 // Skip empty slots and materials that have no base colour.
-                if (materials[slot] == null || !materials[slot].HasProperty(BaseColorId)) continue;
+                if (materials[slot] == null) continue;
+                int colorId = BaseColorId;                                         // URP Lit materials
+                if (!materials[slot].HasProperty(colorId)) colorId = OldColorId;   // older shaders use _Color
+                if (!materials[slot].HasProperty(colorId)) continue;               // no colour at all: leave it alone
 
                 // Remember the part, the slot and its normal colour.
                 renderers.Add(found[i]);
                 materialSlots.Add(slot);
-                normalColors.Add(materials[slot].GetColor(BaseColorId));
+                normalColors.Add(materials[slot].GetColor(colorId));
+                colorIds.Add(colorId);
             }
         }
 
@@ -104,7 +110,8 @@ public class DamageFlash : MonoBehaviour
             Color color = Color.Lerp(normalColors[i], flashColor, amount);
             color.a = normalColors[i].a; // keep the normal transparency
 
-            block.SetColor(BaseColorId, color);
+            block.Clear();                      // start empty, so a colour meant for another material isn't carried over
+            block.SetColor(colorIds[i], color);
             renderers[i].SetPropertyBlock(block, materialSlots[i]);
         }
     }

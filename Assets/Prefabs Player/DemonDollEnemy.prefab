@@ -34,7 +34,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children:
-  - {fileID: 8200000000000000008}
+  - {fileID: 8522774156323416034}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!143 &8200000000000000003
@@ -72,7 +72,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 50237f1198728e64c8b9471a98662d66, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAI
   player: {fileID: 0}
   patrolPoints:
@@ -85,6 +85,7 @@ MonoBehaviour:
   sightAngleDegrees: 147
   closeAwarenessMeters: 0.95
   eyeHeightMeters: 0.8
+  alwaysChase: 0
   chaseSpeedMetersPerSecond: 1.8
   loseSightSeconds: 3
   maxChaseDistanceMeters: 21
@@ -106,6 +107,7 @@ MonoBehaviour:
   separationStrengthMetersPerSecond: 0.6
   stuckCheckSeconds: 0.5
   giveUpAfterStuckCount: 3
+  hurtOnTouch: 0
   contactDamage: 1
   damageCooldownSeconds: 1
   contactPaddingMeters: 0.08
@@ -127,7 +129,7 @@ MonoBehaviour:
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument:
+          m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &8200000000000000005
@@ -140,11 +142,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7fa7fcb1b8b5a47488509134d4cdacb9, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Damageable
   maxHealth: 3
   logDamage: 1
   destroyOnDeath: 1
+  destroyDelaySeconds: 0
   currentHealth: 0
   onDamaged:
     m_PersistentCalls:
@@ -158,7 +161,7 @@ MonoBehaviour:
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument:
+          m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
   onDied:
@@ -174,7 +177,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8e429befb1fe9a0469063f9a0a728df3, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Stompable
   stompDamage: 3
   headWidthMultiplier: 1.6
@@ -190,7 +193,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4b1e8c2d7f3a4e9b8c6d5a2f1e0b9c71, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAnimation
   animator: {fileID: 8200000000000000011}
 --- !u!1001 &8200000000000000009
@@ -253,12 +256,12 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 8200000000000000011}
   m_SourcePrefab: {fileID: 100100000, guid: b9527748312271d4e8616ee3d2242a88, type: 3}
---- !u!4 &8200000000000000008 stripped
+--- !u!4 &8522774156323416034 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: b9527748312271d4e8616ee3d2242a88, type: 3}
   m_PrefabInstance: {fileID: 8200000000000000009}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &8200000000000000010 stripped
+--- !u!1 &9010903904857701720 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: b9527748312271d4e8616ee3d2242a88, type: 3}
   m_PrefabInstance: {fileID: 8200000000000000009}
@@ -270,7 +273,7 @@ Animator:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8200000000000000010}
+  m_GameObject: {fileID: 9010903904857701720}
   m_Enabled: 1
   m_Avatar: {fileID: 9000000, guid: b9527748312271d4e8616ee3d2242a88, type: 3}
   m_Controller: {fileID: 9100000, guid: 6a2f9d4e8b1c4f7a9e3d2c5b8a1f6e42, type: 2}
@@ -280,7 +283,7 @@ Animator:
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
   m_AnimatePhysics: 0
-  m_WarningMessage:
+  m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
