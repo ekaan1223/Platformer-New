@@ -139,7 +139,7 @@ public class BossRoundFight : MonoBehaviour // MonoBehaviour = a script Unity ca
 
     [Header("Boss moving to the next Boss Point (sinks into the ground, rises at the new point)")]
     [Tooltip("How deep the boss sinks before it comes up at the next Boss Point (meters). At least the boss's height.")]
-    [SerializeField, Min(0f)] private float bossSinkDepthMeters = 4f;
+    [SerializeField, Min(0f)] private float bossSinkDepthMeters = 8f;
     [Tooltip("How long sinking down takes (seconds). 0 = the boss jumps there at once, like before.")]
     [SerializeField, Min(0f)] private float bossSinkSeconds = 0.8f;
     [Tooltip("How long the boss stays under the ground before rising (seconds).")]
