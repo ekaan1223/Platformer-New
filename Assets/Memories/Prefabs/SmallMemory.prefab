@@ -115,6 +115,7 @@ MonoBehaviour:
   onCollected:
     m_PersistentCalls:
       m_Calls: []
+  destroyWhenCollected: []
 --- !u!82 &1498760738926708533
 AudioSource:
   m_ObjectHideFlags: 0
