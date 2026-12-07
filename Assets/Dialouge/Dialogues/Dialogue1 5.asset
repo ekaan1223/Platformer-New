@@ -19,10 +19,10 @@ MonoBehaviour:
     text: "\"Everyone here is acting strangely. No one answered me\u2014one of them
       even said I had been carved!\""
     voiceLine: {fileID: 0}
-    secondsOnScreen: 5
+    secondsOnScreen: 3
   - portrait: {fileID: 21300000, guid: 6cf0c7431e7636944aaed42067e872a6, type: 3}
     border: {fileID: 0}
     speakerName: Ellis
     text: '"What is wrong with all of you?"'
     voiceLine: {fileID: 0}
-    secondsOnScreen: 5
+    secondsOnScreen: 3

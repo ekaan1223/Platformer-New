@@ -18,4 +18,4 @@ MonoBehaviour:
     speakerName: Ellis
     text: "\"I had better turn back\u2014I must find Violet.\""
     voiceLine: {fileID: 0}
-    secondsOnScreen: 5
+    secondsOnScreen: 3

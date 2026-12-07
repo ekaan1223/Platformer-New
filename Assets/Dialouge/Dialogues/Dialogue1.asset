@@ -18,4 +18,4 @@ MonoBehaviour:
     speakerName: Ellis
     text: '"I must find a way to climb up here."'
     voiceLine: {fileID: 0}
-    secondsOnScreen: 5
+    secondsOnScreen: 3
