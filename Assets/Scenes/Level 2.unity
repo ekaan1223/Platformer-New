@@ -14,7 +14,7 @@ OcclusionCullingSettings:
 RenderSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 10
-  m_Fog: 0
+  m_Fog: 1
   m_FogColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   m_FogMode: 3
   m_FogDensity: 0.01
@@ -23,7 +23,7 @@ RenderSettings:
   m_AmbientSkyColor: {r: 0.212, g: 0.227, b: 0.259, a: 1}
   m_AmbientEquatorColor: {r: 0.114, g: 0.125, b: 0.133, a: 1}
   m_AmbientGroundColor: {r: 0.047, g: 0.043, b: 0.035, a: 1}
-  m_AmbientIntensity: 0.2
+  m_AmbientIntensity: 0
   m_AmbientMode: 0
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
   m_SkyboxMaterial: {fileID: 2100000, guid: eac2ef371405749e0bd050b4c3272f16, type: 2}
@@ -2023,6 +2023,34 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1344658609}
     m_Modifications:
+    - target: {fileID: 1755976464957882955, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: b5edc12e0301ccf4dbe8a9be1aadc5f2, type: 2}
+    - target: {fileID: 4261459418969268058, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 30c369095ad5a0f409717134517423fc, type: 2}
+    - target: {fileID: 4261459418969268058, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: cdb83c0a34f2b0c4289754205b24a116, type: 2}
+    - target: {fileID: 4261459418969268058, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
+      propertyPath: 'm_Materials.Array.data[3]'
+      value: 
+      objectReference: {fileID: 2100000, guid: ef05ae7328c1ba643b2d358c4d6d5688, type: 2}
+    - target: {fileID: 4261459418969268058, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
+      propertyPath: 'm_Materials.Array.data[4]'
+      value: 
+      objectReference: {fileID: 2100000, guid: ef05ae7328c1ba643b2d358c4d6d5688, type: 2}
+    - target: {fileID: 6123456105688006789, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2538ba646e8a0114b8dc33de35d07807, type: 2}
+    - target: {fileID: 8160359295398371555, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 9d660ce5350302d4aa845e6e48d9067d, type: 2}
     - target: {fileID: 8200000000000000001, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
       propertyPath: m_Name
       value: DemonDollEnemy (2)
@@ -2071,6 +2099,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 444374908}
+    - target: {fileID: 8755746222675305834, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2cb979b789f1bee488ca4fffcf92df2b, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3532,6 +3564,34 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1344658609}
     m_Modifications:
+    - target: {fileID: 1755976464957882955, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: b5edc12e0301ccf4dbe8a9be1aadc5f2, type: 2}
+    - target: {fileID: 2744746162519799551, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 6a1d283c781ec3e4394304e8adaf35d6, type: 2}
+    - target: {fileID: 4261459418969268058, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 30c369095ad5a0f409717134517423fc, type: 2}
+    - target: {fileID: 4261459418969268058, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
+      propertyPath: 'm_Materials.Array.data[3]'
+      value: 
+      objectReference: {fileID: 2100000, guid: ef05ae7328c1ba643b2d358c4d6d5688, type: 2}
+    - target: {fileID: 4261459418969268058, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
+      propertyPath: 'm_Materials.Array.data[4]'
+      value: 
+      objectReference: {fileID: 2100000, guid: ef05ae7328c1ba643b2d358c4d6d5688, type: 2}
+    - target: {fileID: 6123456105688006789, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 6a1d283c781ec3e4394304e8adaf35d6, type: 2}
+    - target: {fileID: 8160359295398371555, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 9d660ce5350302d4aa845e6e48d9067d, type: 2}
     - target: {fileID: 8200000000000000001, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
       propertyPath: m_Name
       value: DemonDollEnemy (6)
@@ -3580,6 +3640,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 444374908}
+    - target: {fileID: 8755746222675305834, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2cb979b789f1bee488ca4fffcf92df2b, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -7189,7 +7253,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: -5385988323297770152, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: -3910990755373119420, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      insertIndex: 134
+      addedObject: {fileID: 1343013466}
+    - targetCorrespondingSourceObject: {fileID: -3910990755373119420, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      insertIndex: 136
+      addedObject: {fileID: 1157649265}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: -3285541216602498402, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       insertIndex: -1
@@ -8514,6 +8584,34 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1344658609}
     m_Modifications:
+    - target: {fileID: 1755976464957882955, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: becbf5148f4d54446b271852bd0a84d4, type: 2}
+    - target: {fileID: 4261459418969268058, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 30c369095ad5a0f409717134517423fc, type: 2}
+    - target: {fileID: 4261459418969268058, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: cdb83c0a34f2b0c4289754205b24a116, type: 2}
+    - target: {fileID: 4261459418969268058, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
+      propertyPath: 'm_Materials.Array.data[3]'
+      value: 
+      objectReference: {fileID: 2100000, guid: ef05ae7328c1ba643b2d358c4d6d5688, type: 2}
+    - target: {fileID: 4261459418969268058, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
+      propertyPath: 'm_Materials.Array.data[4]'
+      value: 
+      objectReference: {fileID: 2100000, guid: ef05ae7328c1ba643b2d358c4d6d5688, type: 2}
+    - target: {fileID: 6123456105688006789, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 6a1d283c781ec3e4394304e8adaf35d6, type: 2}
+    - target: {fileID: 8160359295398371555, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 9d660ce5350302d4aa845e6e48d9067d, type: 2}
     - target: {fileID: 8200000000000000001, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
       propertyPath: m_Name
       value: DemonDollEnemy (3)
@@ -8562,6 +8660,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 444374908}
+    - target: {fileID: 8755746222675305834, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2cb979b789f1bee488ca4fffcf92df2b, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -8742,6 +8844,30 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1344658609}
     m_Modifications:
+    - target: {fileID: 1755976464957882955, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: becbf5148f4d54446b271852bd0a84d4, type: 2}
+    - target: {fileID: 4261459418969268058, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 30c369095ad5a0f409717134517423fc, type: 2}
+    - target: {fileID: 4261459418969268058, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
+      propertyPath: 'm_Materials.Array.data[3]'
+      value: 
+      objectReference: {fileID: 2100000, guid: ef05ae7328c1ba643b2d358c4d6d5688, type: 2}
+    - target: {fileID: 4261459418969268058, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
+      propertyPath: 'm_Materials.Array.data[4]'
+      value: 
+      objectReference: {fileID: 2100000, guid: ef05ae7328c1ba643b2d358c4d6d5688, type: 2}
+    - target: {fileID: 6123456105688006789, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2538ba646e8a0114b8dc33de35d07807, type: 2}
+    - target: {fileID: 8160359295398371555, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 9d660ce5350302d4aa845e6e48d9067d, type: 2}
     - target: {fileID: 8200000000000000001, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
       propertyPath: m_Name
       value: DemonDollEnemy (1)
@@ -8790,6 +8916,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 444374908}
+    - target: {fileID: 8755746222675305834, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2cb979b789f1bee488ca4fffcf92df2b, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -8904,6 +9034,34 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1344658609}
     m_Modifications:
+    - target: {fileID: 1755976464957882955, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: b5edc12e0301ccf4dbe8a9be1aadc5f2, type: 2}
+    - target: {fileID: 4261459418969268058, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 30c369095ad5a0f409717134517423fc, type: 2}
+    - target: {fileID: 4261459418969268058, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: cdb83c0a34f2b0c4289754205b24a116, type: 2}
+    - target: {fileID: 4261459418969268058, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
+      propertyPath: 'm_Materials.Array.data[3]'
+      value: 
+      objectReference: {fileID: 2100000, guid: ef05ae7328c1ba643b2d358c4d6d5688, type: 2}
+    - target: {fileID: 4261459418969268058, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
+      propertyPath: 'm_Materials.Array.data[4]'
+      value: 
+      objectReference: {fileID: 2100000, guid: ef05ae7328c1ba643b2d358c4d6d5688, type: 2}
+    - target: {fileID: 6123456105688006789, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 6a1d283c781ec3e4394304e8adaf35d6, type: 2}
+    - target: {fileID: 8160359295398371555, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 9d660ce5350302d4aa845e6e48d9067d, type: 2}
     - target: {fileID: 8200000000000000001, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
       propertyPath: m_Name
       value: DemonDollEnemy
@@ -8952,6 +9110,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 444374908}
+    - target: {fileID: 8755746222675305834, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2cb979b789f1bee488ca4fffcf92df2b, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -9214,6 +9376,84 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -3109723413459109259, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+--- !u!1001 &961069328
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1098949325}
+    m_Modifications:
+    - target: {fileID: 536531084368641652, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_Color.b
+      value: 0.48584908
+      objectReference: {fileID: 0}
+    - target: {fileID: 536531084368641652, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_Color.g
+      value: 0.7589918
+      objectReference: {fileID: 0}
+    - target: {fileID: 536531084368641652, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 536531084368641652, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_Shadows.m_Type
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 34.09448
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 9.82
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 22.93016
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4089854101717298833, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_Name
+      value: Hotel Candle Light (6)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+--- !u!4 &961069329 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+  m_PrefabInstance: {fileID: 961069328}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &966069470 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2194739246714126506, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
@@ -10074,6 +10314,11 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -8145249675765333613, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+--- !u!4 &1092064866 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -3910990755373119420, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+  m_PrefabInstance: {fileID: 814343449}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1098949324
 GameObject:
   m_ObjectHideFlags: 0
@@ -10104,8 +10349,10 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1362357474}
+  - {fileID: 961069329}
   - {fileID: 455426784}
   - {fileID: 489498042}
+  - {fileID: 1495805210}
   - {fileID: 820997493}
   - {fileID: 1746163978}
   - {fileID: 2023735848}
@@ -10342,6 +10589,122 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.4421539, y: 0.64020634, z: 0.76040745}
   m_Center: {x: -1.4475288, y: -0.03297758, z: -1.5104909}
+--- !u!1 &1157649264
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1157649265}
+  - component: {fileID: 1157649268}
+  - component: {fileID: 1157649267}
+  - component: {fileID: 1157649266}
+  m_Layer: 8
+  m_Name: iron_chandelier_01.085 (1)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1157649265
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1157649264}
+  serializedVersion: 2
+  m_LocalRotation: {x: 1, y: -0, z: -0, w: 0.0000000754979}
+  m_LocalPosition: {x: 4.1254196, y: -0.029999256, z: -12.01}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1092064866}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!64 &1157649266
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1157649264}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -373468410617244095, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+--- !u!23 &1157649267
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1157649264}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2618932785196106657, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+  - {fileID: -7799992741843865410, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+  - {fileID: 4835313299013517021, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+  - {fileID: 330925653933988758, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &1157649268
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1157649264}
+  m_Mesh: {fileID: -373468410617244095, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
 --- !u!1 &1163983016 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -2910574534539065289, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
@@ -10925,6 +11288,26 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1344658609}
     m_Modifications:
+    - target: {fileID: 1755976464957882955, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: becbf5148f4d54446b271852bd0a84d4, type: 2}
+    - target: {fileID: 2744746162519799551, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2538ba646e8a0114b8dc33de35d07807, type: 2}
+    - target: {fileID: 4261459418969268058, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 30c369095ad5a0f409717134517423fc, type: 2}
+    - target: {fileID: 6123456105688006789, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 6a1d283c781ec3e4394304e8adaf35d6, type: 2}
+    - target: {fileID: 8160359295398371555, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 9d660ce5350302d4aa845e6e48d9067d, type: 2}
     - target: {fileID: 8200000000000000001, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
       propertyPath: m_Name
       value: DemonDollEnemy (4)
@@ -10973,6 +11356,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 444374908}
+    - target: {fileID: 8755746222675305834, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2cb979b789f1bee488ca4fffcf92df2b, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -11608,6 +11995,122 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.41921213, y: 1.82, z: 0.9692122}
   m_Center: {x: -0.0000018924475, y: 0.8600001, z: 0.0000013113022}
+--- !u!1 &1343013465
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1343013466}
+  - component: {fileID: 1343013469}
+  - component: {fileID: 1343013468}
+  - component: {fileID: 1343013467}
+  m_Layer: 8
+  m_Name: iron_chandelier_01.005 (1)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1343013466
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1343013465}
+  serializedVersion: 2
+  m_LocalRotation: {x: 1, y: -0, z: -0, w: 0.0000000754979}
+  m_LocalPosition: {x: -6.6621103, y: -0.03, z: -12.01}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1092064866}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!64 &1343013467
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1343013465}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 8155063782982672100, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+--- !u!23 &1343013468
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1343013465}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2618932785196106657, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+  - {fileID: -7799992741843865410, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+  - {fileID: 4835313299013517021, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+  - {fileID: 330925653933988758, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &1343013469
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1343013465}
+  m_Mesh: {fileID: 8155063782982672100, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
 --- !u!1 &1343219451
 GameObject:
   m_ObjectHideFlags: 0
@@ -12533,6 +13036,38 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1344658609}
     m_Modifications:
+    - target: {fileID: 1755976464957882955, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: becbf5148f4d54446b271852bd0a84d4, type: 2}
+    - target: {fileID: 2744746162519799551, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 6a1d283c781ec3e4394304e8adaf35d6, type: 2}
+    - target: {fileID: 4261459418969268058, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 30c369095ad5a0f409717134517423fc, type: 2}
+    - target: {fileID: 4261459418969268058, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: cdb83c0a34f2b0c4289754205b24a116, type: 2}
+    - target: {fileID: 4261459418969268058, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
+      propertyPath: 'm_Materials.Array.data[3]'
+      value: 
+      objectReference: {fileID: 2100000, guid: ef05ae7328c1ba643b2d358c4d6d5688, type: 2}
+    - target: {fileID: 4261459418969268058, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
+      propertyPath: 'm_Materials.Array.data[4]'
+      value: 
+      objectReference: {fileID: 2100000, guid: ef05ae7328c1ba643b2d358c4d6d5688, type: 2}
+    - target: {fileID: 6123456105688006789, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2538ba646e8a0114b8dc33de35d07807, type: 2}
+    - target: {fileID: 8160359295398371555, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 9d660ce5350302d4aa845e6e48d9067d, type: 2}
     - target: {fileID: 8200000000000000001, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
       propertyPath: m_Name
       value: DemonDollEnemy (5)
@@ -12581,6 +13116,10 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 444374908}
+    - target: {fileID: 8755746222675305834, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2cb979b789f1bee488ca4fffcf92df2b, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -12726,6 +13265,84 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 1221545879962699810, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+--- !u!1001 &1495805209
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1098949325}
+    m_Modifications:
+    - target: {fileID: 536531084368641652, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_Color.b
+      value: 0.48584908
+      objectReference: {fileID: 0}
+    - target: {fileID: 536531084368641652, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_Color.g
+      value: 0.7589918
+      objectReference: {fileID: 0}
+    - target: {fileID: 536531084368641652, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 536531084368641652, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_Shadows.m_Type
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 45.13448
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 9.93
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 22.83816
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4089854101717298833, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_Name
+      value: Hotel Candle Light (7)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+--- !u!4 &1495805210 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+  m_PrefabInstance: {fileID: 1495805209}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1500208878 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -2013863567698460154, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
