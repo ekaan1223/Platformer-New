@@ -1044,6 +1044,92 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 0}
+--- !u!1001 &110561938
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1098949325}
+    m_Modifications:
+    - target: {fileID: 536531084368641652, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_Type
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 536531084368641652, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_Range
+      value: 4.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 536531084368641652, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_Intensity
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 536531084368641652, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_SpotAngle
+      value: 88
+      objectReference: {fileID: 0}
+    - target: {fileID: 536531084368641652, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_InnerSpotAngle
+      value: 16
+      objectReference: {fileID: 0}
+    - target: {fileID: 536531084368641652, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_Shadows.m_Type
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 45.399097
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2.382759
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 11.505818
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.00000011966695
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.000000110557544
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.7345105
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.67859733
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4089854101717298833, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_Name
+      value: "Hotel Candle Light - MasaLambas\u01315"
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+--- !u!4 &110561939 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+  m_PrefabInstance: {fileID: 110561938}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &111201916 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -8324608997699360874, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
@@ -4454,6 +4540,92 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c42e45c3cb8042741adb2859e1c95b99, type: 3}
+--- !u!1001 &640882796
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1098949325}
+    m_Modifications:
+    - target: {fileID: 536531084368641652, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_Type
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 536531084368641652, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_Range
+      value: 4.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 536531084368641652, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_Intensity
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 536531084368641652, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_SpotAngle
+      value: 88
+      objectReference: {fileID: 0}
+    - target: {fileID: 536531084368641652, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_InnerSpotAngle
+      value: 16
+      objectReference: {fileID: 0}
+    - target: {fileID: 536531084368641652, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_Shadows.m_Type
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 50.169994
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2.382759
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 11.602807
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.00000011966695
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.000000110557544
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.7345105
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.67859733
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4089854101717298833, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_Name
+      value: "Hotel Candle Light - MasaLambas\u01315"
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+--- !u!4 &640882797 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+  m_PrefabInstance: {fileID: 640882796}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &644788982 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -3196036324630223459, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
@@ -5879,8 +6051,16 @@ PrefabInstance:
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -6168614762198867888, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: "MasaLambas\u01315"
+      objectReference: {fileID: 0}
+    - target: {fileID: -6168614762198867888, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -6112224130079917507, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: "MasaLambas\u01313"
       objectReference: {fileID: 0}
     - target: {fileID: -6112224130079917507, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
@@ -6167,6 +6347,10 @@ PrefabInstance:
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -3180050939096312747, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: "MasaLambas\u01314"
+      objectReference: {fileID: 0}
+    - target: {fileID: -3180050939096312747, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
@@ -6361,6 +6545,10 @@ PrefabInstance:
     - target: {fileID: -606979052951497797, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -549657192374217041, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: "MasaLambas\u0131"
       objectReference: {fileID: 0}
     - target: {fileID: -549657192374217041, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
@@ -6581,6 +6769,10 @@ PrefabInstance:
     - target: {fileID: 1910826679806147555, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 1914678736607767849, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: "Ayakl\u0131Lamba"
       objectReference: {fileID: 0}
     - target: {fileID: 1914678736607767849, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
@@ -6811,6 +7003,10 @@ PrefabInstance:
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 4112044755523718325, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: "Ayakl\u0131Lamba"
+      objectReference: {fileID: 0}
+    - target: {fileID: 4112044755523718325, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
@@ -6837,6 +7033,10 @@ PrefabInstance:
     - target: {fileID: 4393751793247751914, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 4495511936076991977, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: "MasaLambas\u01315"
       objectReference: {fileID: 0}
     - target: {fileID: 4495511936076991977, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
@@ -6905,6 +7105,10 @@ PrefabInstance:
     - target: {fileID: 5407373110485644217, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 5534502284072135423, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: "Ayakl\u0131Lamba"
       objectReference: {fileID: 0}
     - target: {fileID: 5534502284072135423, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
@@ -7217,6 +7421,10 @@ PrefabInstance:
     - target: {fileID: 8940001873634319283, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 8946998824797844555, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: "MasaLambas\u01312"
       objectReference: {fileID: 0}
     - target: {fileID: 8946998824797844555, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
@@ -10357,6 +10565,12 @@ Transform:
   - {fileID: 1746163978}
   - {fileID: 2023735848}
   - {fileID: 1433972782}
+  - {fileID: 1371098679}
+  - {fileID: 1866734295}
+  - {fileID: 1359644900}
+  - {fileID: 1806648288}
+  - {fileID: 110561939}
+  - {fileID: 640882797}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1100906712 stripped
@@ -12469,6 +12683,92 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 2709179253854387868, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+--- !u!1001 &1359644899
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1098949325}
+    m_Modifications:
+    - target: {fileID: 536531084368641652, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_Type
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 536531084368641652, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_Range
+      value: 4.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 536531084368641652, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_Intensity
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 536531084368641652, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_SpotAngle
+      value: 88
+      objectReference: {fileID: 0}
+    - target: {fileID: 536531084368641652, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_InnerSpotAngle
+      value: 16
+      objectReference: {fileID: 0}
+    - target: {fileID: 536531084368641652, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_Shadows.m_Type
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 50.32555
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 12.22578
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 11.602807
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.00000011966695
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.000000110557544
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.7345105
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.67859733
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4089854101717298833, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_Name
+      value: "Hotel Candle Light - MasaLambas\u01312"
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+--- !u!4 &1359644900 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+  m_PrefabInstance: {fileID: 1359644899}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1362357474 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
@@ -12559,6 +12859,84 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+--- !u!1001 &1371098678
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1098949325}
+    m_Modifications:
+    - target: {fileID: 536531084368641652, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_Type
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 536531084368641652, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_Intensity
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 536531084368641652, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_Lightmapping
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 536531084368641652, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_BounceIntensity
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 44.291122
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 12.681779
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 20.244766
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.27126035
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.26993442
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.65488005
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.651679
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4089854101717298833, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_Name
+      value: "Hotel Candle Light - Ayakl\u0131Lamba"
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+--- !u!4 &1371098679 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+  m_PrefabInstance: {fileID: 1371098678}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1375262363 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6386632603360808405, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
@@ -15305,6 +15683,84 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 2358719888501341901, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+--- !u!1001 &1806648287
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1098949325}
+    m_Modifications:
+    - target: {fileID: 536531084368641652, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_Type
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 536531084368641652, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_Intensity
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 536531084368641652, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_Lightmapping
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 536531084368641652, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_BounceIntensity
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 44.257587
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2.753415
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 20.244766
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.27126035
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.26993442
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.65488005
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.651679
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4089854101717298833, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_Name
+      value: "Hotel Candle Light - Ayakl\u0131Lamba"
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+--- !u!4 &1806648288 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+  m_PrefabInstance: {fileID: 1806648287}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1810857954 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5884286147849546948, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
@@ -15629,6 +16085,92 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -1824087727244079713, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+--- !u!1001 &1866734294
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1098949325}
+    m_Modifications:
+    - target: {fileID: 536531084368641652, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_Type
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 536531084368641652, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_Range
+      value: 4.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 536531084368641652, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_Intensity
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 536531084368641652, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_SpotAngle
+      value: 88
+      objectReference: {fileID: 0}
+    - target: {fileID: 536531084368641652, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_InnerSpotAngle
+      value: 16
+      objectReference: {fileID: 0}
+    - target: {fileID: 536531084368641652, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_Shadows.m_Type
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 45.4133
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 12.22578
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 11.481769
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.00000011966695
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.000000110557544
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.7345105
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.67859733
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4089854101717298833, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+      propertyPath: m_Name
+      value: "Hotel Candle Light - MasaLambas\u0131"
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+--- !u!4 &1866734295 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1769965139550622332, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
+  m_PrefabInstance: {fileID: 1866734294}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1873258817 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2911066113121650943, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
