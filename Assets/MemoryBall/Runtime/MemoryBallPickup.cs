@@ -18,6 +18,12 @@ public sealed class MemoryBallPickup : MonoBehaviour
     {
         if (collected) return;
 
+        // If this ball is one of the level's memories (MemorySmall / MemoryMain on the same object), ask it first.
+        // It counts the memory, plays its sound and text. A still-locked main memory says no: the ball stays.
+        // false = the memory script must not hide/remove the ball itself, the dissolve below does that.
+        MemoryPickup memory = GetComponent<MemoryPickup>();
+        if (memory != null && !memory.Collect(false)) return;
+
         collected = true;
         if (onCollected != null) onCollected.Invoke();
 

@@ -14,12 +14,12 @@ public class MemoryMain : MemoryPickup // built on MemoryPickup (touching, sound
     [Tooltip("A semi-transparent material shown while locked. EVERY material slot of the model is replaced " +
              "with it. Make it with Surface Type = Transparent (URP) or Rendering Mode = Fade (Standard).")]
     [SerializeField] private Material lockedMaterial;
-    [Tooltip("The conversation shown when the player touches it while it is locked (e.g. 'I need the other memories first'). Empty = no text.")]
+    [Tooltip("The conversation shown when the player presses E on it while it is locked (e.g. 'I need the other memories first'). Empty = no text.")]
     [SerializeField] private DialogueData lockedHint;
 
     [Header("Events (hook VFX / sound / UI here)")]
     [SerializeField] private UnityEvent onUnlocked;
-    [Tooltip("Fires when the player touches it while it is still locked. Later: a 'collect 3 small memories' hint.")]
+    [Tooltip("Fires when the player presses E on it while it is still locked. Later: a 'collect 3 small memories' hint.")]
     [SerializeField] private UnityEvent onTouchedWhileLocked;
 
     private List<Renderer> renderers = new List<Renderer>();             // the model's parts

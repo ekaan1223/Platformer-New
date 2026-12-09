@@ -2,12 +2,13 @@ using UnityEngine;        // gives us access to Unity classes (MonoBehaviour, Co
 using UnityEngine.Events; // gives us UnityEvent (the event lists you can fill in the Inspector)
 
 // MEMORY PICKUP
-// The shared behaviour of every memory collectible: notice the player touching it, fade its sound out, hide it,
-// and remove it. WHAT collecting means is left to the two child scripts, MemorySmall and MemoryMain.
+// The shared behaviour of every memory collectible: get collected when the player presses the interact key (E)
+// on it, fade its sound out, hide it, and remove it. WHAT collecting means is left to the two child scripts, MemorySmall and MemoryMain.
 // That is "inheritance": one parent class, two children that fill in the blanks ("abstract" = this one is only
 // the parent, it can't be put on an object by itself).
-// Needs a trigger collider (a SphereCollider is added automatically and set to Is Trigger).
-// The player is recognised through PlayerController.IsPlayer, so no tag is needed.
+// Walking over it does NOT collect it any more. The E key is handled by the Interactable on the same object,
+// which calls MemoryBallPickup.Collect, and that asks this script through Collect(...) (locked main memory = no).
+// Needs a trigger collider (a SphereCollider is added automatically and set to Is Trigger); it is also the E zone.
 
 [RequireComponent(typeof(SphereCollider))] // Unity adds a SphereCollider automatically if the object has none
 public abstract class MemoryPickup : MonoBehaviour // MonoBehaviour = a script Unity can put on an object
@@ -52,6 +53,11 @@ public abstract class MemoryPickup : MonoBehaviour // MonoBehaviour = a script U
         for (int i = 0; i < colliders.Length; i++) colliders[i].isTrigger = true; // a pickup must never block the player
 
         if (memoryAudio == null) memoryAudio = GetComponentInChildren<MemoryAudio>();
+
+        // The memory removes itself once collected, so the Interactable's "Interact Only Once" is not needed.
+        // Turned off here so pressing E on a still-locked main memory does not use up its only press.
+        Interactable interactable = GetComponent<Interactable>();
+        if (interactable != null) interactable.interactOnlyOnce = false;
     }
 
     // Start runs once, after every Awake (so the tracker exists by now).
@@ -60,34 +66,34 @@ public abstract class MemoryPickup : MonoBehaviour // MonoBehaviour = a script U
         if (Tracker == null) Debug.LogError(name + ": there is no LevelMemoryTracker in the scene. Add one to an empty object.", this);
     }
 
-    // Unity calls this when something walks into the trigger.
-    private void OnTriggerEnter(Collider other)
+    // Called when the player presses E on this memory (MemoryBallPickup calls it).
+    // hideAndRemove = true: this script hides the model and removes the object itself.
+    // hideAndRemove = false: another script (MemoryBallPickup's dissolve) takes care of that.
+    // Returns true if it was collected, false if it is still locked (then the locked hint is shown).
+    public bool Collect(bool hideAndRemove)
     {
-        if (collected || !PlayerController.IsPlayer(other)) return; // already collected, or not the player
-        if (!TryCollect()) HandleCollectBlocked();                  // locked: let the child react (a hint)
-    }
-
-    // Stay matters for the locked main memory: if you are standing inside it when it unlocks, Enter will not fire
-    // again, but Stay still does. (IsPlayer is cheap, so checking every physics step is fine.)
-    private void OnTriggerStay(Collider other)
-    {
-        if (collected || !PlayerController.IsPlayer(other)) return;
-        TryCollect();
+        if (collected) return false;          // already collected
+        if (TryCollect(hideAndRemove)) return true;
+        HandleCollectBlocked();               // locked: let the child react (a hint)
+        return false;
     }
 
     // Collects the memory if it is allowed. Returns false if it is still locked.
-    private bool TryCollect()
+    private bool TryCollect(bool hideAndRemove)
     {
         if (collected || !CanBeCollected) return false;
 
         collected = true;
         for (int i = 0; i < colliders.Length; i++) colliders[i].enabled = false; // no more touches
 
-        Renderer[] renderers = GetComponentsInChildren<Renderer>(); // once, at the moment of collecting
-        for (int i = 0; i < renderers.Length; i++) renderers[i].enabled = false; // hide the model
+        if (hideAndRemove) // only when no other script plays its own disappearing effect
+        {
+            Renderer[] renderers = GetComponentsInChildren<Renderer>(); // once, at the moment of collecting
+            for (int i = 0; i < renderers.Length; i++) renderers[i].enabled = false; // hide the model
 
-        Light[] lights = GetComponentsInChildren<Light>();
-        for (int i = 0; i < lights.Length; i++) lights[i].enabled = false; // a glow placed on the memory goes out with it
+            Light[] lights = GetComponentsInChildren<Light>();
+            for (int i = 0; i < lights.Length; i++) lights[i].enabled = false; // a glow placed on the memory goes out with it
+        }
 
         if (memoryAudio != null) memoryAudio.FadeOutAndStop(audioFadeOutSeconds);
 
@@ -114,7 +120,7 @@ public abstract class MemoryPickup : MonoBehaviour // MonoBehaviour = a script U
             }
         }
 
-        Destroy(gameObject, audioFadeOutSeconds); // wait for the sound to finish fading before the object disappears
+        if (hideAndRemove) Destroy(gameObject, audioFadeOutSeconds); // wait for the sound to finish fading before the object disappears
         return true;
     }
 

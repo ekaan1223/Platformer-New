@@ -50,7 +50,7 @@ Material:
     - _VignetteRadiusPower: 7.86
     m_Colors:
     - _Color: {r: 0, g: 9.872172, b: 38.937145, a: 1}
-    - _PrimaryColor: {r: 0.23784798, g: 0, b: 0.34493512, a: 1}
-    - _SecondaryColor: {r: 0, g: 0.05583956, b: 0.57434916, a: 1}
+    - _PrimaryColor: {r: 0.24, g: 0, b: 0.34, a: 1}
+    - _SecondaryColor: {r: 0, g: 0.06, b: 0.57, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
