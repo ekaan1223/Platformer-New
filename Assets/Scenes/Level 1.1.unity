@@ -6835,6 +6835,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: PlayerStuffs (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 5498897673273941337, guid: 0d554acf16a1a364091375d7f8e31ec1, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 3.5897067
+      objectReference: {fileID: 0}
+    - target: {fileID: 5498897673273941337, guid: 0d554acf16a1a364091375d7f8e31ec1, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -6.3461137
+      objectReference: {fileID: 0}
     - target: {fileID: 6019613612104002845, guid: 0d554acf16a1a364091375d7f8e31ec1, type: 3}
       propertyPath: m_LocalPosition.x
       value: -3.37
@@ -18940,7 +18948,7 @@ MonoBehaviour:
     m_Bits: 1
   m_VolumeTrigger: {fileID: 0}
   m_VolumeFrameworkUpdateModeOption: 2
-  m_RenderPostProcessing: 0
+  m_RenderPostProcessing: 1
   m_Antialiasing: 0
   m_AntialiasingQuality: 2
   m_StopNaN: 0
