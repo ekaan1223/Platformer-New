@@ -343,34 +343,34 @@ MonoBehaviour:
     _Speed: 1
     _Scale: 1
   - note: '1: Memory 1'
-    _PrimaryColor: {r: 0.24, g: 0, b: 0.34, a: 1}
+    _PrimaryColor: {r: 0.000234375, g: 0, b: 0.00033203125, a: 1}
     _SecondaryColor: {r: 0, g: 0.06, b: 0.57, a: 1}
-    _VignetteIntensity: 25.05
-    _VignetteRadiusPower: 86.4
+    _VignetteIntensity: 1
+    _VignetteRadiusPower: 10
     _Speed: 1
-    _Scale: 125.9
+    _Scale: 10
   - note: '2: Memory 2'
-    _PrimaryColor: {r: 0.24, g: 0, b: 0.34, a: 1}
+    _PrimaryColor: {r: 0.039585236, g: 0, b: 0.05607909, a: 1}
     _SecondaryColor: {r: 0, g: 0.06, b: 0.57, a: 1}
-    _VignetteIntensity: 0.5
-    _VignetteRadiusPower: 7.86
+    _VignetteIntensity: 1
+    _VignetteRadiusPower: 10
     _Speed: 1
-    _Scale: 21.13
+    _Scale: 10
   - note: '3: Memory 3'
     _PrimaryColor: {r: 0.24, g: 0, b: 0.34, a: 1}
-    _SecondaryColor: {r: 0, g: 0.06, b: 0.57, a: 1}
-    _VignetteIntensity: 0.5
-    _VignetteRadiusPower: 7.86
+    _SecondaryColor: {r: 0, g: 0.3153767, b: 2.9960787, a: 1}
+    _VignetteIntensity: 1
+    _VignetteRadiusPower: 11
     _Speed: 1
-    _Scale: 21.13
+    _Scale: 10
   - note: '4: Last memory (next level''s colors)'
     _PrimaryColor: {r: 0.24, g: 0, b: 0.34, a: 1}
-    _SecondaryColor: {r: 0, g: 0.06, b: 0.57, a: 1}
-    _VignetteIntensity: 0.5
-    _VignetteRadiusPower: 7.86
+    _SecondaryColor: {r: 0, g: 0.24, b: 2.28, a: 1}
+    _VignetteIntensity: 1
+    _VignetteRadiusPower: 12
     _Speed: 1
-    _Scale: 21.13
-  transitionSeconds: 0.8
+    _Scale: 15
+  transitionSeconds: 1
   listenToMemoryTracker: 1
 --- !u!4 &15809032
 Transform:
