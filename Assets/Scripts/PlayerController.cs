@@ -1,4 +1,4 @@
-using UnityEngine;                // gives us access to Unity classes (MonoBehaviour, Vector3, Physics, Animator, etc.)
+﻿using UnityEngine;                // gives us access to Unity classes (MonoBehaviour, Vector3, Physics, Animator, etc.)
 using UnityEngine.InputSystem;    // gives us access to the new Input System (InputAction, keyboard/gamepad bindings)
 
 // PLAYER CONTROLLER
@@ -77,6 +77,9 @@ public class PlayerController : MonoBehaviour   // MonoBehaviour = a script Unit
     public float jumpReleaseMultiplier = 0.4f; // upward speed is multiplied by this when jump is let go early (short hop). 1 = always full height
 
     [Header("Dash")]
+    public float dashWindupSeconds = 0f;     // optional tiny crouch before the dash shoots off: the player hangs still for this long. 0 = instant (a pause reads as lag). Keep equal to PlayerMoveClipBuilder.DashWindupSeconds
+    [Range(0f, 1f)]
+    public float dashWindupSpeedFraction = 0.15f; // how much of the current speed is kept while winding up (0 = stop dead)
     public float dashSpeed = 10f;            // speed during the dash (m/s)
     public float dashSeconds = 0.15f;        // how long one dash lasts
     public float dashCooldownSeconds = 0.35f; // wait time after a dash before the next one
@@ -147,6 +150,13 @@ public class PlayerController : MonoBehaviour   // MonoBehaviour = a script Unit
 
     public event System.Action Landed; // a "shout" sent the frame we touch the ground again. PlayerStomp listens to it to end the stomp combo
 
+    // Dash "shouts", for effects (PlayerDashEffects: particles, camera shake, sound). DashDirection says which way.
+    public event System.Action DashWindupStarted; // dash pressed: the short crouch begins
+    public event System.Action DashLaunched;      // the crouch is over: the player shoots off
+    public event System.Action DashEnded;         // the dash is over (ran out, or cancelled by a jump, ladder, launch, death...)
+    public Vector3 DashDirection { get { return dashDirection; } } // the current / last dash direction (flat, length 1)
+    public bool IsDashWindingUp { get { return IsDashing && dashWindupLeft > 0f; } } // true during the crouch before the dash moves
+
     // THE player of this scene (set in Awake, emptied in OnDestroy). Every other script finds the player through this,
     // instead of searching the whole scene (enemies, the boss, the camera, pickups, doors...). null = no player (yet / any more).
     public static PlayerController Current;
@@ -194,6 +204,7 @@ public class PlayerController : MonoBehaviour   // MonoBehaviour = a script Unit
     // Dash
     private Vector3 dashDirection;     // the direction of the current dash (flat)
     private float dashTimeLeft;        // seconds left in the current dash
+    private float dashWindupLeft;      // seconds left of the crouch before the dash moves (0 = moving)
     private float dashCooldownLeft;    // seconds left before another dash is allowed
     private int airDashesUsed;         // dashes used since the last landing
 
@@ -437,6 +448,7 @@ public class PlayerController : MonoBehaviour   // MonoBehaviour = a script Unit
     {
         if (IsDashing) // during a dash the speed is fixed
         {
+            if (dashWindupLeft > 0f) return;                // winding up: keep the slowed-down speed set in StartDash
             HorizontalVelocity = dashDirection * dashSpeed; // full dash speed in the dash direction
             return;                                         // skip the normal walking code below
         }
@@ -712,6 +724,12 @@ public class PlayerController : MonoBehaviour   // MonoBehaviour = a script Unit
     {
         if (IsDashing) // a dash is running
         {
+            if (dashWindupLeft > 0f)             // still crouching before the burst
+            {
+                dashWindupLeft -= deltaTime;
+                if (dashWindupLeft <= 0f) LaunchDash(); // crouch over: shoot off
+                return;
+            }
             dashTimeLeft -= deltaTime;           // count it down
             if (dashTimeLeft <= 0f) EndDash();   // time is up
             return;                              // can't start a new dash during one
@@ -736,18 +754,31 @@ public class PlayerController : MonoBehaviour   // MonoBehaviour = a script Unit
         isLedgeLifting = false;           // a dash cancels a ledge lift
 
         IsDashing = true;                          // ApplyHorizontal / ApplyVertical / Rotate / ChooseAnimation all check this
-        dashTimeLeft = dashSeconds;                // how long it lasts (counted down in UpdateDash)
+        dashTimeLeft = dashSeconds;                // how long it lasts (counted down in UpdateDash, after the wind-up)
+        dashWindupLeft = dashWindupSeconds;        // the short crouch first (counted down in UpdateDash)
         dashPressedTime = float.NegativeInfinity;  // the press is used up
-        VerticalVelocity = 0f;                     // stop falling / rising
+        VerticalVelocity = 0f;                     // stop falling / rising: the player hangs in the air during the crouch
+        HorizontalVelocity *= dashWindupSpeedFraction; // brake hard into the crouch, so the burst after it stands out
         jumpCutAvailable = false;                  // the dash replaced the jump, nothing to cut
         restartAnimation = true;                   // play the dash sound again
+        if (DashWindupStarted != null) DashWindupStarted();
+        if (dashWindupLeft <= 0f) LaunchDash();    // no wind-up set: go right away
+    }
+
+    // The crouch is over: the dash starts moving (ApplyHorizontal now uses the full dash speed).
+    private void LaunchDash()
+    {
+        dashWindupLeft = 0f;
+        if (DashLaunched != null) DashLaunched();
     }
 
     private void EndDash()
     {
         IsDashing = false;                       // back to normal movement
+        dashWindupLeft = 0f;                     // a dash cancelled during its crouch is over too
         dashCooldownLeft = dashCooldownSeconds;  // start the cooldown
         HorizontalVelocity = Vector3.ClampMagnitude(HorizontalVelocity, dashSpeed * dashExitSpeedFraction); // keep only part of the dash speed
+        if (DashEnded != null) DashEnded();
     }
 
     // =====================================================================================
