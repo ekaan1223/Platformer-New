@@ -22,13 +22,13 @@ public class MemoryEffectController : MonoBehaviour // MonoBehaviour = a script 
     {
         public string note = "Stage";                      // only a label for you in the Inspector, the code does not use it
         [ColorUsage(true, true)]                           // allows bright (HDR) colors, like the material itself
-        public Color primaryColor = new Color(0.24f, 0f, 0.34f, 1f);   // _PrimaryColor
+        public Color _PrimaryColor = new Color(0.24f, 0f, 0.34f, 1f);   // _PrimaryColor
         [ColorUsage(true, true)]
-        public Color secondaryColor = new Color(0f, 0.06f, 0.57f, 1f); // _SecondaryColor
-        public float vignetteIntensity = 1f;                // _VignetteIntensity
-        public float vignetteRadiusPower = 7.86f;           // _VignetteRadiusPower
-        public float speed = 1f;                            // _Speed
-        public float scale = 21.13f;                        // _Scale
+        public Color _SecondaryColor = new Color(0f, 0.06f, 0.57f, 1f); // _SecondaryColor
+        public float _VignetteIntensity = 1f;                // _VignetteIntensity
+        public float _VignetteRadiusPower = 7.86f;           // _VignetteRadiusPower
+        public float _Speed = 1f;                            // _Speed
+        public float _Scale = 21.13f;                        // _Scale
     }
 
     [Header("Material")]
@@ -48,12 +48,12 @@ public class MemoryEffectController : MonoBehaviour // MonoBehaviour = a script 
     public bool listenToMemoryTracker = true;
 
     // The names of the material's properties, turned into numbers once in Awake (faster than using the text every frame).
-    private int primaryColorId;
-    private int secondaryColorId;
-    private int vignetteIntensityId;
-    private int vignetteRadiusPowerId;
-    private int speedId;
-    private int scaleId;
+    private int _PrimaryColorId;
+    private int _SecondaryColorId;
+    private int _VignetteIntensityId;
+    private int _VignetteRadiusPowerId;
+    private int _SpeedId;
+    private int _ScaleId;
 
     private int memoryCount;         // how many memories were collected (= which stage we are going to)
     private bool transitioning;      // true while the slide to the next stage runs
@@ -64,12 +64,12 @@ public class MemoryEffectController : MonoBehaviour // MonoBehaviour = a script 
     // Awake runs once, when the object is created: look up the property numbers.
     private void Awake()
     {
-        primaryColorId = Shader.PropertyToID("_PrimaryColor");
-        secondaryColorId = Shader.PropertyToID("_SecondaryColor");
-        vignetteIntensityId = Shader.PropertyToID("_VignetteIntensity");
-        vignetteRadiusPowerId = Shader.PropertyToID("_VignetteRadiusPower");
-        speedId = Shader.PropertyToID("_Speed");
-        scaleId = Shader.PropertyToID("_Scale");
+        _PrimaryColorId = Shader.PropertyToID("_PrimaryColor");
+        _SecondaryColorId = Shader.PropertyToID("_SecondaryColor");
+        _VignetteIntensityId = Shader.PropertyToID("_VignetteIntensity");
+        _VignetteRadiusPowerId = Shader.PropertyToID("_VignetteRadiusPower");
+        _SpeedId = Shader.PropertyToID("_Speed");
+        _ScaleId = Shader.PropertyToID("_Scale");
     }
 
     // Start runs once, after every object's Awake: show stage 0 and start listening to the tracker.
@@ -145,12 +145,12 @@ public class MemoryEffectController : MonoBehaviour // MonoBehaviour = a script 
         float eased = Mathf.SmoothStep(0f, 1f, t); // starts and ends gently
 
         Stage to = GetStage(memoryCount);
-        effectMaterial.SetColor(primaryColorId, Color.Lerp(fromValues.primaryColor, to.primaryColor, eased));
-        effectMaterial.SetColor(secondaryColorId, Color.Lerp(fromValues.secondaryColor, to.secondaryColor, eased));
-        effectMaterial.SetFloat(vignetteIntensityId, Mathf.Lerp(fromValues.vignetteIntensity, to.vignetteIntensity, eased));
-        effectMaterial.SetFloat(vignetteRadiusPowerId, Mathf.Lerp(fromValues.vignetteRadiusPower, to.vignetteRadiusPower, eased));
-        effectMaterial.SetFloat(speedId, Mathf.Lerp(fromValues.speed, to.speed, eased));
-        effectMaterial.SetFloat(scaleId, Mathf.Lerp(fromValues.scale, to.scale, eased));
+        effectMaterial.SetColor(_PrimaryColorId, Color.Lerp(fromValues._PrimaryColor, to._PrimaryColor, eased));
+        effectMaterial.SetColor(_SecondaryColorId, Color.Lerp(fromValues._SecondaryColor, to._SecondaryColor, eased));
+        effectMaterial.SetFloat(_VignetteIntensityId, Mathf.Lerp(fromValues._VignetteIntensity, to._VignetteIntensity, eased));
+        effectMaterial.SetFloat(_VignetteRadiusPowerId, Mathf.Lerp(fromValues._VignetteRadiusPower, to._VignetteRadiusPower, eased));
+        effectMaterial.SetFloat(_SpeedId, Mathf.Lerp(fromValues._Speed, to._Speed, eased));
+        effectMaterial.SetFloat(_ScaleId, Mathf.Lerp(fromValues._Scale, to._Scale, eased));
 
         if (t >= 1f) transitioning = false; // the slide is finished
     }
@@ -169,23 +169,23 @@ public class MemoryEffectController : MonoBehaviour // MonoBehaviour = a script 
     {
         if (effectMaterial == null || stage == null) return;
 
-        effectMaterial.SetColor(primaryColorId, stage.primaryColor);
-        effectMaterial.SetColor(secondaryColorId, stage.secondaryColor);
-        effectMaterial.SetFloat(vignetteIntensityId, stage.vignetteIntensity);
-        effectMaterial.SetFloat(vignetteRadiusPowerId, stage.vignetteRadiusPower);
-        effectMaterial.SetFloat(speedId, stage.speed);
-        effectMaterial.SetFloat(scaleId, stage.scale);
+        effectMaterial.SetColor(_PrimaryColorId, stage._PrimaryColor);
+        effectMaterial.SetColor(_SecondaryColorId, stage._SecondaryColor);
+        effectMaterial.SetFloat(_VignetteIntensityId, stage._VignetteIntensity);
+        effectMaterial.SetFloat(_VignetteRadiusPowerId, stage._VignetteRadiusPower);
+        effectMaterial.SetFloat(_SpeedId, stage._Speed);
+        effectMaterial.SetFloat(_ScaleId, stage._Scale);
     }
 
     // Copies the material's current values into 'into' (used as the starting point of a slide).
     private void ReadMaterial(Stage into)
     {
-        into.primaryColor = effectMaterial.GetColor(primaryColorId);
-        into.secondaryColor = effectMaterial.GetColor(secondaryColorId);
-        into.vignetteIntensity = effectMaterial.GetFloat(vignetteIntensityId);
-        into.vignetteRadiusPower = effectMaterial.GetFloat(vignetteRadiusPowerId);
-        into.speed = effectMaterial.GetFloat(speedId);
-        into.scale = effectMaterial.GetFloat(scaleId);
+        into._PrimaryColor = effectMaterial.GetColor(_PrimaryColorId);
+        into._SecondaryColor = effectMaterial.GetColor(_SecondaryColorId);
+        into._VignetteIntensity = effectMaterial.GetFloat(_VignetteIntensityId);
+        into._VignetteRadiusPower = effectMaterial.GetFloat(_VignetteRadiusPowerId);
+        into._Speed = effectMaterial.GetFloat(_SpeedId);
+        into._Scale = effectMaterial.GetFloat(_ScaleId);
     }
 
     // Reset() runs in the editor when the script is first added (or Reset is chosen): fill in 5 named stages.

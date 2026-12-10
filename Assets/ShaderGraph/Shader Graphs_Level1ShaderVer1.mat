@@ -42,15 +42,15 @@ Material:
     m_Ints: []
     m_Floats:
     - _ColorBlend: 1
-    - _FullscreenIntensity: 0.657
+    - _FullscreenIntensity: 0.6
     - _Power: -0.41
-    - _Scale: 21.13
+    - _Scale: 1
     - _Speed: 1
-    - _VignetteIntensity: 1
-    - _VignetteRadiusPower: 7.86
+    - _VignetteIntensity: 0
+    - _VignetteRadiusPower: 1
     m_Colors:
     - _Color: {r: 0, g: 9.872172, b: 38.937145, a: 1}
-    - _PrimaryColor: {r: 0.24, g: 0, b: 0.34, a: 1}
-    - _SecondaryColor: {r: 0, g: 0.06, b: 0.57, a: 1}
+    - _PrimaryColor: {r: 0.24, g: 0, b: 0.34, a: 0}
+    - _SecondaryColor: {r: 0, g: 0.06, b: 0.57, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
