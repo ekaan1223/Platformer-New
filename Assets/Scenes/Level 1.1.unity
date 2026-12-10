@@ -336,36 +336,36 @@ MonoBehaviour:
   effectMaterial: {fileID: 2100000, guid: 3e633d557fd740d47a6f2364e07d01cf, type: 2}
   stages:
   - note: '0: Start'
-    _PrimaryColor: {r: 0.24, g: 0, b: 0.34, a: 0}
-    _SecondaryColor: {r: 0, g: 0.06, b: 0.57, a: 0}
+    _PrimaryColor: {r: 0.23529412, g: 0.74509805, b: 0.7254902, a: 0}
+    _SecondaryColor: {r: 0, g: 0.74509805, b: 1, a: 0}
     _VignetteIntensity: 0
     _VignetteRadiusPower: 1
     _Speed: 1
     _Scale: 1
   - note: '1: Memory 1'
-    _PrimaryColor: {r: 0.000234375, g: 0, b: 0.00033203125, a: 1}
-    _SecondaryColor: {r: 0, g: 0.06, b: 0.57, a: 1}
+    _PrimaryColor: {r: 0, g: 0.00054764096, b: 0.0007314645, a: 1}
+    _SecondaryColor: {r: 0, g: 0.74509805, b: 1, a: 1}
     _VignetteIntensity: 1
     _VignetteRadiusPower: 10
     _Speed: 1
     _Scale: 10
   - note: '2: Memory 2'
-    _PrimaryColor: {r: 0.039585236, g: 0, b: 0.05607909, a: 1}
-    _SecondaryColor: {r: 0, g: 0.06, b: 0.57, a: 1}
+    _PrimaryColor: {r: 0.23529412, g: 0.74509805, b: 0.7254902, a: 1}
+    _SecondaryColor: {r: 0, g: 0.74509805, b: 1, a: 1}
     _VignetteIntensity: 1
     _VignetteRadiusPower: 10
     _Speed: 1
     _Scale: 10
   - note: '3: Memory 3'
-    _PrimaryColor: {r: 0.24, g: 0, b: 0.34, a: 1}
-    _SecondaryColor: {r: 0, g: 0.3153767, b: 2.9960787, a: 1}
+    _PrimaryColor: {r: 0.23529412, g: 0.74509805, b: 0.7254902, a: 1}
+    _SecondaryColor: {r: 0, g: 2.9803925, b: 4.0000005, a: 1}
     _VignetteIntensity: 1
     _VignetteRadiusPower: 11
     _Speed: 1
     _Scale: 10
   - note: '4: Last memory (next level''s colors)'
-    _PrimaryColor: {r: 0.24, g: 0, b: 0.34, a: 1}
-    _SecondaryColor: {r: 0, g: 0.24, b: 2.28, a: 1}
+    _PrimaryColor: {r: 0.23529412, g: 0.74509805, b: 0.7254902, a: 1}
+    _SecondaryColor: {r: 0, g: 2.9803925, b: 4.0000005, a: 1}
     _VignetteIntensity: 1
     _VignetteRadiusPower: 12
     _Speed: 1

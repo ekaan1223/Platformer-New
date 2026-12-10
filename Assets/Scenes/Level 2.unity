@@ -259,40 +259,40 @@ MonoBehaviour:
   effectMaterial: {fileID: 2100000, guid: 3e633d557fd740d47a6f2364e07d01cf, type: 2}
   stages:
   - note: '0: Start'
-    primaryColor: {r: 0.24, g: 0, b: 0.34, a: 1}
-    secondaryColor: {r: 0, g: 0.06, b: 0.57, a: 1}
-    vignetteIntensity: 1
-    vignetteRadiusPower: 7.86
-    speed: 1
-    scale: 21.13
+    _PrimaryColor: {r: 0.23529412, g: 0.74509805, b: 0.7254902, a: 1}
+    _SecondaryColor: {r: 0, g: 1.7070158, b: 2.2680628, a: 1}
+    _VignetteIntensity: 1
+    _VignetteRadiusPower: 12
+    _Speed: 1
+    _Scale: 15
   - note: '1: Memory 1'
-    primaryColor: {r: 0.24, g: 0, b: 0.34, a: 1}
-    secondaryColor: {r: 0, g: 0.06, b: 0.57, a: 1}
-    vignetteIntensity: 1
-    vignetteRadiusPower: 7.86
-    speed: 1
-    scale: 21.13
+    _PrimaryColor: {r: 0.23529412, g: 0.74509805, b: 0.7254902, a: 1}
+    _SecondaryColor: {r: 0.74509805, g: 0.06, b: 0, a: 1}
+    _VignetteIntensity: 1
+    _VignetteRadiusPower: 12
+    _Speed: 1
+    _Scale: 15
   - note: '2: Memory 2'
-    primaryColor: {r: 0.24, g: 0, b: 0.34, a: 1}
-    secondaryColor: {r: 0, g: 0.06, b: 0.57, a: 1}
-    vignetteIntensity: 1
-    vignetteRadiusPower: 7.86
-    speed: 1
-    scale: 21.13
+    _PrimaryColor: {r: 0.74509805, g: 0.039215688, b: 0, a: 1}
+    _SecondaryColor: {r: 0.74509805, g: 0.06, b: 0, a: 1}
+    _VignetteIntensity: 1
+    _VignetteRadiusPower: 7.86
+    _Speed: 1
+    _Scale: 21.13
   - note: '3: Memory 3'
-    primaryColor: {r: 0.24, g: 0, b: 0.34, a: 1}
-    secondaryColor: {r: 0, g: 0.06, b: 0.57, a: 1}
-    vignetteIntensity: 1
-    vignetteRadiusPower: 7.86
-    speed: 1
-    scale: 21.13
+    _PrimaryColor: {r: 0.74509805, g: 0.039215688, b: 0, a: 1}
+    _SecondaryColor: {r: 0.74509805, g: 0.039215688, b: 0, a: 1}
+    _VignetteIntensity: 1
+    _VignetteRadiusPower: 7.86
+    _Speed: 1
+    _Scale: 21.13
   - note: '4: Last memory (next level''s colors)'
-    primaryColor: {r: 0.24, g: 0, b: 0.34, a: 1}
-    secondaryColor: {r: 0, g: 0.06, b: 0.57, a: 1}
-    vignetteIntensity: 1
-    vignetteRadiusPower: 7.86
-    speed: 1
-    scale: 21.13
+    _PrimaryColor: {r: 0.74509805, g: 0.039215688, b: 0, a: 1}
+    _SecondaryColor: {r: 0.74509805, g: 0.039215688, b: 0, a: 1}
+    _VignetteIntensity: 1
+    _VignetteRadiusPower: 7.86
+    _Speed: 1
+    _Scale: 21.13
   transitionSeconds: 0.8
   listenToMemoryTracker: 1
 --- !u!4 &12039244
