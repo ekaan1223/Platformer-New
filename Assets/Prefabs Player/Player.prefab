@@ -46,8 +46,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CameraHeightFollow
   player: {fileID: 0}
   groundFollowSharpness: 6
-  airRiseAllowance: 2.5
-  airFollowSharpness: 4
+  firstJumpRiseSharpness: 4
+  airRiseSharpness: 3
+  airFallSharpness: 5
+  maxAirLag: 1
   teleportDistance: 4
 --- !u!1 &8236712207290819842
 GameObject:
@@ -63,6 +65,7 @@ GameObject:
   - component: {fileID: 5389613121587529564}
   - component: {fileID: 2606261202961107987}
   - component: {fileID: 4000953713465601347}
+  - component: {fileID: 4195445875110642626}
   m_Layer: 6
   m_Name: Player
   m_TagString: Untagged
@@ -189,6 +192,8 @@ MonoBehaviour:
   jumpBufferSeconds: 0.15
   coyoteSeconds: 0.12
   jumpReleaseMultiplier: 0.4
+  dashWindupSeconds: 0
+  dashWindupSpeedFraction: 0.15
   dashSpeed: 12
   dashSeconds: 0.15
   dashCooldownSeconds: 1
@@ -359,6 +364,72 @@ MonoBehaviour:
   onKeyUsed:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &4195445875110642626
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8236712207290819842}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c3d6b80f6af1cb45a485fbea64fb4e0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerDashEffects
+  glintMaterial: {fileID: 2100000, guid: 70cc95e771da2a142b1e6e88b3747167, type: 2}
+  dustMaterial: {fileID: 2100000, guid: fa0ead579bc104c4084a8f8a132d4302, type: 2}
+  ghostMaterial: {fileID: 2100000, guid: 3217e40764fb65d4c802750843adff15, type: 2}
+  windupClicks:
+  - {fileID: 8300000, guid: 12e68ad04001dff48930e93f60a2ef80, type: 3}
+  - {fileID: 8300000, guid: dcf21b807d6d13443b23c8c17433b7bb, type: 3}
+  launchTocks:
+  - {fileID: 8300000, guid: 367b3313da6d5a5488b202d5880ecf1a, type: 3}
+  - {fileID: 8300000, guid: 13cb82e36e474c548baca1bcef6ebb04, type: 3}
+  - {fileID: 8300000, guid: 05386f33f1354f0419e88e5d1427362a, type: 3}
+  launchWhooshes:
+  - {fileID: 8300000, guid: 3085033eb809448c1aa04c41f2b036ae, type: 3}
+  - {fileID: 8300000, guid: 348918b2235c34282b0f14614e2cfe1a, type: 3}
+  - {fileID: 8300000, guid: 2598657f7deb74cb2a6b901c300996e2, type: 3}
+  stopTocks:
+  - {fileID: 8300000, guid: 12e68ad04001dff48930e93f60a2ef80, type: 3}
+  - {fileID: 8300000, guid: 367b3313da6d5a5488b202d5880ecf1a, type: 3}
+  - {fileID: 8300000, guid: 13cb82e36e474c548baca1bcef6ebb04, type: 3}
+  - {fileID: 8300000, guid: dcf21b807d6d13443b23c8c17433b7bb, type: 3}
+  - {fileID: 8300000, guid: 05386f33f1354f0419e88e5d1427362a, type: 3}
+  stopSqueaks:
+  - {fileID: 8300000, guid: 6f24293f5f272b449ba74c4852d65d7c, type: 3}
+  - {fileID: 8300000, guid: 08647b02010786143a811ef3b422e5f8, type: 3}
+  - {fileID: 8300000, guid: 2c9dc094305822f40989d972147596ea, type: 3}
+  - {fileID: 8300000, guid: 62c8489ded9fa6c45b33c159cb3fab89, type: 3}
+  - {fileID: 8300000, guid: 345e5e09ec70ed542b91a060cf5632b5, type: 3}
+  stopCreak: {fileID: 8300000, guid: ff08431f71af949958fdfef85bfce685, type: 3}
+  clickVolume: 0.45
+  tockVolume: 0.8
+  whooshVolume: 0.45
+  squeakVolume: 0.5
+  creakVolume: 0.3
+  creakSeconds: 0.35
+  plasticPitch: {x: 1.35, y: 1.6}
+  whooshPitch: {x: 0.85, y: 0.95}
+  launchJoltMeters: 0
+  launchJoltSeconds: 0.22
+  stopJoltMeters: 0.06
+  stopJoltSeconds: 0.2
+  glint: 0
+  glintColor: {r: 1, g: 0.96, b: 0.86, a: 1}
+  glintSize: 0.45
+  glintSeconds: 0.16
+  glintSlideSpeed: 2.5
+  launchDust: 8
+  stopDust: 6
+  dustColor: {r: 0.62, g: 0.57, b: 0.5, a: 0.5}
+  afterimages: 0
+  afterimageInterval: 0.1
+  afterimageFadeSeconds: 0.26
+  afterimageColor: {r: 0.6, g: 0.47, b: 0.32, a: 0.3}
+  rumbleLow: 0.35
+  rumbleHigh: 0.1
+  rumbleSeconds: 0.05
 --- !u!1 &9115741539901949683
 GameObject:
   m_ObjectHideFlags: 0
@@ -375,6 +446,7 @@ GameObject:
   - component: {fileID: 426084019593513105}
   - component: {fileID: 4558172327529246241}
   - component: {fileID: 8730154962210438271}
+  - component: {fileID: 3247445082118964346}
   m_Layer: 0
   m_Name: FreeLook Camera
   m_TagString: Untagged
@@ -391,7 +463,7 @@ Transform:
   m_GameObject: {fileID: 9115741539901949683}
   serializedVersion: 2
   m_LocalRotation: {x: 0.15212381, y: -0.00000007987895, z: 0.0000000050202567, w: 0.9883614}
-  m_LocalPosition: {x: 0, y: 3.5897067, z: -6.3461137}
+  m_LocalPosition: {x: 0, y: 2.4871175, z: -2.8491507}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -646,6 +718,21 @@ MonoBehaviour:
   waitAfterLookInput: 1
   heightReturnSpeed: 1.5
   followDegreesPerSecond: 90
+--- !u!114 &3247445082118964346
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9115741539901949683}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d868878e715545544864e2ad8c99b827, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraFeel
+  shakeStrength: 1
+  fovKickStrength: 1
+  shakeTiltDegrees: 12
 --- !u!1001 &1981648886003154086
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -713,6 +800,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: bdf324ab0feb9db4aace2e3786b37fe1, type: 3}
       propertyPath: m_Name
       value: SM_CharacterCaleb 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: bdf324ab0feb9db4aace2e3786b37fe1, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
