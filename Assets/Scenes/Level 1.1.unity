@@ -347,7 +347,7 @@ MonoBehaviour:
     _SecondaryColor: {r: 0, g: 0.06, b: 0.57, a: 1}
     _VignetteIntensity: 25.05
     _VignetteRadiusPower: 86.4
-    _Speed: 9.47
+    _Speed: 1
     _Scale: 125.9
   - note: '2: Memory 2'
     _PrimaryColor: {r: 0.24, g: 0, b: 0.34, a: 1}
