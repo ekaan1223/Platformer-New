@@ -55,6 +55,9 @@ public class EnvironmentChanger : MonoBehaviour // MonoBehaviour = a script Unit
 
     private bool hasChanged; // true once the change is finished
 
+    private bool hasBlendProperty; // true if a global shader name was typed in (checked once in Awake)
+    private int blendPropertyId;   // that name turned into a number once, so the blend never works with text every frame
+
     // True once the change is finished. Other scripts can read it.
     public bool HasChanged
     {
@@ -64,6 +67,8 @@ public class EnvironmentChanger : MonoBehaviour // MonoBehaviour = a script Unit
     // Awake runs once, when the object is created: start from the "before" look.
     private void Awake()
     {
+        hasBlendProperty = !string.IsNullOrEmpty(globalBlendProperty);                 // was a name given?
+        if (hasBlendProperty) blendPropertyId = Shader.PropertyToID(globalBlendProperty); // name -> number, once
         SetBlend(0f);
     }
 
@@ -153,6 +158,6 @@ public class EnvironmentChanger : MonoBehaviour // MonoBehaviour = a script Unit
     // Sets the global shader number (if a name was given).
     private void SetBlend(float value)
     {
-        if (!string.IsNullOrEmpty(globalBlendProperty)) Shader.SetGlobalFloat(globalBlendProperty, value);
+        if (hasBlendProperty) Shader.SetGlobalFloat(blendPropertyId, value); // uses the number from Awake (no text lookup every frame)
     }
 }

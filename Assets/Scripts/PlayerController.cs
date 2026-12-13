@@ -243,7 +243,7 @@ public class PlayerController : MonoBehaviour   // MonoBehaviour = a script Unit
     private Vector2 moveBlend = Vector2.up; // walking direction compared to facing (x = A/D, y = W/S), smoothed. Sent as MoveX / MoveY
     private float bodyYawAmount;            // -1..1, how much of bodyTurnAngle the model is turned right now (smoothed)
     private Quaternion modelBaseRotation = Quaternion.identity; // the model's own local rotation at start; bodyTurnAngle is added on top of it
-    private System.Collections.Generic.List<int> animatorParameters = new System.Collections.Generic.List<int>(); // the parameters the Animator Controller really has (filled in Start; only about 13, so a plain list is fast enough)
+    private System.Collections.Generic.HashSet<int> animatorParameters = new System.Collections.Generic.HashSet<int>(); // the parameters the Animator Controller really has (filled in Start). A HashSet answers "is it in there?" in one step instead of walking the whole list, and that question is asked about 10 times every frame
 
     // Which move we are doing, used to pick its sound. Every name is turned into a number ONCE in Start.
     private int idleHash;

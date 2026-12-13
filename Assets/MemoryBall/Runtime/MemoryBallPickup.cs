@@ -1,44 +1,52 @@
-using System.Collections;
-using UnityEngine;
-using UnityEngine.Events;
+using System.Collections; // gives us IEnumerator, for the coroutine that waits for the dissolve
+using UnityEngine;        // gives us access to Unity classes (MonoBehaviour, SphereCollider, etc.)
+using UnityEngine.Events; // gives us UnityEvent (the event list you can fill in the Inspector)
 
-/// <summary>
-/// Collects a memory ball, plays its visual dissolve, then removes it.
-/// The optional event can be connected to a project's memory UI or progression system.
-/// </summary>
-[RequireComponent(typeof(SphereCollider))]
-public sealed class MemoryBallPickup : MonoBehaviour
+// MEMORY BALL PICKUP
+// Collects a memory ball: plays its dissolve (MemoryBallVisual), then removes it.
+// The Interactable on the same object calls Collect() when the player presses E.
+// If the ball is also one of the level's memories (MemorySmall / MemoryMain on the same object), that script is
+// asked first: it counts the memory and plays its sound and text, and a still-locked main memory says no.
+
+[RequireComponent(typeof(SphereCollider))] // Unity adds a SphereCollider automatically if the object has none
+public class MemoryBallPickup : MonoBehaviour // MonoBehaviour = a script Unity can put on an object
 {
-    [SerializeField] private MemoryBallVisual visual;
-    [SerializeField] private UnityEvent onCollected = new UnityEvent();
+    [SerializeField] private MemoryBallVisual visual; // the look that dissolves (empty = the ball just disappears)
+    [SerializeField] private UnityEvent onCollected;  // fires once when the ball is collected (hook UI / sound here)
 
-    private bool collected;
+    private MemoryPickup memory; // the level memory on this object (null = a plain ball). Found once in Awake
+    private bool collected;      // true once collected, so it can't be collected twice
 
+    // Awake runs once, when the object is created.
+    private void Awake()
+    {
+        memory = GetComponent<MemoryPickup>(); // looked up once here instead of at every E press
+    }
+
+    // Called when the player presses E on the ball (hooked up in the Interactable's event).
     public void Collect()
     {
-        if (collected) return;
+        if (collected) return; // already collected
 
-        // If this ball is one of the level's memories (MemorySmall / MemoryMain on the same object), ask it first.
-        // It counts the memory, plays its sound and text. A still-locked main memory says no: the ball stays.
         // false = the memory script must not hide/remove the ball itself, the dissolve below does that.
-        MemoryPickup memory = GetComponent<MemoryPickup>();
-        if (memory != null && !memory.Collect(false)) return;
+        if (memory != null && !memory.Collect(false)) return; // a still-locked main memory: the ball stays
 
-        collected = true;
-        if (onCollected != null) onCollected.Invoke();
+        collected = true;                              // never again
+        if (onCollected != null) onCollected.Invoke(); // tell anything hooked up in the Inspector
 
-        if (visual == null)
+        if (visual == null) // no look to dissolve
         {
-            Destroy(gameObject);
+            Destroy(gameObject); // just remove the ball
             return;
         }
 
-        StartCoroutine(DissolveAndRemove());
+        StartCoroutine(DissolveAndRemove()); // play the dissolve, then remove it
     }
 
+    // Waits for the dissolve to finish, then removes the ball.
     private IEnumerator DissolveAndRemove()
     {
-        yield return visual.Dissolve();
-        Destroy(gameObject);
+        yield return visual.Dissolve(); // runs the whole dissolve (about one second)
+        Destroy(gameObject);            // then the ball is gone
     }
 }

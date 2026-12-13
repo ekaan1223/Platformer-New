@@ -59,6 +59,7 @@ public class EnemySpawnTrigger : MonoBehaviour // MonoBehaviour = a script Unity
 
     private bool used;                                         // true once it has spawned (with onlyOnce)
     private List<GameObject> spawned = new List<GameObject>(); // the enemies this trigger made
+    private List<Damageable> spawnedHealth = new List<Damageable>(); // the health of each enemy above (same order), found once at spawn instead of every check
     private Coroutine spawnRoutine;                            // the running spawn coroutine (null = none)
     private bool cleared;                                      // true once the wave was beaten (the reward is given only once)
     private float clearCheckTimer;                             // counts down to the next "are they all dead?" check
@@ -100,7 +101,7 @@ public class EnemySpawnTrigger : MonoBehaviour // MonoBehaviour = a script Unity
         for (int i = 0; i < spawned.Count; i++)
         {
             if (spawned[i] == null) continue;                          // destroyed = dead
-            Damageable health = spawned[i].GetComponentInChildren<Damageable>();
+            Damageable health = spawnedHealth[i];                       // remembered at spawn, no search here
             if (health == null || !health.IsDead) return;              // this one is still alive: not cleared yet
         }
 
@@ -193,6 +194,7 @@ public class EnemySpawnTrigger : MonoBehaviour // MonoBehaviour = a script Unity
         }
 
         spawned.Add(enemy);
+        spawnedHealth.Add(enemy.GetComponentInChildren<Damageable>()); // searched once, here
     }
 
     // The spawn points: the "Spawn Points" list, or the children if the list is empty.
@@ -227,6 +229,7 @@ public class EnemySpawnTrigger : MonoBehaviour // MonoBehaviour = a script Unity
             if (spawned[i] != null) Destroy(spawned[i]); // dead ones are already null
         }
         spawned.Clear();
+        spawnedHealth.Clear(); // keep both lists in step
         used = false;
     }
 

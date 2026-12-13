@@ -38,6 +38,7 @@ public class Interactable : MonoBehaviour // MonoBehaviour = a script Unity can 
     private CharacterController player; // the player's body (found in Start)
     private bool playerInRange;         // true while the player touches the zone
     private bool hasInteracted;         // true after the first interaction (used by "Interact Only Once")
+    private bool wasFarAway;            // true if the player was already far away last frame, so StopInteraction runs once per leave
     private AudioSource speaker;        // plays the interaction's sound (made in Awake)
 
     // Awake runs once, when the object is created.
@@ -83,16 +84,18 @@ public class Interactable : MonoBehaviour // MonoBehaviour = a script Unity can 
         if (zone == null || player == null) return; // no zone or no player (e.g. it died): nothing to do
         if (GamePause.IsMenuOpen) return;           // the pause menu is open: the button belongs to the menu
 
+        Bounds zoneBox = zone.bounds;        // the zone's box, read once per frame instead of twice
         Bounds body = player.bounds;         // the box around the player's body
         body.Expand(player.skinWidth * 4f);  // a little bigger: the player always stops a hair away from solid colliders (its "skin")
-        bool inRangeNow = zone.bounds.Intersects(body); // does the player's body touch the zone this frame?
+        bool inRangeNow = zoneBox.Intersects(body); // does the player's body touch the zone this frame?
         if (inRangeNow && !playerInRange) PlayerCameClose();     // just walked in
         if (!inRangeNow && playerInRange) PlayerWentAway();      // just walked out
         playerInRange = inRangeNow;                              // remember it for the next frame
 
         body.Expand(leaveDistance * 2f); // grow the body box by Leave Distance on every side (Expand takes the total, so x2)
-        bool farAway = !zone.bounds.Intersects(body);            // even the bigger box misses the zone: the player is far away
-        if (farAway && stopWhenPlayerLeaves) StopInteraction();  // stop the text and the sound (does nothing if they are not playing)
+        bool farAway = !zoneBox.Intersects(body);                // even the bigger box misses the zone: the player is far away
+        if (farAway && !wasFarAway && stopWhenPlayerLeaves) StopInteraction(); // stop the text and sound ONCE, on the frame the player goes far (not every frame after)
+        wasFarAway = farAway;                                    // remember it for the next frame
 
         if (!playerInRange) return;                        // the player is not close: the button does nothing
         if (!interactAction.WasPressedThisFrame()) return; // the button was not pressed this frame: nothing to do
@@ -112,6 +115,7 @@ public class Interactable : MonoBehaviour // MonoBehaviour = a script Unity can 
         }
 
         hasInteracted = true; // remember that it was used (for "Interact Only Once")
+        wasFarAway = false;   // started from afar (a UnityEvent)? then the next far-away frame still stops it, like before
 
         if (PromptIsShowing()) DialoguePlayer.Current.Stop(); // close the "Press E" prompt to make room for the real text
 

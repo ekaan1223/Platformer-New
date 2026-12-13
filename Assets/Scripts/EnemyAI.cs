@@ -245,7 +245,7 @@ public class EnemyAI : MonoBehaviour // MonoBehaviour = a script Unity can put o
             Vector3 offset = other.transform.position - transform.position;
             if (Mathf.Abs(offset.y) > controller.height) continue; // on another floor
             offset.y = 0f;
-            if (offset.magnitude > touchDistance) continue;        // not touching
+            if (offset.sqrMagnitude > touchDistance * touchDistance) continue; // not touching (squared compare: no square root)
             if (Vector3.Dot(offset, knockbackDirection) <= 0f) continue; // behind us: we are sliding away from it
 
             knockbackPassedOn = true;
@@ -459,7 +459,7 @@ public class EnemyAI : MonoBehaviour // MonoBehaviour = a script Unity can put o
     {
         Vector3 offset = transform.position - homePosition;
         offset.y = 0f;
-        return offset.magnitude > maxChaseDistanceMeters;
+        return offset.sqrMagnitude > maxChaseDistanceMeters * maxChaseDistanceMeters; // squared compare: no square root (runs every frame while chasing)
     }
 
     // ---- Line of sight -----------------------------------------------------
@@ -502,7 +502,7 @@ public class EnemyAI : MonoBehaviour // MonoBehaviour = a script Unity can put o
         Vector3 toPoint = homePosition + patrolPoints[patrolIndex] - transform.position;
         toPoint.y = 0f;
 
-        if (toPoint.magnitude <= ArrivalDistanceMeters) // arrived
+        if (toPoint.sqrMagnitude <= ArrivalDistanceMeters * ArrivalDistanceMeters) // arrived (squared compare: no square root every frame)
         {
             NextPatrolPoint();
             return Vector3.zero;
