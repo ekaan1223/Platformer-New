@@ -13,14 +13,20 @@ public class MemoryBallPickup : MonoBehaviour // MonoBehaviour = a script Unity 
 {
     [SerializeField] private MemoryBallVisual visual; // the look that dissolves (empty = the ball just disappears)
     [SerializeField] private UnityEvent onCollected;  // fires once when the ball is collected (hook UI / sound here)
+    [Tooltip("Shown at the bottom of the screen while the player is close enough to press E. Empty = no hint.")]
+    [SerializeField] private string collectHint = "E to collect";
 
     private MemoryPickup memory; // the level memory on this object (null = a plain ball). Found once in Awake
+    private Interactable interactable; // the E key handler on this object (found once in Awake)
     private bool collected;      // true once collected, so it can't be collected twice
 
     // Awake runs once, when the object is created.
     private void Awake()
     {
         memory = GetComponent<MemoryPickup>(); // looked up once here instead of at every E press
+
+        interactable = GetComponent<Interactable>();                   // the E key handler on the same object
+        if (interactable != null) interactable.screenHint = collectHint; // it shows "E to collect" while the player is close
     }
 
     // Called when the player presses E on the ball (hooked up in the Interactable's event).
@@ -32,6 +38,7 @@ public class MemoryBallPickup : MonoBehaviour // MonoBehaviour = a script Unity 
         if (memory != null && !memory.Collect(false)) return; // a still-locked main memory: the ball stays
 
         collected = true;                              // never again
+        if (interactable != null) interactable.enabled = false; // no more E presses, and the "E to collect" hint goes away
         if (onCollected != null) onCollected.Invoke(); // tell anything hooked up in the Inspector
 
         if (visual == null) // no look to dissolve

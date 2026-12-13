@@ -25033,7 +25033,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7786544002607323497, guid: f8ef61a554402544c9a850aa393ecbe5, type: 3}
       propertyPath: m_Radius
-      value: 0.25
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -28744,7 +28744,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7786544002607323497, guid: f8ef61a554402544c9a850aa393ecbe5, type: 3}
       propertyPath: m_Radius
-      value: 0.25
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -36607,6 +36607,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2745535671495528419, guid: 8d241292b3b3b65409fc924af306dd30, type: 3}
+      propertyPath: m_Radius
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5874753007384947614, guid: 8d241292b3b3b65409fc924af306dd30, type: 3}
       propertyPath: m_Name
       value: MemoryBall (1)

@@ -24,6 +24,9 @@ public class Interactable : MonoBehaviour // MonoBehaviour = a script Unity can 
     public DialogueData prompt; // a conversation shown when the player comes close, e.g. "Press E to read". Empty = no prompt
     public bool promptShowsBorder = false; // OFF = the prompt is shown without the border. ON = with the border, like normal dialogue
 
+    [Header("Screen hint (optional)")]
+    public string screenHint = ""; // a small text at the bottom of the screen while the player is close, e.g. "E to collect". Empty = none
+
     [Header("Walking away")]
     public bool stopWhenPlayerLeaves = true; // ON = the text and the sound stop when the player walks away. OFF = they keep playing
     [Min(0f)]                                // the Inspector never lets this go below 0
@@ -40,6 +43,7 @@ public class Interactable : MonoBehaviour // MonoBehaviour = a script Unity can 
     private bool hasInteracted;         // true after the first interaction (used by "Interact Only Once")
     private bool wasFarAway;            // true if the player was already far away last frame, so StopInteraction runs once per leave
     private AudioSource speaker;        // plays the interaction's sound (made in Awake)
+    private bool hintShown;             // true while our screen hint is on screen
 
     // Awake runs once, when the object is created.
     private void Awake()
@@ -76,6 +80,7 @@ public class Interactable : MonoBehaviour // MonoBehaviour = a script Unity can 
     private void OnDisable()
     {
         interactAction.Disable();
+        SetHint(false); // switched off or removed (e.g. a collected memory): take our hint off the screen
     }
 
     // Update runs every frame.
@@ -96,6 +101,9 @@ public class Interactable : MonoBehaviour // MonoBehaviour = a script Unity can 
         bool farAway = !zoneBox.Intersects(body);                // even the bigger box misses the zone: the player is far away
         if (farAway && !wasFarAway && stopWhenPlayerLeaves) StopInteraction(); // stop the text and sound ONCE, on the frame the player goes far (not every frame after)
         wasFarAway = farAway;                                    // remember it for the next frame
+
+        // The screen hint: on while the player is close, can still use it, and no other text is on screen.
+        SetHint(playerInRange && !IsUsedUp() && !OtherTextIsShowing());
 
         if (!playerInRange) return;                        // the player is not close: the button does nothing
         if (!interactAction.WasPressedThisFrame()) return; // the button was not pressed this frame: nothing to do
@@ -128,6 +136,16 @@ public class Interactable : MonoBehaviour // MonoBehaviour = a script Unity can 
         }
 
         if (onInteracted != null) onInteracted.Invoke(); // tell anything hooked up in the Inspector
+    }
+
+    // Shows or hides our screen hint. Only talks to InteractHint when the answer changes, not every frame.
+    private void SetHint(bool show)
+    {
+        if (string.IsNullOrEmpty(screenHint)) return; // this object has no screen hint
+        if (show == hintShown) return;  // already in that state: nothing to do
+        hintShown = show;               // remember the new state
+        if (show) InteractHint.Show(this, screenHint); // put "E to collect" on screen
+        else InteractHint.Hide(this);                  // take it off (only if it is still ours)
     }
 
     // The player just came close: show the prompt (if there is one and it can still be used).
