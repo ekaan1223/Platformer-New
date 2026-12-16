@@ -1613,6 +1613,87 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 1248441680}
   m_SourcePrefab: {fileID: -4161369568681901532, guid: 6156cc3e84d13804f842d264350491cf, type: 3}
+--- !u!1001 &889865167
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -7241524050419182371, guid: bc91e0f2693976f448292347d8291817, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -18.5
+      objectReference: {fileID: 0}
+    - target: {fileID: -7241524050419182371, guid: bc91e0f2693976f448292347d8291817, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 6.86
+      objectReference: {fileID: 0}
+    - target: {fileID: -7241524050419182371, guid: bc91e0f2693976f448292347d8291817, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -20.44
+      objectReference: {fileID: 0}
+    - target: {fileID: -3910990755373119420, guid: bc91e0f2693976f448292347d8291817, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.30704
+      objectReference: {fileID: 0}
+    - target: {fileID: -3910990755373119420, guid: bc91e0f2693976f448292347d8291817, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.30704
+      objectReference: {fileID: 0}
+    - target: {fileID: -3910990755373119420, guid: bc91e0f2693976f448292347d8291817, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.30704
+      objectReference: {fileID: 0}
+    - target: {fileID: -3910990755373119420, guid: bc91e0f2693976f448292347d8291817, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 31.3
+      objectReference: {fileID: 0}
+    - target: {fileID: -3910990755373119420, guid: bc91e0f2693976f448292347d8291817, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.0000000334839
+      objectReference: {fileID: 0}
+    - target: {fileID: -3910990755373119420, guid: bc91e0f2693976f448292347d8291817, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -55.9
+      objectReference: {fileID: 0}
+    - target: {fileID: -3910990755373119420, guid: bc91e0f2693976f448292347d8291817, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -3910990755373119420, guid: bc91e0f2693976f448292347d8291817, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -3910990755373119420, guid: bc91e0f2693976f448292347d8291817, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -3910990755373119420, guid: bc91e0f2693976f448292347d8291817, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -3910990755373119420, guid: bc91e0f2693976f448292347d8291817, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -3910990755373119420, guid: bc91e0f2693976f448292347d8291817, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -3910990755373119420, guid: bc91e0f2693976f448292347d8291817, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8771091787928289351, guid: bc91e0f2693976f448292347d8291817, type: 3}
+      propertyPath: m_Name
+      value: ringtossgamebooth
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: -4161369568681901532, guid: bc91e0f2693976f448292347d8291817, type: 3}
 --- !u!1001 &904265832
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2540,6 +2621,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1752230784466818401, guid: 97b99bcb0e1751b48a99689cd434f20e, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 3.5897055
+      objectReference: {fileID: 0}
+    - target: {fileID: 1752230784466818401, guid: 97b99bcb0e1751b48a99689cd434f20e, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -6.3461137
+      objectReference: {fileID: 0}
     - target: {fileID: 4820686046987058299, guid: 97b99bcb0e1751b48a99689cd434f20e, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.45
@@ -3907,40 +3996,40 @@ MonoBehaviour:
   effectMaterial: {fileID: 2100000, guid: 3e633d557fd740d47a6f2364e07d01cf, type: 2}
   stages:
   - note: '0: Start'
-    primaryColor: {r: 0.24, g: 0, b: 0.34, a: 1}
-    secondaryColor: {r: 0, g: 0.06, b: 0.57, a: 1}
-    vignetteIntensity: 1
-    vignetteRadiusPower: 7.86
-    speed: 1
-    scale: 21.13
+    _PrimaryColor: {r: 0.24, g: 0, b: 0.34, a: 1}
+    _SecondaryColor: {r: 0, g: 0.06, b: 0.57, a: 1}
+    _VignetteIntensity: 1
+    _VignetteRadiusPower: 7.86
+    _Speed: 1
+    _Scale: 21.13
   - note: '1: Memory 1'
-    primaryColor: {r: 0.24, g: 0, b: 0.34, a: 1}
-    secondaryColor: {r: 0, g: 0.06, b: 0.57, a: 1}
-    vignetteIntensity: 1
-    vignetteRadiusPower: 7.86
-    speed: 1
-    scale: 21.13
+    _PrimaryColor: {r: 0.24, g: 0, b: 0.34, a: 1}
+    _SecondaryColor: {r: 0, g: 0.06, b: 0.57, a: 1}
+    _VignetteIntensity: 1
+    _VignetteRadiusPower: 7.86
+    _Speed: 1
+    _Scale: 21.13
   - note: '2: Memory 2'
-    primaryColor: {r: 0.24, g: 0, b: 0.34, a: 1}
-    secondaryColor: {r: 0, g: 0.06, b: 0.57, a: 1}
-    vignetteIntensity: 1
-    vignetteRadiusPower: 7.86
-    speed: 1
-    scale: 21.13
+    _PrimaryColor: {r: 0.24, g: 0, b: 0.34, a: 1}
+    _SecondaryColor: {r: 0, g: 0.06, b: 0.57, a: 1}
+    _VignetteIntensity: 1
+    _VignetteRadiusPower: 7.86
+    _Speed: 1
+    _Scale: 21.13
   - note: '3: Memory 3'
-    primaryColor: {r: 0.24, g: 0, b: 0.34, a: 1}
-    secondaryColor: {r: 0, g: 0.06, b: 0.57, a: 1}
-    vignetteIntensity: 1
-    vignetteRadiusPower: 7.86
-    speed: 1
-    scale: 21.13
+    _PrimaryColor: {r: 0.24, g: 0, b: 0.34, a: 1}
+    _SecondaryColor: {r: 0, g: 0.06, b: 0.57, a: 1}
+    _VignetteIntensity: 1
+    _VignetteRadiusPower: 7.86
+    _Speed: 1
+    _Scale: 21.13
   - note: '4: Last memory (next level''s colors)'
-    primaryColor: {r: 0.24, g: 0, b: 0.34, a: 1}
-    secondaryColor: {r: 0, g: 0.06, b: 0.57, a: 1}
-    vignetteIntensity: 1
-    vignetteRadiusPower: 7.86
-    speed: 1
-    scale: 21.13
+    _PrimaryColor: {r: 0.24, g: 0, b: 0.34, a: 1}
+    _SecondaryColor: {r: 0, g: 0.06, b: 0.57, a: 1}
+    _VignetteIntensity: 1
+    _VignetteRadiusPower: 7.86
+    _Speed: 1
+    _Scale: 21.13
   transitionSeconds: 0.8
   listenToMemoryTracker: 1
 --- !u!4 &2011363522
@@ -4308,3 +4397,4 @@ SceneRoots:
   - {fileID: 1363210591}
   - {fileID: 1327194524}
   - {fileID: 2011363522}
+  - {fileID: 889865167}
