@@ -5339,6 +5339,7 @@ MonoBehaviour:
   interactOnlyOnce: 1
   prompt: {fileID: 0}
   promptShowsBorder: 0
+  screenHint: 
   stopWhenPlayerLeaves: 1
   leaveDistance: 0.5
   interactAction:
@@ -5404,6 +5405,7 @@ MonoBehaviour:
   onCollected:
     m_PersistentCalls:
       m_Calls: []
+  collectHint: E to collect
 --- !u!114 &5405900418589112717
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -1,0 +1,17 @@
+fileFormatVersion: 2
+guid: 3697752d84a441ac9379cc512e2255cf
+ModelImporter:
+  serializedVersion: 22200
+  internalIDToNameTable:
+  - first:
+      43: 4300000
+    second: CircusArc
+  materials:
+    materialImportMode: 0
+  meshes:
+    globalScale: 1
+    useFileScale: 0
+    fileIdsGeneration: 1
+    addColliders: 0
+  importAnimation: 0
+
