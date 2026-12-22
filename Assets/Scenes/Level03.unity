@@ -11570,6 +11570,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: EmptyNode_09
       objectReference: {fileID: 0}
+    - target: {fileID: -4350721384961728932, guid: 65a7bd34c8e08464e80c671ade66b5b0, type: 3}
+      propertyPath: m_Name
+      value: AudienceMesh
+      objectReference: {fileID: 0}
     - target: {fileID: -4344025694177417462, guid: 65a7bd34c8e08464e80c671ade66b5b0, type: 3}
       propertyPath: m_Name
       value: TrapezePole
@@ -11601,6 +11605,10 @@ PrefabInstance:
     - target: {fileID: -4206799709115547561, guid: 65a7bd34c8e08464e80c671ade66b5b0, type: 3}
       propertyPath: m_Name
       value: RopeRing
+      objectReference: {fileID: 0}
+    - target: {fileID: -4200461520854589913, guid: 65a7bd34c8e08464e80c671ade66b5b0, type: 3}
+      propertyPath: m_Name
+      value: RedClothGroup
       objectReference: {fileID: 0}
     - target: {fileID: -4155284245764380720, guid: 65a7bd34c8e08464e80c671ade66b5b0, type: 3}
       propertyPath: m_Name
@@ -11681,6 +11689,10 @@ PrefabInstance:
     - target: {fileID: -3665337989313728433, guid: 65a7bd34c8e08464e80c671ade66b5b0, type: 3}
       propertyPath: m_Name
       value: EmptyNode_09
+      objectReference: {fileID: 0}
+    - target: {fileID: -3636276006759097104, guid: 65a7bd34c8e08464e80c671ade66b5b0, type: 3}
+      propertyPath: m_Name
+      value: AudienceGroup
       objectReference: {fileID: 0}
     - target: {fileID: -3635307356140666458, guid: 65a7bd34c8e08464e80c671ade66b5b0, type: 3}
       propertyPath: m_Name
@@ -12214,6 +12226,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: EmptyNode_21
       objectReference: {fileID: 0}
+    - target: {fileID: 573751893195271532, guid: 65a7bd34c8e08464e80c671ade66b5b0, type: 3}
+      propertyPath: m_Name
+      value: RedCloth
+      objectReference: {fileID: 0}
     - target: {fileID: 597256649993690682, guid: 65a7bd34c8e08464e80c671ade66b5b0, type: 3}
       propertyPath: m_Name
       value: Stake
@@ -12389,6 +12405,10 @@ PrefabInstance:
     - target: {fileID: 2125076217028531139, guid: 65a7bd34c8e08464e80c671ade66b5b0, type: 3}
       propertyPath: m_Name
       value: RopeRingGroup_24
+      objectReference: {fileID: 0}
+    - target: {fileID: 2130949790930632630, guid: 65a7bd34c8e08464e80c671ade66b5b0, type: 3}
+      propertyPath: m_Name
+      value: Audience_02
       objectReference: {fileID: 0}
     - target: {fileID: 2152683302043450904, guid: 65a7bd34c8e08464e80c671ade66b5b0, type: 3}
       propertyPath: m_Name
@@ -12614,6 +12634,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: EntranceStakeGroup_01
       objectReference: {fileID: 0}
+    - target: {fileID: 3976981481196208409, guid: 65a7bd34c8e08464e80c671ade66b5b0, type: 3}
+      propertyPath: m_Name
+      value: Audience_03
+      objectReference: {fileID: 0}
     - target: {fileID: 4028240076422713244, guid: 65a7bd34c8e08464e80c671ade66b5b0, type: 3}
       propertyPath: m_Name
       value: EmptyNode_65
@@ -12710,6 +12734,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: EmptyNode_11
       objectReference: {fileID: 0}
+    - target: {fileID: 5159156181003181022, guid: 65a7bd34c8e08464e80c671ade66b5b0, type: 3}
+      propertyPath: m_Name
+      value: Audience_01
+      objectReference: {fileID: 0}
     - target: {fileID: 5161249216378047573, guid: 65a7bd34c8e08464e80c671ade66b5b0, type: 3}
       propertyPath: m_Name
       value: EmptyNode_38
@@ -12782,6 +12810,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: EmptyNode_05
       objectReference: {fileID: 0}
+    - target: {fileID: 5719149114931591661, guid: 65a7bd34c8e08464e80c671ade66b5b0, type: 3}
+      propertyPath: m_Name
+      value: AudienceMesh
+      objectReference: {fileID: 0}
     - target: {fileID: 5727489530219421661, guid: 65a7bd34c8e08464e80c671ade66b5b0, type: 3}
       propertyPath: m_Name
       value: TrapezePoleGroup_01
@@ -12826,6 +12858,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: RopeRingGroup_07
       objectReference: {fileID: 0}
+    - target: {fileID: 6256788226514023719, guid: 65a7bd34c8e08464e80c671ade66b5b0, type: 3}
+      propertyPath: m_Name
+      value: RedClothMesh
+      objectReference: {fileID: 0}
     - target: {fileID: 6283334272518402791, guid: 65a7bd34c8e08464e80c671ade66b5b0, type: 3}
       propertyPath: m_Name
       value: StakeGroup_15
@@ -12837,6 +12873,10 @@ PrefabInstance:
     - target: {fileID: 6313849343339405781, guid: 65a7bd34c8e08464e80c671ade66b5b0, type: 3}
       propertyPath: m_Name
       value: EmptyNode_07
+      objectReference: {fileID: 0}
+    - target: {fileID: 6355311811762868896, guid: 65a7bd34c8e08464e80c671ade66b5b0, type: 3}
+      propertyPath: m_Name
+      value: AudienceMesh
       objectReference: {fileID: 0}
     - target: {fileID: 6436490297230981025, guid: 65a7bd34c8e08464e80c671ade66b5b0, type: 3}
       propertyPath: m_Name

@@ -983,7 +983,7 @@ GameObject:
   - component: {fileID: 401854691}
   - component: {fileID: 401854690}
   m_Layer: 0
-  m_Name: SettingsManagement
+  m_Name: MainMenuManager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1769,7 +1769,7 @@ GameObject:
   m_Component:
   - component: {fileID: 624530913}
   m_Layer: 0
-  m_Name: MainMenuManagement
+  m_Name: Unused_MainMenu
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
