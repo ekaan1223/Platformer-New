@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 6045585536886448388}
   - component: {fileID: 8430379538603803224}
   m_Layer: 0
-  m_Name: Camera Target
+  m_Name: CameraTarget
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -448,7 +448,7 @@ GameObject:
   - component: {fileID: 8730154962210438271}
   - component: {fileID: 3247445082118964346}
   m_Layer: 0
-  m_Name: FreeLook Camera
+  m_Name: FreeLookCamera
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -799,7 +799,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: bdf324ab0feb9db4aace2e3786b37fe1, type: 3}
       propertyPath: m_Name
-      value: SM_CharacterCaleb 1
+      value: CalebModel
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: bdf324ab0feb9db4aace2e3786b37fe1, type: 3}
       propertyPath: m_IsActive
@@ -863,7 +863,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 755343381768946090, guid: 0c596e7b02bd42644a45e2cb33466885, type: 3}
       propertyPath: m_Name
-      value: Weapon
+      value: Sword
       objectReference: {fileID: 0}
     - target: {fileID: 5053419905963296015, guid: 0c596e7b02bd42644a45e2cb33466885, type: 3}
       propertyPath: m_LocalScale.x

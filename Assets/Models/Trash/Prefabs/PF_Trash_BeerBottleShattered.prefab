@@ -40,86 +40,102 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6143582882584444504}
     m_Modifications:
-    - target: {fileID: -8844066982898142625, guid: 3d33286af98131944a819435ab125bb6,
-        type: 3}
-      propertyPath: m_Materials.Array.data[0]
+    - target: {fileID: -8844066982898142625, guid: 3d33286af98131944a819435ab125bb6, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 8b761e1725e49d24ea9e9963ffcfc007, type: 2}
-    - target: {fileID: -8679921383154817045, guid: 3d33286af98131944a819435ab125bb6,
-        type: 3}
+    - target: {fileID: -8679921383154817045, guid: 3d33286af98131944a819435ab125bb6, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 3d33286af98131944a819435ab125bb6,
-        type: 3}
+    - target: {fileID: -8679921383154817045, guid: 3d33286af98131944a819435ab125bb6, type: 3}
       propertyPath: m_LocalPosition.y
       value: 0.1274
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 3d33286af98131944a819435ab125bb6,
-        type: 3}
+    - target: {fileID: -8679921383154817045, guid: 3d33286af98131944a819435ab125bb6, type: 3}
       propertyPath: m_LocalPosition.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 3d33286af98131944a819435ab125bb6,
-        type: 3}
+    - target: {fileID: -8679921383154817045, guid: 3d33286af98131944a819435ab125bb6, type: 3}
       propertyPath: m_LocalRotation.w
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 3d33286af98131944a819435ab125bb6,
-        type: 3}
+    - target: {fileID: -8679921383154817045, guid: 3d33286af98131944a819435ab125bb6, type: 3}
       propertyPath: m_LocalRotation.x
       value: -0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 3d33286af98131944a819435ab125bb6,
-        type: 3}
+    - target: {fileID: -8679921383154817045, guid: 3d33286af98131944a819435ab125bb6, type: 3}
       propertyPath: m_LocalRotation.y
       value: -0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 3d33286af98131944a819435ab125bb6,
-        type: 3}
+    - target: {fileID: -8679921383154817045, guid: 3d33286af98131944a819435ab125bb6, type: 3}
       propertyPath: m_LocalRotation.z
       value: -0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 3d33286af98131944a819435ab125bb6,
-        type: 3}
+    - target: {fileID: -8679921383154817045, guid: 3d33286af98131944a819435ab125bb6, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 3d33286af98131944a819435ab125bb6,
-        type: 3}
+    - target: {fileID: -8679921383154817045, guid: 3d33286af98131944a819435ab125bb6, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 3d33286af98131944a819435ab125bb6,
-        type: 3}
+    - target: {fileID: -8679921383154817045, guid: 3d33286af98131944a819435ab125bb6, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -7981266898303287619, guid: 3d33286af98131944a819435ab125bb6,
-        type: 3}
-      propertyPath: m_Materials.Array.data[0]
-      value: 
-      objectReference: {fileID: 2100000, guid: 8b761e1725e49d24ea9e9963ffcfc007, type: 2}
-    - target: {fileID: -1498050968463718472, guid: 3d33286af98131944a819435ab125bb6,
-        type: 3}
-      propertyPath: m_Materials.Array.data[0]
-      value: 
-      objectReference: {fileID: 2100000, guid: 8b761e1725e49d24ea9e9963ffcfc007, type: 2}
-    - target: {fileID: 458945244227328239, guid: 3d33286af98131944a819435ab125bb6,
-        type: 3}
-      propertyPath: m_Materials.Array.data[0]
-      value: 
-      objectReference: {fileID: 2100000, guid: 8b761e1725e49d24ea9e9963ffcfc007, type: 2}
-    - target: {fileID: 919132149155446097, guid: 3d33286af98131944a819435ab125bb6,
-        type: 3}
+    - target: {fileID: -8027410045669894635, guid: 3d33286af98131944a819435ab125bb6, type: 3}
       propertyPath: m_Name
-      value: Mesh_BeerBottle_Cracked
+      value: GlassShard_07
       objectReference: {fileID: 0}
-    - target: {fileID: 4725628090279046739, guid: 3d33286af98131944a819435ab125bb6,
-        type: 3}
-      propertyPath: m_Materials.Array.data[0]
+    - target: {fileID: -7981266898303287619, guid: 3d33286af98131944a819435ab125bb6, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 8b761e1725e49d24ea9e9963ffcfc007, type: 2}
+    - target: {fileID: -5832877009029301909, guid: 3d33286af98131944a819435ab125bb6, type: 3}
+      propertyPath: m_Name
+      value: GlassShard_05
+      objectReference: {fileID: 0}
+    - target: {fileID: -3943176640139145425, guid: 3d33286af98131944a819435ab125bb6, type: 3}
+      propertyPath: m_Name
+      value: GlassShard_06
+      objectReference: {fileID: 0}
+    - target: {fileID: -2345278561734489334, guid: 3d33286af98131944a819435ab125bb6, type: 3}
+      propertyPath: m_Name
+      value: GlassShard_03
+      objectReference: {fileID: 0}
+    - target: {fileID: -1498050968463718472, guid: 3d33286af98131944a819435ab125bb6, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8b761e1725e49d24ea9e9963ffcfc007, type: 2}
+    - target: {fileID: 270457926779946840, guid: 3d33286af98131944a819435ab125bb6, type: 3}
+      propertyPath: m_Name
+      value: BottlePiece
+      objectReference: {fileID: 0}
+    - target: {fileID: 458945244227328239, guid: 3d33286af98131944a819435ab125bb6, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8b761e1725e49d24ea9e9963ffcfc007, type: 2}
+    - target: {fileID: 919132149155446097, guid: 3d33286af98131944a819435ab125bb6, type: 3}
+      propertyPath: m_Name
+      value: BeerBottleCrackedMesh
+      objectReference: {fileID: 0}
+    - target: {fileID: 2399698115021303052, guid: 3d33286af98131944a819435ab125bb6, type: 3}
+      propertyPath: m_Name
+      value: GlassShard_04
+      objectReference: {fileID: 0}
+    - target: {fileID: 3729838459207757971, guid: 3d33286af98131944a819435ab125bb6, type: 3}
+      propertyPath: m_Name
+      value: GlassShard_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 4725628090279046739, guid: 3d33286af98131944a819435ab125bb6, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8b761e1725e49d24ea9e9963ffcfc007, type: 2}
+    - target: {fileID: 6126076794578234273, guid: 3d33286af98131944a819435ab125bb6, type: 3}
+      propertyPath: m_Name
+      value: GlassShard_02
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -127,7 +143,6 @@ PrefabInstance:
   m_SourcePrefab: {fileID: 100100000, guid: 3d33286af98131944a819435ab125bb6, type: 3}
 --- !u!4 &8296191087089673759 stripped
 Transform:
-  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 3d33286af98131944a819435ab125bb6,
-    type: 3}
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 3d33286af98131944a819435ab125bb6, type: 3}
   m_PrefabInstance: {fileID: 8406888634136953332}
   m_PrefabAsset: {fileID: 0}

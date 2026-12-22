@@ -347,7 +347,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -5515826131293048333, guid: 93057b3be3ebe2e479080ee6a56775a1, type: 3}
       propertyPath: m_Name
-      value: "OturanNpcKad\u0131n"
+      value: WomanSitting
       objectReference: {fileID: 0}
     - target: {fileID: -5191976313424277389, guid: 93057b3be3ebe2e479080ee6a56775a1, type: 3}
       propertyPath: m_LocalScale.x
@@ -420,6 +420,14 @@ PrefabInstance:
     - target: {fileID: -4927123398620397890, guid: 93057b3be3ebe2e479080ee6a56775a1, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -4249403237668870295, guid: 93057b3be3ebe2e479080ee6a56775a1, type: 3}
+      propertyPath: m_Name
+      value: Hair
+      objectReference: {fileID: 0}
+    - target: {fileID: -870433254804198399, guid: 93057b3be3ebe2e479080ee6a56775a1, type: 3}
+      propertyPath: m_Name
+      value: Body
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -634,7 +642,7 @@ GameObject:
   - component: {fileID: 30676485}
   - component: {fileID: 30676484}
   m_Layer: 8
-  m_Name: tea_set_01_cup_small_02 (1)
+  m_Name: TeaCup_02
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -775,7 +783,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5874753007384947614, guid: 8d241292b3b3b65409fc924af306dd30, type: 3}
       propertyPath: m_Name
-      value: MainMemory
+      value: MainMemoryBall
       objectReference: {fileID: 0}
     - target: {fileID: 8667500620464027033, guid: 8d241292b3b3b65409fc924af306dd30, type: 3}
       propertyPath: glowColor.b
@@ -970,7 +978,7 @@ GameObject:
   - component: {fileID: 49287115}
   - component: {fileID: 49287114}
   m_Layer: 8
-  m_Name: Plane.055 (1)
+  m_Name: TeaBox_02
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1134,7 +1142,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4089854101717298833, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
       propertyPath: m_Name
-      value: "Hotel Candle Light - MasaLambas\u01315 (4)"
+      value: TableLampLight_08
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1212,7 +1220,7 @@ GameObject:
   - component: {fileID: 64374492}
   - component: {fileID: 64374491}
   m_Layer: 5
-  m_Name: Dialouge Box
+  m_Name: DialogueBox
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1291,7 +1299,7 @@ GameObject:
   - component: {fileID: 68705199}
   - component: {fileID: 68705198}
   m_Layer: 8
-  m_Name: "MasaLambas\u01315 (1)"
+  m_Name: TableLamp_08
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1410,7 +1418,7 @@ GameObject:
   - component: {fileID: 72304915}
   - component: {fileID: 72304914}
   m_Layer: 8
-  m_Name: "B\xE9zierCircle.004 (1)"
+  m_Name: CoatStand_05
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1774,7 +1782,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4089854101717298833, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
       propertyPath: m_Name
-      value: Hotel Candle Light (17)
+      value: CandleLight_10
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1821,7 +1829,7 @@ GameObject:
   - component: {fileID: 103653800}
   - component: {fileID: 103653799}
   m_Layer: 8
-  m_Name: "Ayakl\u0131Lamba (2)"
+  m_Name: FloorLamp_05
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2035,7 +2043,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4089854101717298833, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
       propertyPath: m_Name
-      value: "Hotel Candle Light - MasaLambas\u01315"
+      value: TableLampLight_05
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2084,7 +2092,7 @@ GameObject:
   m_Component:
   - component: {fileID: 113984085}
   m_Layer: 0
-  m_Name: Dialogue
+  m_Name: HotelDialogues
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2265,7 +2273,7 @@ GameObject:
   - component: {fileID: 142675945}
   - component: {fileID: 142675944}
   m_Layer: 8
-  m_Name: iron_chandelier_01.003 (1)
+  m_Name: Chandelier_05
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2512,7 +2520,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4089854101717298833, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
       propertyPath: m_Name
-      value: Hotel Candle Light (5)
+      value: CandleLight_25
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2719,7 +2727,7 @@ GameObject:
   - component: {fileID: 191907270}
   - component: {fileID: 191907269}
   m_Layer: 0
-  m_Name: Level2D1
+  m_Name: Dialogue_LeapFromWindow
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3114,7 +3122,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 7bdcd815b7f771a4e8ae3b27ab6c3191, type: 3}
       propertyPath: m_Name
-      value: hitman (1)
+      value: MafiaHitman_02
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3188,7 +3196,7 @@ GameObject:
   - component: {fileID: 251590769}
   - component: {fileID: 251590768}
   m_Layer: 8
-  m_Name: Judith Beheading Holofernes Painting (1)
+  m_Name: PaintingJudith_02
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3381,7 +3389,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 9d660ce5350302d4aa845e6e48d9067d, type: 2}
     - target: {fileID: 8200000000000000001, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
       propertyPath: m_Name
-      value: DemonDollEnemy (2)
+      value: DemonDoll_03
       objectReference: {fileID: 0}
     - target: {fileID: 8200000000000000002, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
       propertyPath: m_LocalPosition.x
@@ -3669,7 +3677,7 @@ GameObject:
   - component: {fileID: 316467589}
   - component: {fileID: 316467588}
   m_Layer: 8
-  m_Name: Plane.055 (2)
+  m_Name: TeaBox_03
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3873,7 +3881,7 @@ PrefabInstance:
       objectReference: {fileID: 11400000, guid: 2a1ccedfb173b4440ab5a90b90af2b44, type: 2}
     - target: {fileID: 5874753007384947614, guid: 8d241292b3b3b65409fc924af306dd30, type: 3}
       propertyPath: m_Name
-      value: MemoryBall (1)
+      value: MemoryBall_01
       objectReference: {fileID: 0}
     - target: {fileID: 8864920943872680327, guid: 8d241292b3b3b65409fc924af306dd30, type: 3}
       propertyPath: m_LocalPosition.x
@@ -4194,9 +4202,21 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -221758329941772118, guid: 019c8fb0c349dfb4eb9c67324e4b6fed, type: 3}
+      propertyPath: m_Name
+      value: EmptyNode
+      objectReference: {fileID: 0}
+    - target: {fileID: 4016424383271177255, guid: 019c8fb0c349dfb4eb9c67324e4b6fed, type: 3}
+      propertyPath: m_Name
+      value: Jacket
+      objectReference: {fileID: 0}
+    - target: {fileID: 4259621639105637126, guid: 019c8fb0c349dfb4eb9c67324e4b6fed, type: 3}
+      propertyPath: m_Name
+      value: Body
+      objectReference: {fileID: 0}
     - target: {fileID: 8771091787928289351, guid: 019c8fb0c349dfb4eb9c67324e4b6fed, type: 3}
       propertyPath: m_Name
-      value: MafiaNPC3
+      value: MafiaHitmanSitting_01
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -4289,7 +4309,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4089854101717298833, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
       propertyPath: m_Name
-      value: "Hotel Candle Light - MasaLambas\u01315 (1)"
+      value: TableLampLight_07
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -4401,7 +4421,7 @@ GameObject:
   - component: {fileID: 410403561}
   - component: {fileID: 410403560}
   m_Layer: 8
-  m_Name: iron_chandelier_01.002 (1)
+  m_Name: Chandelier_03
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4654,7 +4674,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4089854101717298833, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
       propertyPath: m_Name
-      value: Hotel Candle Light (18)
+      value: CandleLight_11
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -4856,7 +4876,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 565395784611878288, guid: c6963b7c1804cb54fbce71cf67fda0ac, type: 3}
       propertyPath: m_Name
-      value: L2FirstD3
+      value: Dialogue_FightTutorial
       objectReference: {fileID: 0}
     - target: {fileID: 5999314408794196853, guid: c6963b7c1804cb54fbce71cf67fda0ac, type: 3}
       propertyPath: dialogue
@@ -5387,7 +5407,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4089854101717298833, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
       propertyPath: m_Name
-      value: Hotel Candle Light (26)
+      value: CandleLight_27
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -5418,7 +5438,7 @@ GameObject:
   - component: {fileID: 539070636}
   - component: {fileID: 539070635}
   m_Layer: 0
-  m_Name: PortalToLevel3.3
+  m_Name: PortalToLevel03
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5599,7 +5619,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 9d660ce5350302d4aa845e6e48d9067d, type: 2}
     - target: {fileID: 8200000000000000001, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
       propertyPath: m_Name
-      value: DemonDollEnemy (6)
+      value: DemonDoll_07
       objectReference: {fileID: 0}
     - target: {fileID: 8200000000000000002, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
       propertyPath: m_LocalPosition.x
@@ -5891,7 +5911,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4089854101717298833, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
       propertyPath: m_Name
-      value: Hotel Candle Light (24)
+      value: CandleLight_18
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -6036,7 +6056,7 @@ GameObject:
   - component: {fileID: 582175561}
   - component: {fileID: 582175560}
   m_Layer: 8
-  m_Name: Floor.002 (1)
+  m_Name: HotelFloor_03
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6229,7 +6249,7 @@ GameObject:
   - component: {fileID: 595703958}
   - component: {fileID: 595703957}
   m_Layer: 0
-  m_Name: Level2D1 (4)
+  m_Name: Dialogue_FindVioletRoom
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6349,7 +6369,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3710762396695503500, guid: 160d66e25a406c446848040389d6bd31, type: 3}
       propertyPath: m_Name
-      value: Invisible Plane (1)
+      value: InvisiblePlane_02
       objectReference: {fileID: 0}
     - target: {fileID: 8531282464388425818, guid: 160d66e25a406c446848040389d6bd31, type: 3}
       propertyPath: m_LocalScale.x
@@ -6646,7 +6666,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4089854101717298833, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
       propertyPath: m_Name
-      value: "Hotel Candle Light - MasaLambas\u01315 (5)"
+      value: TableLampLight_09
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -6720,9 +6740,13 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -7778271568027022678, guid: 652a9848ebac49e45ad2bc962f85acdc, type: 3}
+      propertyPath: m_Name
+      value: Body
+      objectReference: {fileID: 0}
     - target: {fileID: -6367328971556802100, guid: 652a9848ebac49e45ad2bc962f85acdc, type: 3}
       propertyPath: m_Name
-      value: MafiaBossNPC2
+      value: MafiaBossSitting_01
       objectReference: {fileID: 0}
     - target: {fileID: -2694274737831736079, guid: 652a9848ebac49e45ad2bc962f85acdc, type: 3}
       propertyPath: m_LocalPosition.x
@@ -6764,6 +6788,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -611921797587020549, guid: 652a9848ebac49e45ad2bc962f85acdc, type: 3}
+      propertyPath: m_Name
+      value: Jacket
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -6781,7 +6809,7 @@ GameObject:
   - component: {fileID: 622539990}
   - component: {fileID: 622539989}
   m_Layer: 0
-  m_Name: Level2D1 (1)
+  m_Name: Dialogue_VentDust
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6962,7 +6990,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4089854101717298833, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
       propertyPath: m_Name
-      value: Hotel Candle Light (9)
+      value: CandleLight_14
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -6982,7 +7010,7 @@ GameObject:
   - component: {fileID: 626867462}
   - component: {fileID: 626867461}
   m_Layer: 8
-  m_Name: "MasaLambas\u01315 (2)"
+  m_Name: TableLamp_09
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7226,7 +7254,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4089854101717298833, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
       propertyPath: m_Name
-      value: "Hotel Candle Light - MasaLambas\u01315"
+      value: TableLampLight_06
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -7342,7 +7370,7 @@ GameObject:
   - component: {fileID: 659285288}
   - component: {fileID: 659285287}
   m_Layer: 8
-  m_Name: Picsart_24-10-14_18-09-49-622 (1)
+  m_Name: CookieBox_02
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7509,7 +7537,7 @@ GameObject:
   - component: {fileID: 676682245}
   - component: {fileID: 676682244}
   m_Layer: 8
-  m_Name: "Ayakl\u0131Lamba (3)"
+  m_Name: FloorLamp_06
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7680,7 +7708,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4089854101717298833, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
       propertyPath: m_Name
-      value: Hotel Candle Light (1)
+      value: CandleLight_20
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -7957,7 +7985,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 565395784611878288, guid: c6963b7c1804cb54fbce71cf67fda0ac, type: 3}
       propertyPath: m_Name
-      value: L2FirstD4
+      value: Dialogue_WasVioletMyFriend
       objectReference: {fileID: 0}
     - target: {fileID: 5999314408794196853, guid: c6963b7c1804cb54fbce71cf67fda0ac, type: 3}
       propertyPath: dialogue
@@ -8314,7 +8342,7 @@ GameObject:
   - component: {fileID: 773880378}
   - component: {fileID: 773880377}
   m_Layer: 8
-  m_Name: tea_set_01_saucer_circular_04 (1)
+  m_Name: TeaSaucer_02
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -8738,7 +8766,7 @@ GameObject:
   - component: {fileID: 814064938}
   - component: {fileID: 814064937}
   m_Layer: 8
-  m_Name: "\u041E\u043A\u0440\u0443\u0436\u043D\u043E\u0441\u0442\u044C (4)"
+  m_Name: WineBottle_03
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -8825,20 +8853,40 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: -9164432507828978388, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: CookiesGroup
+      objectReference: {fileID: 0}
+    - target: {fileID: -9164432507828978388, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -9142361327674264937, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: WoodenBeerMug_07
       objectReference: {fileID: 0}
     - target: {fileID: -9142361327674264937, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -9090731030395978087, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: SinkModel
+      objectReference: {fileID: 0}
+    - target: {fileID: -9090731030395978087, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -9030091325589613593, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: BedHeadboardFrame_02
+      objectReference: {fileID: 0}
+    - target: {fileID: -9030091325589613593, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -8978338320597824484, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: WoodenPlateSmall_04
       objectReference: {fileID: 0}
     - target: {fileID: -8978338320597824484, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
@@ -8853,6 +8901,10 @@ PrefabInstance:
       value: -4.278
       objectReference: {fileID: 0}
     - target: {fileID: -8959197557959727886, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: LampTable_08
+      objectReference: {fileID: 0}
+    - target: {fileID: -8959197557959727886, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
@@ -8865,84 +8917,168 @@ PrefabInstance:
       value: -5.365
       objectReference: {fileID: 0}
     - target: {fileID: -8836654551527296376, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: WallWithDoorway_08
+      objectReference: {fileID: 0}
+    - target: {fileID: -8836654551527296376, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -8714221780025240634, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: WallPhone
       objectReference: {fileID: 0}
     - target: {fileID: -8714221780025240634, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -8634069695830624405, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: Knife_01
+      objectReference: {fileID: 0}
+    - target: {fileID: -8634069695830624405, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -8601952148607820399, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: WallLight_02
       objectReference: {fileID: 0}
     - target: {fileID: -8601952148607820399, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -8558453833481929763, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: InnerWall_18
+      objectReference: {fileID: 0}
+    - target: {fileID: -8558453833481929763, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -8542925562352002332, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: WallWithWindow_02
       objectReference: {fileID: 0}
     - target: {fileID: -8542925562352002332, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -8535146245163123612, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: Knife_08
+      objectReference: {fileID: 0}
+    - target: {fileID: -8535146245163123612, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -8521592618463115621, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: WallLight_01
       objectReference: {fileID: 0}
     - target: {fileID: -8521592618463115621, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -8481274276485181141, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: Chandelier_01
+      objectReference: {fileID: 0}
+    - target: {fileID: -8481274276485181141, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -8450401930282729646, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: DoubleBed_01
       objectReference: {fileID: 0}
     - target: {fileID: -8450401930282729646, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -8441909332733946115, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: WoodenCup_02
+      objectReference: {fileID: 0}
+    - target: {fileID: -8441909332733946115, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -8432338472542692418, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: CarrotCake_02
       objectReference: {fileID: 0}
     - target: {fileID: -8432338472542692418, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -8393182037955198475, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: BrickLadderColumn_04
+      objectReference: {fileID: 0}
+    - target: {fileID: -8393182037955198475, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -8339808811228103237, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: DoubleBed_04
       objectReference: {fileID: 0}
     - target: {fileID: -8339808811228103237, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -8324608997699360874, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: LongWall_01
+      objectReference: {fileID: 0}
+    - target: {fileID: -8324608997699360874, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -8320203244030411113, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: InnerWall_49
       objectReference: {fileID: 0}
     - target: {fileID: -8320203244030411113, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -8276478071079155859, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: KebabPlate_03
+      objectReference: {fileID: 0}
+    - target: {fileID: -8276478071079155859, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -8167980515768982128, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: BathroomSetGroup
       objectReference: {fileID: 0}
     - target: {fileID: -8167980515768982128, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -8055566812896299897, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: WallWithDoorway_07
+      objectReference: {fileID: 0}
+    - target: {fileID: -8055566812896299897, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -8041933592405620953, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: WoodenCup_05
+      objectReference: {fileID: 0}
+    - target: {fileID: -8041933592405620953, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -7995406567842230247, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: WoodenCup_07
       objectReference: {fileID: 0}
     - target: {fileID: -7995406567842230247, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
@@ -8957,16 +9093,32 @@ PrefabInstance:
       value: -4.402
       objectReference: {fileID: 0}
     - target: {fileID: -7867417568949699487, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: Cookies
+      objectReference: {fileID: 0}
+    - target: {fileID: -7867417568949699487, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -7853058241883833098, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: LongWall_03
       objectReference: {fileID: 0}
     - target: {fileID: -7853058241883833098, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -7845851303438044805, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: WallWithDoorway_13
+      objectReference: {fileID: 0}
+    - target: {fileID: -7845851303438044805, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -7824295195489523941, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: DiningChair_05
       objectReference: {fileID: 0}
     - target: {fileID: -7824295195489523941, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
@@ -8977,8 +9129,16 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2100000, guid: 2bbe2a6fffc70e3468d4f7862bd49ca9, type: 2}
     - target: {fileID: -7816129640330021040, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: InnerWall_07
+      objectReference: {fileID: 0}
+    - target: {fileID: -7816129640330021040, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -7815969747894571968, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: GothicCommode_04
       objectReference: {fileID: 0}
     - target: {fileID: -7815969747894571968, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
@@ -8989,44 +9149,88 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -7721039973554941201, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: InnerWall_41
+      objectReference: {fileID: 0}
+    - target: {fileID: -7721039973554941201, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -7694900396654803639, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: DoubleBed_02
       objectReference: {fileID: 0}
     - target: {fileID: -7694900396654803639, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -7686162375672242028, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: EmptyNode_03
+      objectReference: {fileID: 0}
+    - target: {fileID: -7686162375672242028, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -7674388420098202682, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: PersianCarpet_04
       objectReference: {fileID: 0}
     - target: {fileID: -7674388420098202682, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -7651080253448854898, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: InnerWall_08
+      objectReference: {fileID: 0}
+    - target: {fileID: -7651080253448854898, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -7645512014620623788, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: BedHeadboardFrame_01
       objectReference: {fileID: 0}
     - target: {fileID: -7645512014620623788, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -7617984739215960684, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: GothicCommode_03
+      objectReference: {fileID: 0}
+    - target: {fileID: -7617984739215960684, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -7453162199586638328, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: InnerWall_52
       objectReference: {fileID: 0}
     - target: {fileID: -7453162199586638328, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -7452362911457478153, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: Bookshelf_03
+      objectReference: {fileID: 0}
+    - target: {fileID: -7452362911457478153, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -7334337763040700856, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: InnerWall_16
+      objectReference: {fileID: 0}
+    - target: {fileID: -7334337763040700856, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -7269468976407286151, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: DiningChair_10
       objectReference: {fileID: 0}
     - target: {fileID: -7269468976407286151, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
@@ -9037,104 +9241,208 @@ PrefabInstance:
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -7149146985311818252, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: InnerWall_02
+      objectReference: {fileID: 0}
+    - target: {fileID: -7149146985311818252, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -7142136057809961448, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: WoodenBeerMug_08
       objectReference: {fileID: 0}
     - target: {fileID: -7142136057809961448, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -7097435430850313462, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: WallWithWindow_01
+      objectReference: {fileID: 0}
+    - target: {fileID: -7097435430850313462, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -7062310969921377894, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: DeskGroup
       objectReference: {fileID: 0}
     - target: {fileID: -7062310969921377894, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -6905542769303533554, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: FlowerPot_12
+      objectReference: {fileID: 0}
+    - target: {fileID: -6905542769303533554, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -6823801801729657204, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: InnerWall_12
       objectReference: {fileID: 0}
     - target: {fileID: -6823801801729657204, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -6821390615974317426, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: WallWithDoorway_03
+      objectReference: {fileID: 0}
+    - target: {fileID: -6821390615974317426, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -6805794054733380713, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: Sink_02
       objectReference: {fileID: 0}
     - target: {fileID: -6805794054733380713, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -6795049776990580670, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: TowelRack_01
+      objectReference: {fileID: 0}
+    - target: {fileID: -6795049776990580670, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -6788083117841391015, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: TeaCup_01
       objectReference: {fileID: 0}
     - target: {fileID: -6788083117841391015, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -6757736573266726737, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: TeddyBear
+      objectReference: {fileID: 0}
+    - target: {fileID: -6757736573266726737, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -6718139327825282560, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: Door_06
       objectReference: {fileID: 0}
     - target: {fileID: -6718139327825282560, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -6637834574755129815, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: PaintingLastSupper_03
+      objectReference: {fileID: 0}
+    - target: {fileID: -6637834574755129815, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -6612921737369066628, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: Banknote
       objectReference: {fileID: 0}
     - target: {fileID: -6612921737369066628, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -6577595667710708306, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: WoodenPlate_11
+      objectReference: {fileID: 0}
+    - target: {fileID: -6577595667710708306, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -6551098394485808835, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: Knife_03
       objectReference: {fileID: 0}
     - target: {fileID: -6551098394485808835, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -6487801801748508586, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: Sink_01
+      objectReference: {fileID: 0}
+    - target: {fileID: -6487801801748508586, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -6466933732367827643, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: ToiletStallDoor_01
       objectReference: {fileID: 0}
     - target: {fileID: -6466933732367827643, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -6456902031489142196, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: WoodenBeerMug_06
+      objectReference: {fileID: 0}
+    - target: {fileID: -6456902031489142196, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -6384396177132578666, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: WoodenPlate_02
       objectReference: {fileID: 0}
     - target: {fileID: -6384396177132578666, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -6377470547934807796, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: PersianCarpetLarge
+      objectReference: {fileID: 0}
+    - target: {fileID: -6377470547934807796, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -6312231239954052048, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: PaintingSmall_01
       objectReference: {fileID: 0}
     - target: {fileID: -6312231239954052048, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -6271232107497635788, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: DolphinMirror
+      objectReference: {fileID: 0}
+    - target: {fileID: -6271232107497635788, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -6263173832034308008, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: MetalBin_05
       objectReference: {fileID: 0}
     - target: {fileID: -6263173832034308008, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -6181507480749388147, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: WoodenPlate_05
+      objectReference: {fileID: 0}
+    - target: {fileID: -6181507480749388147, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -6179676256241081125, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: DoubleBed_03
       objectReference: {fileID: 0}
     - target: {fileID: -6179676256241081125, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
@@ -9142,7 +9450,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -6168614762198867888, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Name
-      value: "MasaLambas\u01315"
+      value: TableLamp_07
       objectReference: {fileID: 0}
     - target: {fileID: -6168614762198867888, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
@@ -9150,79 +9458,151 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -6112224130079917507, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Name
-      value: "MasaLambas\u01313"
+      value: TableLamp_02
       objectReference: {fileID: 0}
     - target: {fileID: -6112224130079917507, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -6058333437880589616, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: Chandelier_11
+      objectReference: {fileID: 0}
+    - target: {fileID: -6058333437880589616, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -5983415163842370800, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: EmptyNode
       objectReference: {fileID: 0}
     - target: {fileID: -5983415163842370800, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -5977780283149645186, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: Painting_02
+      objectReference: {fileID: 0}
+    - target: {fileID: -5977780283149645186, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -5954938531772639275, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: BanknoteGroup
       objectReference: {fileID: 0}
     - target: {fileID: -5954938531772639275, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -5925846583926891411, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: Bookshelf_02
+      objectReference: {fileID: 0}
+    - target: {fileID: -5925846583926891411, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -5877996631870230615, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: InnerWall_37
       objectReference: {fileID: 0}
     - target: {fileID: -5877996631870230615, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -5837969110205668100, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: Door_10
+      objectReference: {fileID: 0}
+    - target: {fileID: -5837969110205668100, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -5804638307281579831, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: ToiletPaperHolder_03
       objectReference: {fileID: 0}
     - target: {fileID: -5804638307281579831, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -5803737753332963741, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: LampTable_02
+      objectReference: {fileID: 0}
+    - target: {fileID: -5803737753332963741, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -5695532012651406550, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: BucketGroup
       objectReference: {fileID: 0}
     - target: {fileID: -5695532012651406550, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -5674444543171678660, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: InnerWall_19
+      objectReference: {fileID: 0}
+    - target: {fileID: -5674444543171678660, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -5661820469785383832, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: HotelFloor_02
       objectReference: {fileID: 0}
     - target: {fileID: -5661820469785383832, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -5651995210457615456, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: CoffeeTableFrame_01
+      objectReference: {fileID: 0}
+    - target: {fileID: -5651995210457615456, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -5617431800241747859, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: TeaPlateLarge
       objectReference: {fileID: 0}
     - target: {fileID: -5617431800241747859, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -5543431445732826089, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: SugarBowlLid
+      objectReference: {fileID: 0}
+    - target: {fileID: -5543431445732826089, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -5443171147666340277, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: CoatStand_04
       objectReference: {fileID: 0}
     - target: {fileID: -5443171147666340277, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -5425655237999206070, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: FlowerPot_14
+      objectReference: {fileID: 0}
+    - target: {fileID: -5425655237999206070, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -5403980029522724167, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: Bookshelf_04
       objectReference: {fileID: 0}
     - target: {fileID: -5403980029522724167, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
@@ -9233,40 +9613,80 @@ PrefabInstance:
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -5342496786586438859, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: FlowerPot_04
+      objectReference: {fileID: 0}
+    - target: {fileID: -5342496786586438859, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -5248293949274996362, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: PaintingJudith_03
       objectReference: {fileID: 0}
     - target: {fileID: -5248293949274996362, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -5238715371449878117, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: ToiletStallDoor_02
+      objectReference: {fileID: 0}
+    - target: {fileID: -5238715371449878117, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -5136888637391182546, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: WoodenPlateSmall_02
       objectReference: {fileID: 0}
     - target: {fileID: -5136888637391182546, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -5003682891892244053, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: WallPhone_01
+      objectReference: {fileID: 0}
+    - target: {fileID: -5003682891892244053, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -4980309458122522409, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: FlowerPot_05
       objectReference: {fileID: 0}
     - target: {fileID: -4980309458122522409, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -4877992828998020865, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: LiquorCabinet
+      objectReference: {fileID: 0}
+    - target: {fileID: -4877992828998020865, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -4876036737159691509, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: WineBottleCap
       objectReference: {fileID: 0}
     - target: {fileID: -4876036737159691509, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -4677781514216734859, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: TeaSaucer_03
+      objectReference: {fileID: 0}
+    - target: {fileID: -4677781514216734859, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -4510552073459637343, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: DiningChair_06
       objectReference: {fileID: 0}
     - target: {fileID: -4510552073459637343, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
@@ -9277,64 +9697,128 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2100000, guid: 2bbe2a6fffc70e3468d4f7862bd49ca9, type: 2}
     - target: {fileID: -4439215036429405785, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: WallWithDoorway_05
+      objectReference: {fileID: 0}
+    - target: {fileID: -4439215036429405785, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -4406738611849038981, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: PaintingLastSupperGroup_02
       objectReference: {fileID: 0}
     - target: {fileID: -4406738611849038981, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -4364657585981325735, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: PersianCarpet_03
+      objectReference: {fileID: 0}
+    - target: {fileID: -4364657585981325735, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -4346915017939881741, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: WineBottle_01
       objectReference: {fileID: 0}
     - target: {fileID: -4346915017939881741, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -4346686636988125370, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: KebabPlate_02
+      objectReference: {fileID: 0}
+    - target: {fileID: -4346686636988125370, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -4340216656045094700, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: InnerWall_38
       objectReference: {fileID: 0}
     - target: {fileID: -4340216656045094700, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -4337848977215944369, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: Banana_04
+      objectReference: {fileID: 0}
+    - target: {fileID: -4337848977215944369, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -4301438912074787665, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: Mango_01
       objectReference: {fileID: 0}
     - target: {fileID: -4301438912074787665, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -4282061078302619930, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: DiningChair_07
+      objectReference: {fileID: 0}
+    - target: {fileID: -4282061078302619930, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -4219486182351935626, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: InnerWall_04
       objectReference: {fileID: 0}
     - target: {fileID: -4219486182351935626, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -4185768854505916093, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: InnerWall_50
+      objectReference: {fileID: 0}
+    - target: {fileID: -4185768854505916093, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -4106955333891870368, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: CarrotCake_03
       objectReference: {fileID: 0}
     - target: {fileID: -4106955333891870368, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -4095680918756123825, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: WallPhone
+      objectReference: {fileID: 0}
+    - target: {fileID: -4095680918756123825, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -4089284244432641338, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: CoffeeTableGroup
       objectReference: {fileID: 0}
     - target: {fileID: -4089284244432641338, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -4047119994606049207, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: SinkModel
+      objectReference: {fileID: 0}
+    - target: {fileID: -4047119994606049207, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -4032042515462435728, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: WoodenCup_01
       objectReference: {fileID: 0}
     - target: {fileID: -4032042515462435728, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
@@ -9389,16 +9873,32 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -3878048587709300120, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: Door_09
+      objectReference: {fileID: 0}
+    - target: {fileID: -3878048587709300120, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -3874769552379479429, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: InnerWall_09
       objectReference: {fileID: 0}
     - target: {fileID: -3874769552379479429, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -3724314113843844569, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: DiningChair_01
+      objectReference: {fileID: 0}
+    - target: {fileID: -3724314113843844569, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -3662683314278035132, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: ChocolatePlate_01
       objectReference: {fileID: 0}
     - target: {fileID: -3662683314278035132, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
@@ -9413,40 +9913,80 @@ PrefabInstance:
       value: -5.314
       objectReference: {fileID: 0}
     - target: {fileID: -3659644263177373839, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: LampTable_01
+      objectReference: {fileID: 0}
+    - target: {fileID: -3659644263177373839, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -3583910455676108752, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: InnerWall_39
       objectReference: {fileID: 0}
     - target: {fileID: -3583910455676108752, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -3488655655812900039, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: Balcony_05
+      objectReference: {fileID: 0}
+    - target: {fileID: -3488655655812900039, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -3405280829709491815, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: WoodenBeerMug_02
       objectReference: {fileID: 0}
     - target: {fileID: -3405280829709491815, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -3303885076482028632, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: CoatStand_02
+      objectReference: {fileID: 0}
+    - target: {fileID: -3303885076482028632, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -3285541216602498402, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: WineBottleGroup
       objectReference: {fileID: 0}
     - target: {fileID: -3285541216602498402, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -3283359149251651403, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: HotelFloor_01
+      objectReference: {fileID: 0}
+    - target: {fileID: -3283359149251651403, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -3268181814689402127, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: TeaBox_01
       objectReference: {fileID: 0}
     - target: {fileID: -3268181814689402127, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -3231332841514049416, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: OrangePlate_03
+      objectReference: {fileID: 0}
+    - target: {fileID: -3231332841514049416, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -3196036324630223459, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: InnerWall_20
       objectReference: {fileID: 0}
     - target: {fileID: -3196036324630223459, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
@@ -9454,91 +9994,175 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -3180050939096312747, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Name
-      value: "MasaLambas\u01314"
+      value: TableLamp_03
       objectReference: {fileID: 0}
     - target: {fileID: -3180050939096312747, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -3178670453534711515, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: SinkHolder
+      objectReference: {fileID: 0}
+    - target: {fileID: -3178670453534711515, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -3147373528261080175, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: PaintingLarge
       objectReference: {fileID: 0}
     - target: {fileID: -3147373528261080175, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -3062775416775439489, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: BookshelfGroup
+      objectReference: {fileID: 0}
+    - target: {fileID: -3062775416775439489, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -3038537783500252547, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: WoodenPlate_07
       objectReference: {fileID: 0}
     - target: {fileID: -3038537783500252547, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -2956851105491578934, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: LampTable_07
+      objectReference: {fileID: 0}
+    - target: {fileID: -2956851105491578934, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -2946458532995934229, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: Knife_06
       objectReference: {fileID: 0}
     - target: {fileID: -2946458532995934229, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -2944309109180504351, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: WallWithWindow_06
+      objectReference: {fileID: 0}
+    - target: {fileID: -2944309109180504351, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -2917379186130345851, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: InnerWall_31
       objectReference: {fileID: 0}
     - target: {fileID: -2917379186130345851, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -2910574534539065289, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: FlowerPot_01
+      objectReference: {fileID: 0}
+    - target: {fileID: -2910574534539065289, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -2796026644002667884, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: SinkParts
       objectReference: {fileID: 0}
     - target: {fileID: -2796026644002667884, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -2779097993961266716, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: Knife_09
+      objectReference: {fileID: 0}
+    - target: {fileID: -2779097993961266716, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -2753200730279681557, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: Sofa_03
       objectReference: {fileID: 0}
     - target: {fileID: -2753200730279681557, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -2521365769162653678, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: Toilet_01
+      objectReference: {fileID: 0}
+    - target: {fileID: -2521365769162653678, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -2356062127955639110, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: WoodenBeerMug_04
       objectReference: {fileID: 0}
     - target: {fileID: -2356062127955639110, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -2051305019446216802, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: Painting_05
+      objectReference: {fileID: 0}
+    - target: {fileID: -2051305019446216802, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -2013863567698460154, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: BrickLadderColumn_06
       objectReference: {fileID: 0}
     - target: {fileID: -2013863567698460154, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -1942539011623586070, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: TeddyBearFace
+      objectReference: {fileID: 0}
+    - target: {fileID: -1942539011623586070, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -1873132486224689984, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: FlowerPot_08
       objectReference: {fileID: 0}
     - target: {fileID: -1873132486224689984, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -1868328623162887800, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: WallPhoneGroup_02
+      objectReference: {fileID: 0}
+    - target: {fileID: -1868328623162887800, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -1819724462659992375, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: WallWithWindow_12
+      objectReference: {fileID: 0}
+    - target: {fileID: -1819724462659992375, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -1765363747551947898, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: InnerWall_27
       objectReference: {fileID: 0}
     - target: {fileID: -1765363747551947898, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
@@ -9553,108 +10177,216 @@ PrefabInstance:
       value: -23.148
       objectReference: {fileID: 0}
     - target: {fileID: -1553370974318915327, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: WallWithWindow_04
+      objectReference: {fileID: 0}
+    - target: {fileID: -1553370974318915327, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -1477855356702190959, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: InnerWall_30
       objectReference: {fileID: 0}
     - target: {fileID: -1477855356702190959, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -1468550549588057755, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: Knife_10
+      objectReference: {fileID: 0}
+    - target: {fileID: -1468550549588057755, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -1365630512743040715, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: InnerWall_10
       objectReference: {fileID: 0}
     - target: {fileID: -1365630512743040715, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -1323988802487846291, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: WallWithDoorway_04
+      objectReference: {fileID: 0}
+    - target: {fileID: -1323988802487846291, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -1286277438026787208, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: InnerWall_23
       objectReference: {fileID: 0}
     - target: {fileID: -1286277438026787208, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -1275967061584605694, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: InnerWall_40
+      objectReference: {fileID: 0}
+    - target: {fileID: -1275967061584605694, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -1240726194881364128, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: CookieBox_01
       objectReference: {fileID: 0}
     - target: {fileID: -1240726194881364128, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -1207325387670696133, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: InnerWall_43
+      objectReference: {fileID: 0}
+    - target: {fileID: -1207325387670696133, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -1154067067264358767, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: Door_01
       objectReference: {fileID: 0}
     - target: {fileID: -1154067067264358767, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -1122058158618175186, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: Knife_04
+      objectReference: {fileID: 0}
+    - target: {fileID: -1122058158618175186, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -1113502911849556926, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: ToiletStallDoor_05
       objectReference: {fileID: 0}
     - target: {fileID: -1113502911849556926, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -982258901177071219, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: EmptyNode_02
+      objectReference: {fileID: 0}
+    - target: {fileID: -982258901177071219, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -966156105339297975, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: Knife_11
       objectReference: {fileID: 0}
     - target: {fileID: -966156105339297975, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -961276959919765145, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: InnerWall_01
+      objectReference: {fileID: 0}
+    - target: {fileID: -961276959919765145, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -948170307762939746, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: EmptyNode
       objectReference: {fileID: 0}
     - target: {fileID: -948170307762939746, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -834982619042617061, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: BedSideFrame_01
+      objectReference: {fileID: 0}
+    - target: {fileID: -834982619042617061, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -826302435455987956, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: WoodenCup_06
       objectReference: {fileID: 0}
     - target: {fileID: -826302435455987956, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -797830611085227457, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: WoodenPlate_01
+      objectReference: {fileID: 0}
+    - target: {fileID: -797830611085227457, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -789062567856247569, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: LongWall_09
       objectReference: {fileID: 0}
     - target: {fileID: -789062567856247569, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -678909663146211545, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: HotelCeiling
+      objectReference: {fileID: 0}
+    - target: {fileID: -678909663146211545, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -651252151476220075, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: WoodenPlate_08
       objectReference: {fileID: 0}
     - target: {fileID: -651252151476220075, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -650995174275646802, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: ToiletPaperHolder_04
+      objectReference: {fileID: 0}
+    - target: {fileID: -650995174275646802, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -642476947820202724, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: InnerWall_51
       objectReference: {fileID: 0}
     - target: {fileID: -642476947820202724, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -639245702151677354, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: Toilet_05
+      objectReference: {fileID: 0}
+    - target: {fileID: -639245702151677354, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -633333727988235233, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: BedMattressBase_01
+      objectReference: {fileID: 0}
+    - target: {fileID: -633333727988235233, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -606979052951497797, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: Sink
       objectReference: {fileID: 0}
     - target: {fileID: -606979052951497797, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
@@ -9662,111 +10394,215 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -549657192374217041, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Name
-      value: "MasaLambas\u0131"
+      value: TableLamp_01
       objectReference: {fileID: 0}
     - target: {fileID: -549657192374217041, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -514275164862923843, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: LongWall_06
+      objectReference: {fileID: 0}
+    - target: {fileID: -514275164862923843, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -509857615984609619, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: CoffeeTableFrame_02
       objectReference: {fileID: 0}
     - target: {fileID: -509857615984609619, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -486388890610226456, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: WallWithWindow_07
+      objectReference: {fileID: 0}
+    - target: {fileID: -486388890610226456, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -369567359994042697, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: BedGroup
       objectReference: {fileID: 0}
     - target: {fileID: -369567359994042697, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -136320913158844417, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: InnerWall_35
+      objectReference: {fileID: 0}
+    - target: {fileID: -136320913158844417, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: -55315154526671991, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: EmptyNode_01
       objectReference: {fileID: 0}
     - target: {fileID: -55315154526671991, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 15161213760302012, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: Bookshelf_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 15161213760302012, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 26376987366712879, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: FlowerPot_10
       objectReference: {fileID: 0}
     - target: {fileID: 26376987366712879, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 38802747392125251, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: PaintingLastSupper_02
+      objectReference: {fileID: 0}
+    - target: {fileID: 38802747392125251, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 163732073365078510, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: SinkHolder
       objectReference: {fileID: 0}
     - target: {fileID: 163732073365078510, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 254233643328835396, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: Chandelier_02
+      objectReference: {fileID: 0}
+    - target: {fileID: 254233643328835396, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 256228140274844982, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: FlowerPot_11
       objectReference: {fileID: 0}
     - target: {fileID: 256228140274844982, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 295828125921006983, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: Balcony_04
+      objectReference: {fileID: 0}
+    - target: {fileID: 295828125921006983, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 312430802303156096, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: ToiletPaperHolder_01
       objectReference: {fileID: 0}
     - target: {fileID: 312430802303156096, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 367230122998749575, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: LongWall_04
+      objectReference: {fileID: 0}
+    - target: {fileID: 367230122998749575, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 432166533848857188, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: WallPhoneGroup_03
       objectReference: {fileID: 0}
     - target: {fileID: 432166533848857188, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 448334485675402471, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: WallWithWindow_10
+      objectReference: {fileID: 0}
+    - target: {fileID: 448334485675402471, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 456338079740625353, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: WallPhone
       objectReference: {fileID: 0}
     - target: {fileID: 456338079740625353, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 462009257857242607, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: InnerWall_24
+      objectReference: {fileID: 0}
+    - target: {fileID: 462009257857242607, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 534556759842665220, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: WallWithDoorway_01
       objectReference: {fileID: 0}
     - target: {fileID: 534556759842665220, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 580898291094527666, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: FlowerPot_07
+      objectReference: {fileID: 0}
+    - target: {fileID: 580898291094527666, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 605407446884981600, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: Balcony_06
       objectReference: {fileID: 0}
     - target: {fileID: 605407446884981600, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 619797035580378018, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: MetalBin_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 619797035580378018, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 769452598502755956, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: ChocolatePlateGroup
       objectReference: {fileID: 0}
     - target: {fileID: 769452598502755956, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 785879293266332352, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: FlowerPot_06
+      objectReference: {fileID: 0}
+    - target: {fileID: 785879293266332352, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 806514626241112362, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: InnerWall_05
       objectReference: {fileID: 0}
     - target: {fileID: 806514626241112362, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
@@ -9777,48 +10613,96 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2100000, guid: 2bbe2a6fffc70e3468d4f7862bd49ca9, type: 2}
     - target: {fileID: 905046478951742782, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: FlowerPot_16
+      objectReference: {fileID: 0}
+    - target: {fileID: 905046478951742782, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 951402676810297236, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: ToiletPaperGroup
       objectReference: {fileID: 0}
     - target: {fileID: 951402676810297236, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 983229589246498945, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: BrickLadderColumn_02
+      objectReference: {fileID: 0}
+    - target: {fileID: 983229589246498945, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 985974057405495508, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: WallPhoneGroup_04
       objectReference: {fileID: 0}
     - target: {fileID: 985974057405495508, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 1047416359174196478, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: LampTable_05
+      objectReference: {fileID: 0}
+    - target: {fileID: 1047416359174196478, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 1090875486995508017, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: CoatStand_06
       objectReference: {fileID: 0}
     - target: {fileID: 1090875486995508017, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 1097257665015817836, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: LampTable_03
+      objectReference: {fileID: 0}
+    - target: {fileID: 1097257665015817836, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 1100286750046377568, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: LongWall_08
       objectReference: {fileID: 0}
     - target: {fileID: 1100286750046377568, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 1145982074243445739, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: WallWithDoorway_06
+      objectReference: {fileID: 0}
+    - target: {fileID: 1145982074243445739, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 1171568144272863502, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: TowelRackGroup
       objectReference: {fileID: 0}
     - target: {fileID: 1171568144272863502, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 1260067842590448404, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: InnerWall_46
+      objectReference: {fileID: 0}
+    - target: {fileID: 1260067842590448404, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 1282721115805983946, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: WoodenCup_04
       objectReference: {fileID: 0}
     - target: {fileID: 1282721115805983946, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
@@ -9833,24 +10717,48 @@ PrefabInstance:
       value: -23.29204
       objectReference: {fileID: 0}
     - target: {fileID: 1419640231254342863, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: BedPosts_02
+      objectReference: {fileID: 0}
+    - target: {fileID: 1419640231254342863, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 1425047601775599260, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: Knife_05
       objectReference: {fileID: 0}
     - target: {fileID: 1425047601775599260, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 1532210335066492077, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: Banana_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 1532210335066492077, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 1570075067826279310, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: LampTable_06
       objectReference: {fileID: 0}
     - target: {fileID: 1570075067826279310, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 1644032216462683899, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: WoodenPlate_09
+      objectReference: {fileID: 0}
+    - target: {fileID: 1644032216462683899, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 1648878306454268728, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: Banana_03
       objectReference: {fileID: 0}
     - target: {fileID: 1648878306454268728, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
@@ -9861,32 +10769,64 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2100000, guid: 2bbe2a6fffc70e3468d4f7862bd49ca9, type: 2}
     - target: {fileID: 1656936298985164177, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: BedMattressBase_02
+      objectReference: {fileID: 0}
+    - target: {fileID: 1656936298985164177, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 1682018449681496171, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: Mop
       objectReference: {fileID: 0}
     - target: {fileID: 1682018449681496171, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 1688884440801865723, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: ToiletPaperHolder_02
+      objectReference: {fileID: 0}
+    - target: {fileID: 1688884440801865723, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 1750782765568951071, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: ToiletStallWalls
       objectReference: {fileID: 0}
     - target: {fileID: 1750782765568951071, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 1783424842445412971, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: PaintingSmall_02
+      objectReference: {fileID: 0}
+    - target: {fileID: 1783424842445412971, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 1799489786963648984, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: WallWithWindow_13
       objectReference: {fileID: 0}
     - target: {fileID: 1799489786963648984, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 1908884141097557606, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: LongWall_05
+      objectReference: {fileID: 0}
+    - target: {fileID: 1908884141097557606, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 1910826679806147555, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: CoffeeTableTop_01
       objectReference: {fileID: 0}
     - target: {fileID: 1910826679806147555, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
@@ -9894,115 +10834,223 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1914678736607767849, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Name
-      value: "Ayakl\u0131Lamba"
+      value: FloorLamp_01
       objectReference: {fileID: 0}
     - target: {fileID: 1914678736607767849, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 1986203437464388497, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: WoodenCup_08
+      objectReference: {fileID: 0}
+    - target: {fileID: 1986203437464388497, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 1988804522312995199, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: OrangePlate_01
       objectReference: {fileID: 0}
     - target: {fileID: 1988804522312995199, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 2022301846676886107, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: Toilet_04
+      objectReference: {fileID: 0}
+    - target: {fileID: 2022301846676886107, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2034225369771164412, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: PaintingJudith_01
       objectReference: {fileID: 0}
     - target: {fileID: 2034225369771164412, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 2053064562474972174, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: InnerWall_25
+      objectReference: {fileID: 0}
+    - target: {fileID: 2053064562474972174, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2067373276291359479, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: MetalBin_02
       objectReference: {fileID: 0}
     - target: {fileID: 2067373276291359479, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 2121292780966013424, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: GothicCommode_02
+      objectReference: {fileID: 0}
+    - target: {fileID: 2121292780966013424, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2143031076300176646, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: Banana_02
       objectReference: {fileID: 0}
     - target: {fileID: 2143031076300176646, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 2152697770565177278, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: MopGroup
+      objectReference: {fileID: 0}
+    - target: {fileID: 2152697770565177278, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2160676414693286126, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: ToiletPaperHolderGroup
       objectReference: {fileID: 0}
     - target: {fileID: 2160676414693286126, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 2194739246714126506, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: SugarBowl_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 2194739246714126506, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2224940420767139731, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: ToiletPaperHolder_05
       objectReference: {fileID: 0}
     - target: {fileID: 2224940420767139731, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 2226568242043117009, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: CoffeeTableLegs_02
+      objectReference: {fileID: 0}
+    - target: {fileID: 2226568242043117009, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2252891712297813186, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: PaintingLastSupper_01
       objectReference: {fileID: 0}
     - target: {fileID: 2252891712297813186, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 2271876109924861289, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: LongWall_11
+      objectReference: {fileID: 0}
+    - target: {fileID: 2271876109924861289, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2303651101389435818, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: WallWithDoorway_11
       objectReference: {fileID: 0}
     - target: {fileID: 2303651101389435818, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 2346647301474081842, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: WallPhone
+      objectReference: {fileID: 0}
+    - target: {fileID: 2346647301474081842, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2362150489411854622, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: Knife_12
       objectReference: {fileID: 0}
     - target: {fileID: 2362150489411854622, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 2402071055204687140, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: WallWithWindow_09
+      objectReference: {fileID: 0}
+    - target: {fileID: 2402071055204687140, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2481772689049843529, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: InnerWall_14
       objectReference: {fileID: 0}
     - target: {fileID: 2481772689049843529, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 2558207423545342400, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: LampTable_10
+      objectReference: {fileID: 0}
+    - target: {fileID: 2558207423545342400, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2601160792607825332, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: InnerWall_06
       objectReference: {fileID: 0}
     - target: {fileID: 2601160792607825332, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 2648952267394524104, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: WallWithDoorway_10
+      objectReference: {fileID: 0}
+    - target: {fileID: 2648952267394524104, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2699227830377881686, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: DiningChair_03
       objectReference: {fileID: 0}
     - target: {fileID: 2699227830377881686, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 2714716635629571020, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: WoodenPlate_06
+      objectReference: {fileID: 0}
+    - target: {fileID: 2714716635629571020, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 2759854445108224770, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: WoodenPlate_04
+      objectReference: {fileID: 0}
+    - target: {fileID: 2759854445108224770, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2763355822913132766, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: KebabPlate_04
       objectReference: {fileID: 0}
     - target: {fileID: 2763355822913132766, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
@@ -10017,44 +11065,88 @@ PrefabInstance:
       value: -5.474
       objectReference: {fileID: 0}
     - target: {fileID: 2895422971990724085, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: PersianCarpet_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 2895422971990724085, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2911066113121650943, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: InnerWall_33
       objectReference: {fileID: 0}
     - target: {fileID: 2911066113121650943, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 2916982669942725003, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: InnerWall_17
+      objectReference: {fileID: 0}
+    - target: {fileID: 2916982669942725003, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2928826661186286191, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: GothicCommode_05
       objectReference: {fileID: 0}
     - target: {fileID: 2928826661186286191, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 2933224535921380703, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: WoodenBeerMug_03
+      objectReference: {fileID: 0}
+    - target: {fileID: 2933224535921380703, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2948498790990093953, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: Toilet_02
       objectReference: {fileID: 0}
     - target: {fileID: 2948498790990093953, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 2952557513752475701, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: FlowerPot_13
+      objectReference: {fileID: 0}
+    - target: {fileID: 2952557513752475701, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 3031609220515429044, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: Balcony_02
       objectReference: {fileID: 0}
     - target: {fileID: 3031609220515429044, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 3132303081517220168, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: FlowerPot_03
+      objectReference: {fileID: 0}
+    - target: {fileID: 3132303081517220168, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 3147023761604271516, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: SinkGroup_02
+      objectReference: {fileID: 0}
+    - target: {fileID: 3147023761604271516, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 3257881035284586291, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: Desk
       objectReference: {fileID: 0}
     - target: {fileID: 3257881035284586291, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
@@ -10065,68 +11157,136 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2100000, guid: 2bbe2a6fffc70e3468d4f7862bd49ca9, type: 2}
     - target: {fileID: 3326940248762598266, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: Balcony_03
+      objectReference: {fileID: 0}
+    - target: {fileID: 3326940248762598266, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 3342127317796464639, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: BedPosts_01
       objectReference: {fileID: 0}
     - target: {fileID: 3342127317796464639, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 3366773434527171788, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: InnerWall_29
+      objectReference: {fileID: 0}
+    - target: {fileID: 3366773434527171788, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 3440751548482040153, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: WallWithWindow_11
       objectReference: {fileID: 0}
     - target: {fileID: 3440751548482040153, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 3498427674863336645, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: CarrotCake_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 3498427674863336645, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 3533781435667455236, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: Mango_03
       objectReference: {fileID: 0}
     - target: {fileID: 3533781435667455236, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 3539956878651203977, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: WallWithWindow_08
+      objectReference: {fileID: 0}
+    - target: {fileID: 3539956878651203977, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 3579661870420743105, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: ToiletPaperRolls
       objectReference: {fileID: 0}
     - target: {fileID: 3579661870420743105, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 3603692651275764204, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: WoodenCup_03
+      objectReference: {fileID: 0}
+    - target: {fileID: 3603692651275764204, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 3694315711850088483, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: Knife_02
       objectReference: {fileID: 0}
     - target: {fileID: 3694315711850088483, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 3701063413591301172, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: DiningChair_12
+      objectReference: {fileID: 0}
+    - target: {fileID: 3701063413591301172, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 3710600872696057757, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: DiningChair_02
       objectReference: {fileID: 0}
     - target: {fileID: 3710600872696057757, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 3954888920424032484, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: LongWall_02
+      objectReference: {fileID: 0}
+    - target: {fileID: 3954888920424032484, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 4038855695840862203, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: BedSideFrame_02
       objectReference: {fileID: 0}
     - target: {fileID: 4038855695840862203, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 4040885557823602031, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: TobaccoTin_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 4040885557823602031, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 4085204319449084031, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: WallPhone_02
+      objectReference: {fileID: 0}
+    - target: {fileID: 4085204319449084031, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 4086152910927282650, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: Painting_01
       objectReference: {fileID: 0}
     - target: {fileID: 4086152910927282650, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
@@ -10134,31 +11294,55 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4112044755523718325, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Name
-      value: "Ayakl\u0131Lamba"
+      value: FloorLamp_02
       objectReference: {fileID: 0}
     - target: {fileID: 4112044755523718325, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 4130832375448449317, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: InnerWall_47
+      objectReference: {fileID: 0}
+    - target: {fileID: 4130832375448449317, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 4134627828664468843, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: WallWithDoorway_02
       objectReference: {fileID: 0}
     - target: {fileID: 4134627828664468843, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 4257019295976005917, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: Door_03
+      objectReference: {fileID: 0}
+    - target: {fileID: 4257019295976005917, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 4333240436138060779, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: Door_08
       objectReference: {fileID: 0}
     - target: {fileID: 4333240436138060779, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 4389122908565361706, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: ToiletStallDoor_04
+      objectReference: {fileID: 0}
+    - target: {fileID: 4389122908565361706, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 4393751793247751914, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: WallWithDoorway_12
       objectReference: {fileID: 0}
     - target: {fileID: 4393751793247751914, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
@@ -10174,51 +11358,95 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4495511936076991977, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Name
-      value: "MasaLambas\u01315"
+      value: TableLamp_06
       objectReference: {fileID: 0}
     - target: {fileID: 4495511936076991977, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 4511376152018862332, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: Steak_02
+      objectReference: {fileID: 0}
+    - target: {fileID: 4511376152018862332, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 4632454349477439317, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: Painting_03
       objectReference: {fileID: 0}
     - target: {fileID: 4632454349477439317, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 4660235822574600304, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: BathroomFloor
+      objectReference: {fileID: 0}
+    - target: {fileID: 4660235822574600304, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 4703241298883359634, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: InnerWall_26
       objectReference: {fileID: 0}
     - target: {fileID: 4703241298883359634, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 4756534841819508516, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: PaintingLastSupperGroup_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 4756534841819508516, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 4763095460899579745, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: BathroomSet
       objectReference: {fileID: 0}
     - target: {fileID: 4763095460899579745, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 4830405044256058881, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: CoffeeTableLegs_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 4830405044256058881, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 4840607647104917738, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: WoodenPlate_03
       objectReference: {fileID: 0}
     - target: {fileID: 4840607647104917738, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 4846714289519775879, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: WoodenPlateSmall_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 4846714289519775879, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 4883901580982325697, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: LampTable_09
+      objectReference: {fileID: 0}
+    - target: {fileID: 4883901580982325697, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 4957616805651915543, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: Balcony_01
       objectReference: {fileID: 0}
     - target: {fileID: 4957616805651915543, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
@@ -10241,20 +11469,40 @@ PrefabInstance:
       value: -23.416077
       objectReference: {fileID: 0}
     - target: {fileID: 5169934521872993275, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: WallWithWindow_05
+      objectReference: {fileID: 0}
+    - target: {fileID: 5169934521872993275, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 5199945796175371491, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: DiningChair_08
       objectReference: {fileID: 0}
     - target: {fileID: 5199945796175371491, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 5369270027270626614, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: Door_04
+      objectReference: {fileID: 0}
+    - target: {fileID: 5369270027270626614, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 5394216416491504445, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: InnerWall_42
+      objectReference: {fileID: 0}
+    - target: {fileID: 5394216416491504445, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 5407373110485644217, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: WoodenPlateSmall_03
       objectReference: {fileID: 0}
     - target: {fileID: 5407373110485644217, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
@@ -10262,67 +11510,127 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5534502284072135423, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Name
-      value: "Ayakl\u0131Lamba"
+      value: FloorLamp_07
       objectReference: {fileID: 0}
     - target: {fileID: 5534502284072135423, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 5550369310309346160, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: WoodenBeerMug_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 5550369310309346160, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 5567245964162787109, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: EmptyNode
       objectReference: {fileID: 0}
     - target: {fileID: 5567245964162787109, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 5589165446427543880, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: BrickLadderColumn_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 5589165446427543880, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 5668964121408975009, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: InnerWall_48
       objectReference: {fileID: 0}
     - target: {fileID: 5668964121408975009, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 5686456548561977087, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: InnerWall_22
+      objectReference: {fileID: 0}
+    - target: {fileID: 5686456548561977087, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 5716861531745215354, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: LampTable_04
       objectReference: {fileID: 0}
     - target: {fileID: 5716861531745215354, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 5883808945153399437, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: DiningChair_11
+      objectReference: {fileID: 0}
+    - target: {fileID: 5883808945153399437, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 5884286147849546948, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: WoodenBeerMug_05
       objectReference: {fileID: 0}
     - target: {fileID: 5884286147849546948, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 6004170149067812281, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: Teapot_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 6004170149067812281, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 6128893958182366200, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: BrickLadderColumn_05
       objectReference: {fileID: 0}
     - target: {fileID: 6128893958182366200, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 6149577979133673647, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: WallWithDoorway_09
+      objectReference: {fileID: 0}
+    - target: {fileID: 6149577979133673647, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 6179235532135605130, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: TobaccoTinGroup
       objectReference: {fileID: 0}
     - target: {fileID: 6179235532135605130, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 6189070816453673841, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: WoodenCup_10
+      objectReference: {fileID: 0}
+    - target: {fileID: 6189070816453673841, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 6234760094091013749, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: LampTableGroup
+      objectReference: {fileID: 0}
+    - target: {fileID: 6234760094091013749, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 6294247082472530480, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: Painting_04
       objectReference: {fileID: 0}
     - target: {fileID: 6294247082472530480, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
@@ -10333,144 +11641,288 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2100000, guid: 2bbe2a6fffc70e3468d4f7862bd49ca9, type: 2}
     - target: {fileID: 6386632603360808405, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: MetalBin_03
+      objectReference: {fileID: 0}
+    - target: {fileID: 6386632603360808405, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 6475036041665708925, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: PersianCarpet_02
       objectReference: {fileID: 0}
     - target: {fileID: 6475036041665708925, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 6595672282336922844, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: Steak_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 6595672282336922844, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 6623229506293604480, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: KebabPlate_01
       objectReference: {fileID: 0}
     - target: {fileID: 6623229506293604480, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 6702703169678861185, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: ToiletGroup
+      objectReference: {fileID: 0}
+    - target: {fileID: 6702703169678861185, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 6744213945008748488, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: WoodenCup_09
       objectReference: {fileID: 0}
     - target: {fileID: 6744213945008748488, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 6769820092142261207, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: LampTable_11
+      objectReference: {fileID: 0}
+    - target: {fileID: 6769820092142261207, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 6801710299354714523, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: LongWall_12
       objectReference: {fileID: 0}
     - target: {fileID: 6801710299354714523, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 6841963379599288189, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: FlowerPot_02
+      objectReference: {fileID: 0}
+    - target: {fileID: 6841963379599288189, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 6868981537498509542, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: InnerWall_13
       objectReference: {fileID: 0}
     - target: {fileID: 6868981537498509542, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 6884285031255542220, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: InnerWall_28
+      objectReference: {fileID: 0}
+    - target: {fileID: 6884285031255542220, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 7015780608869979092, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: InnerWall_36
       objectReference: {fileID: 0}
     - target: {fileID: 7015780608869979092, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 7114184593963956101, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: TeaBoxGroup
+      objectReference: {fileID: 0}
+    - target: {fileID: 7114184593963956101, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 7169796722767996397, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: Chandelier_04
       objectReference: {fileID: 0}
     - target: {fileID: 7169796722767996397, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 7216265409348773622, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: DiningChair_09
+      objectReference: {fileID: 0}
+    - target: {fileID: 7216265409348773622, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 7377312015847989205, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: TeaSaucer_01
       objectReference: {fileID: 0}
     - target: {fileID: 7377312015847989205, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 7430024426848917052, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: WallWithDoorway_14
+      objectReference: {fileID: 0}
+    - target: {fileID: 7430024426848917052, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 7446082068132031928, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: Bucket
       objectReference: {fileID: 0}
     - target: {fileID: 7446082068132031928, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 7475593485906425289, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: Toilet_03
+      objectReference: {fileID: 0}
+    - target: {fileID: 7475593485906425289, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 7538241163673457306, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: InnerWall_45
       objectReference: {fileID: 0}
     - target: {fileID: 7538241163673457306, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 7596796626781178064, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: OrangePlate_02
+      objectReference: {fileID: 0}
+    - target: {fileID: 7596796626781178064, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 7670236411403847499, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: InnerWall_44
       objectReference: {fileID: 0}
     - target: {fileID: 7670236411403847499, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 7676818744501685212, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: InnerWall_32
+      objectReference: {fileID: 0}
+    - target: {fileID: 7676818744501685212, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 7707602507316190735, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: BathroomSetParts
       objectReference: {fileID: 0}
     - target: {fileID: 7707602507316190735, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 7730027550377666785, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: GroundFloorWalls
+      objectReference: {fileID: 0}
+    - target: {fileID: 7730027550377666785, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 7737533583727597357, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: Chandelier_08
       objectReference: {fileID: 0}
     - target: {fileID: 7737533583727597357, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 7876815725513577177, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: PaintingLastSupper
+      objectReference: {fileID: 0}
+    - target: {fileID: 7876815725513577177, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 7906068773675890987, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: Door_05
       objectReference: {fileID: 0}
     - target: {fileID: 7906068773675890987, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 7966586818360860819, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: InnerWall_03
+      objectReference: {fileID: 0}
+    - target: {fileID: 7966586818360860819, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 7996179256613655309, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: Mango_02
       objectReference: {fileID: 0}
     - target: {fileID: 7996179256613655309, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 8009709083747361097, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: Chandelier_07
+      objectReference: {fileID: 0}
+    - target: {fileID: 8009709083747361097, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 8039767965436150482, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: MetalBin_04
       objectReference: {fileID: 0}
     - target: {fileID: 8039767965436150482, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 8079673957978775980, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: WallWithWindow_03
+      objectReference: {fileID: 0}
+    - target: {fileID: 8079673957978775980, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 8099885303574017985, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: BrickLadderColumn_03
       objectReference: {fileID: 0}
     - target: {fileID: 8099885303574017985, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 8102948006176015422, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: DiningChair_04
+      objectReference: {fileID: 0}
+    - target: {fileID: 8102948006176015422, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 8129328238486227156, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: WoodenPlate_10
       objectReference: {fileID: 0}
     - target: {fileID: 8129328238486227156, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
@@ -10489,36 +11941,72 @@ PrefabInstance:
       value: -4.236
       objectReference: {fileID: 0}
     - target: {fileID: 8252015895196139746, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: CoffeeTableTop_02
+      objectReference: {fileID: 0}
+    - target: {fileID: 8252015895196139746, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 8261491029993218354, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: MilkCan_01
       objectReference: {fileID: 0}
     - target: {fileID: 8261491029993218354, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 8261547085753391554, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: LongWall_10
+      objectReference: {fileID: 0}
+    - target: {fileID: 8261547085753391554, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 8268701616760111175, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: EmptyNode_04
       objectReference: {fileID: 0}
     - target: {fileID: 8268701616760111175, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 8358470871298714343, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: CarrotCake_04
+      objectReference: {fileID: 0}
+    - target: {fileID: 8358470871298714343, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 8373067715915843763, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: Sofa_02
       objectReference: {fileID: 0}
     - target: {fileID: 8373067715915843763, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 8444049859915435912, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: WallWithWindow_14
+      objectReference: {fileID: 0}
+    - target: {fileID: 8444049859915435912, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 8463465679882733447, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: Door_02
+      objectReference: {fileID: 0}
+    - target: {fileID: 8463465679882733447, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 8466242322616347934, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: ToiletStallDoor_03
       objectReference: {fileID: 0}
     - target: {fileID: 8466242322616347934, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
@@ -10529,24 +12017,48 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2100000, guid: 2bbe2a6fffc70e3468d4f7862bd49ca9, type: 2}
     - target: {fileID: 8543292492938632140, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: InnerWall_34
+      objectReference: {fileID: 0}
+    - target: {fileID: 8543292492938632140, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 8625743612957799592, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: GothicCommode_06
       objectReference: {fileID: 0}
     - target: {fileID: 8625743612957799592, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 8629681709528972074, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: SinkGroup_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 8629681709528972074, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 8633210465734952863, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: InnerWall_15
       objectReference: {fileID: 0}
     - target: {fileID: 8633210465734952863, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 8664395401076475441, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: TeapotLid
+      objectReference: {fileID: 0}
+    - target: {fileID: 8664395401076475441, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 8725630030127010506, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: Door_07
       objectReference: {fileID: 0}
     - target: {fileID: 8725630030127010506, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
@@ -10554,31 +12066,55 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8771091787928289351, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Name
-      value: HotelV4
+      value: HotelInterior
       objectReference: {fileID: 0}
     - target: {fileID: 8771091787928289351, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 8796922121165629736, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: EmptyNode_05
+      objectReference: {fileID: 0}
+    - target: {fileID: 8796922121165629736, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 8821178484565864284, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: InnerWall_11
       objectReference: {fileID: 0}
     - target: {fileID: 8821178484565864284, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 8892853213016943908, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: InnerWall_21
+      objectReference: {fileID: 0}
+    - target: {fileID: 8892853213016943908, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 8899092616612118935, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: WallPhoneGroup_01
       objectReference: {fileID: 0}
     - target: {fileID: 8899092616612118935, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 8930529597170169382, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: CoffeePot
+      objectReference: {fileID: 0}
+    - target: {fileID: 8930529597170169382, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 8940001873634319283, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: SinkParts
       objectReference: {fileID: 0}
     - target: {fileID: 8940001873634319283, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
@@ -10586,35 +12122,63 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8946998824797844555, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Name
-      value: "MasaLambas\u01312"
+      value: TableLamp_04
       objectReference: {fileID: 0}
     - target: {fileID: 8946998824797844555, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 9013135683846787931, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: FlowerPot_15
+      objectReference: {fileID: 0}
+    - target: {fileID: 9013135683846787931, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 9031399267334802621, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: CoatStand_01
       objectReference: {fileID: 0}
     - target: {fileID: 9031399267334802621, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 9037372033867775654, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: TowelRack_02
+      objectReference: {fileID: 0}
+    - target: {fileID: 9037372033867775654, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 9156903873987227130, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: CoatStand_03
       objectReference: {fileID: 0}
     - target: {fileID: 9156903873987227130, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 9173708863103131017, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: Knife_07
+      objectReference: {fileID: 0}
+    - target: {fileID: 9173708863103131017, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 9178146951918279375, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: FlowerPot_09
+      objectReference: {fileID: 0}
+    - target: {fileID: 9178146951918279375, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 9183833692981890200, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
+      propertyPath: m_Name
+      value: LongWall_07
       objectReference: {fileID: 0}
     - target: {fileID: 9183833692981890200, guid: 14d6b700ff992de4a8f50171b08a7a2e, type: 3}
       propertyPath: m_Layer
@@ -11918,7 +13482,7 @@ PrefabInstance:
       objectReference: {fileID: 11400000, guid: f1bbf72f21063d249a0ca9f5138d25cd, type: 2}
     - target: {fileID: 5874753007384947614, guid: 8d241292b3b3b65409fc924af306dd30, type: 3}
       propertyPath: m_Name
-      value: MemoryBall (2)
+      value: MemoryBall_02
       objectReference: {fileID: 0}
     - target: {fileID: 8864920943872680327, guid: 8d241292b3b3b65409fc924af306dd30, type: 3}
       propertyPath: m_LocalPosition.x
@@ -12096,7 +13660,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 9d660ce5350302d4aa845e6e48d9067d, type: 2}
     - target: {fileID: 8200000000000000001, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
       propertyPath: m_Name
-      value: DemonDollEnemy (3)
+      value: DemonDoll_04
       objectReference: {fileID: 0}
     - target: {fileID: 8200000000000000002, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
       propertyPath: m_LocalPosition.x
@@ -12218,6 +13782,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -9193389481879349366, guid: 1f8baa8b5dd449242b438c6bfbbe95ec, type: 3}
+      propertyPath: m_Name
+      value: Body
+      objectReference: {fileID: 0}
+    - target: {fileID: -3978914801315418282, guid: 1f8baa8b5dd449242b438c6bfbbe95ec, type: 3}
+      propertyPath: m_Name
+      value: Hair
+      objectReference: {fileID: 0}
     - target: {fileID: -3910990755373119420, guid: 1f8baa8b5dd449242b438c6bfbbe95ec, type: 3}
       propertyPath: m_LocalScale.x
       value: 1.2298
@@ -12270,9 +13842,13 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -221758329941772118, guid: 1f8baa8b5dd449242b438c6bfbbe95ec, type: 3}
+      propertyPath: m_Name
+      value: EmptyNode
+      objectReference: {fileID: 0}
     - target: {fileID: 8771091787928289351, guid: 1f8baa8b5dd449242b438c6bfbbe95ec, type: 3}
       propertyPath: m_Name
-      value: MafiaWomanNPC3 (1)
+      value: MafiaWifeSitting_02
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -12292,7 +13868,7 @@ GameObject:
   - component: {fileID: 849739139}
   - component: {fileID: 849739138}
   m_Layer: 8
-  m_Name: "MasaLambas\u01315 (3)"
+  m_Name: TableLamp_10
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -12514,7 +14090,7 @@ GameObject:
   - component: {fileID: 876032460}
   - component: {fileID: 876032459}
   m_Layer: 8
-  m_Name: "MasaLambas\u01315 (4)"
+  m_Name: TableLamp_11
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -12649,7 +14225,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 9d660ce5350302d4aa845e6e48d9067d, type: 2}
     - target: {fileID: 8200000000000000001, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
       propertyPath: m_Name
-      value: DemonDollEnemy (1)
+      value: DemonDoll_02
       objectReference: {fileID: 0}
     - target: {fileID: 8200000000000000002, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
       propertyPath: m_LocalPosition.x
@@ -12748,7 +14324,7 @@ GameObject:
   - component: {fileID: 886577428}
   - component: {fileID: 886577427}
   m_Layer: 0
-  m_Name: Level2D1 (2)
+  m_Name: Dialogue_WhatIsThatSound
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -12891,7 +14467,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4089854101717298833, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
       propertyPath: m_Name
-      value: "Hotel Candle Light - MasaLambas\u01312 (1)"
+      value: TableLampLight_03
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -12941,7 +14517,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 9d660ce5350302d4aa845e6e48d9067d, type: 2}
     - target: {fileID: 8200000000000000001, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
       propertyPath: m_Name
-      value: DemonDollEnemy
+      value: DemonDoll_01
       objectReference: {fileID: 0}
     - target: {fileID: 8200000000000000002, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
       propertyPath: m_LocalPosition.x
@@ -13078,7 +14654,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 565395784611878288, guid: c6963b7c1804cb54fbce71cf67fda0ac, type: 3}
       propertyPath: m_Name
-      value: L2FirstD6
+      value: Dialogue_GetRidOfMe
       objectReference: {fileID: 0}
     - target: {fileID: 5999314408794196853, guid: c6963b7c1804cb54fbce71cf67fda0ac, type: 3}
       propertyPath: dialogue
@@ -13247,9 +14823,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -221758329941772118, guid: 019c8fb0c349dfb4eb9c67324e4b6fed, type: 3}
+      propertyPath: m_Name
+      value: EmptyNode
+      objectReference: {fileID: 0}
+    - target: {fileID: 4259621639105637126, guid: 019c8fb0c349dfb4eb9c67324e4b6fed, type: 3}
+      propertyPath: m_Name
+      value: Body
+      objectReference: {fileID: 0}
     - target: {fileID: 8771091787928289351, guid: 019c8fb0c349dfb4eb9c67324e4b6fed, type: 3}
       propertyPath: m_Name
-      value: MafiaNPC3 (1)
+      value: MafiaHitmanSitting_02
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
@@ -13397,7 +14981,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4089854101717298833, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
       propertyPath: m_Name
-      value: Hotel Candle Light (21)
+      value: CandleLight_29
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -13482,7 +15066,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4089854101717298833, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
       propertyPath: m_Name
-      value: Hotel Candle Light (6)
+      value: CandleLight_02
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -13645,7 +15229,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4089854101717298833, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
       propertyPath: m_Name
-      value: Hotel Candle Light (25)
+      value: CandleLight_07
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -13757,7 +15341,7 @@ GameObject:
   - component: {fileID: 989074070}
   - component: {fileID: 989074071}
   m_Layer: 0
-  m_Name: Main Camera
+  m_Name: MainCamera
   m_TagString: MainCamera
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -13925,7 +15509,7 @@ GameObject:
   - component: {fileID: 993375605}
   - component: {fileID: 993375604}
   m_Layer: 8
-  m_Name: ShortChock.001 (2)
+  m_Name: ChocolatePlate_03
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -14290,7 +15874,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4089854101717298833, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
       propertyPath: m_Name
-      value: Hotel Candle Light (14)
+      value: CandleLight_09
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -14455,7 +16039,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 565395784611878288, guid: c6963b7c1804cb54fbce71cf67fda0ac, type: 3}
       propertyPath: m_Name
-      value: L2FirstD7
+      value: Dialogue_ChestAching_01a
       objectReference: {fileID: 0}
     - target: {fileID: 5999314408794196853, guid: c6963b7c1804cb54fbce71cf67fda0ac, type: 3}
       propertyPath: dialogue
@@ -14593,7 +16177,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4089854101717298833, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
       propertyPath: m_Name
-      value: Hotel Candle Light (16)
+      value: CandleLight_31
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -14638,7 +16222,7 @@ GameObject:
   - component: {fileID: 1077543132}
   - component: {fileID: 1077543131}
   m_Layer: 0
-  m_Name: Point Light (1)
+  m_Name: PointLight_02
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -14765,7 +16349,7 @@ GameObject:
   - component: {fileID: 1077600255}
   - component: {fileID: 1077600254}
   m_Layer: 8
-  m_Name: Circle.091 (3)
+  m_Name: TobaccoTin_03
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -14946,7 +16530,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1098949325}
   m_Layer: 0
-  m_Name: Lights
+  m_Name: CandleLights
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -15074,9 +16658,13 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -7778271568027022678, guid: 652a9848ebac49e45ad2bc962f85acdc, type: 3}
+      propertyPath: m_Name
+      value: Body
+      objectReference: {fileID: 0}
     - target: {fileID: -6367328971556802100, guid: 652a9848ebac49e45ad2bc962f85acdc, type: 3}
       propertyPath: m_Name
-      value: MafiaBossNPC2 (1)
+      value: MafiaBossSitting_02
       objectReference: {fileID: 0}
     - target: {fileID: -2694274737831736079, guid: 652a9848ebac49e45ad2bc962f85acdc, type: 3}
       propertyPath: m_LocalPosition.x
@@ -15309,7 +16897,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4089854101717298833, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
       propertyPath: m_Name
-      value: Hotel Candle Light (28)
+      value: CandleLight_03
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -15333,7 +16921,7 @@ GameObject:
   - component: {fileID: 1148640000}
   - component: {fileID: 1148639999}
   m_Layer: 0
-  m_Name: Level2D1 (3)
+  m_Name: Dialogue_ToysAreMoving
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -15403,7 +16991,7 @@ GameObject:
   - component: {fileID: 1157649267}
   - component: {fileID: 1157649266}
   m_Layer: 8
-  m_Name: iron_chandelier_01.085 (1)
+  m_Name: Chandelier_12
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -15663,7 +17251,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 565395784611878288, guid: c6963b7c1804cb54fbce71cf67fda0ac, type: 3}
       propertyPath: m_Name
-      value: L2FirstD2
+      value: Dialogue_RememberThisDay
       objectReference: {fileID: 0}
     - target: {fileID: 5999314408794196853, guid: c6963b7c1804cb54fbce71cf67fda0ac, type: 3}
       propertyPath: dialogue
@@ -15773,7 +17361,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4089854101717298833, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
       propertyPath: m_Name
-      value: Hotel Candle Light (20)
+      value: CandleLight_13
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -15793,7 +17381,7 @@ GameObject:
   - component: {fileID: 1175268038}
   - component: {fileID: 1175268037}
   m_Layer: 8
-  m_Name: tea_set_01_teapot_01 (1)
+  m_Name: Teapot_02
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -16308,7 +17896,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4089854101717298833, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
       propertyPath: m_Name
-      value: "Hotel Candle Light - MasaLambas\u01315 (3)"
+      value: TableLampLight_12
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -16404,7 +17992,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 9d660ce5350302d4aa845e6e48d9067d, type: 2}
     - target: {fileID: 8200000000000000001, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
       propertyPath: m_Name
-      value: DemonDollEnemy (4)
+      value: DemonDoll_05
       objectReference: {fileID: 0}
     - target: {fileID: 8200000000000000002, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
       propertyPath: m_LocalPosition.x
@@ -16476,7 +18064,7 @@ GameObject:
   - component: {fileID: 1251703075}
   - component: {fileID: 1251703074}
   m_Layer: 0
-  m_Name: Level2D1 (5)
+  m_Name: Dialogue_ToysWrath
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -16619,7 +18207,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4089854101717298833, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
       propertyPath: m_Name
-      value: "Hotel Candle Light - MasaLambas\u01315 (6)"
+      value: TableLampLight_10
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -16809,7 +18397,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4089854101717298833, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
       propertyPath: m_Name
-      value: Hotel Candle Light (23)
+      value: CandleLight_17
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -16941,7 +18529,7 @@ GameObject:
   - component: {fileID: 1281102645}
   - component: {fileID: 1281102644}
   m_Layer: 8
-  m_Name: Milkcan (1)
+  m_Name: MilkCan_03
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -17127,7 +18715,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4089854101717298833, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
       propertyPath: m_Name
-      value: Hotel Candle Light (27)
+      value: CandleLight_28
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -17209,7 +18797,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4089854101717298833, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
       propertyPath: m_Name
-      value: Hotel Candle Light (10)
+      value: CandleLight_15
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -17288,7 +18876,7 @@ GameObject:
   - component: {fileID: 1322184482}
   - component: {fileID: 1322184481}
   m_Layer: 8
-  m_Name: iron_chandelier_01.085 (2)
+  m_Name: Chandelier_13
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -17403,7 +18991,7 @@ GameObject:
   - component: {fileID: 1322306418}
   - component: {fileID: 1322306417}
   m_Layer: 8
-  m_Name: ShortChock.001 (1)
+  m_Name: ChocolatePlate_02
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -17577,7 +19165,7 @@ GameObject:
   - component: {fileID: 1334019392}
   - component: {fileID: 1334019391}
   m_Layer: 5
-  m_Name: Template
+  m_Name: DialogueCanvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -17764,7 +19352,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4089854101717298833, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
       propertyPath: m_Name
-      value: Hotel Candle Light (22)
+      value: CandleLight_16
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -17874,7 +19462,7 @@ GameObject:
   - component: {fileID: 1341915940}
   - component: {fileID: 1341915939}
   m_Layer: 8
-  m_Name: tea_set_01_saucer_circular_04.001 (1)
+  m_Name: TeaSaucer_04
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -17987,7 +19575,7 @@ GameObject:
   - component: {fileID: 1343013468}
   - component: {fileID: 1343013467}
   m_Layer: 8
-  m_Name: iron_chandelier_01.005 (1)
+  m_Name: Chandelier_09
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -18102,7 +19690,7 @@ GameObject:
   - component: {fileID: 1343219453}
   - component: {fileID: 1343219454}
   m_Layer: 5
-  m_Name: Name
+  m_Name: NameText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -18460,7 +20048,7 @@ GameObject:
   - component: {fileID: 1354070327}
   - component: {fileID: 1354070326}
   m_Layer: 8
-  m_Name: "\u041E\u043A\u0440\u0443\u0436\u043D\u043E\u0441\u0442\u044C (2)"
+  m_Name: WineBottle_05
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -18624,7 +20212,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4089854101717298833, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
       propertyPath: m_Name
-      value: "Hotel Candle Light - MasaLambas\u01312"
+      value: TableLampLight_02
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -18706,7 +20294,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4089854101717298833, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
       propertyPath: m_Name
-      value: Hotel Candle Light (8)
+      value: CandleLight_21
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -18808,7 +20396,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4089854101717298833, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
       propertyPath: m_Name
-      value: Hotel Candle Light (3)
+      value: CandleLight_24
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -18917,7 +20505,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4089854101717298833, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
       propertyPath: m_Name
-      value: Hotel Candle Light (11)
+      value: CandleLight_19
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -19010,7 +20598,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4089854101717298833, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
       propertyPath: m_Name
-      value: "Hotel Candle Light - Ayakl\u0131Lamba"
+      value: FloorLampLight_01
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -19207,7 +20795,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4089854101717298833, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
       propertyPath: m_Name
-      value: Hotel Candle Light (13)
+      value: CandleLight_05
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -19338,7 +20926,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4089854101717298833, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
       propertyPath: m_Name
-      value: Hotel Candle Light (19)
+      value: CandleLight_12
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -19437,7 +21025,7 @@ GameObject:
   - component: {fileID: 1413495524}
   - component: {fileID: 1413495523}
   m_Layer: 0
-  m_Name: Point Light
+  m_Name: PointLight_01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -19711,7 +21299,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 9d660ce5350302d4aa845e6e48d9067d, type: 2}
     - target: {fileID: 8200000000000000001, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
       propertyPath: m_Name
-      value: DemonDollEnemy (5)
+      value: DemonDoll_06
       objectReference: {fileID: 0}
     - target: {fileID: 8200000000000000002, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
       propertyPath: m_LocalPosition.x
@@ -19891,7 +21479,7 @@ GameObject:
   - component: {fileID: 1471330888}
   - component: {fileID: 1471330887}
   m_Layer: 8
-  m_Name: Circle.091 (1)
+  m_Name: TobaccoTin_04
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -20066,7 +21654,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4089854101717298833, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
       propertyPath: m_Name
-      value: Hotel Candle Light (7)
+      value: CandleLight_22
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -20091,7 +21679,7 @@ GameObject:
   - component: {fileID: 1496310474}
   - component: {fileID: 1496310473}
   m_Layer: 8
-  m_Name: tea_set_01_sugar_cup_01 (1)
+  m_Name: SugarBowl_02
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -20202,7 +21790,7 @@ GameObject:
   - component: {fileID: 1496568796}
   - component: {fileID: 1496568795}
   m_Layer: 0
-  m_Name: LevelMusic
+  m_Name: Audio
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -20393,7 +21981,7 @@ GameObject:
   - component: {fileID: 1512552171}
   - component: {fileID: 1512552170}
   m_Layer: 0
-  m_Name: Level2D1 (7)
+  m_Name: Dialogue_CircusWithoutMe
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -20606,7 +22194,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1552564423}
   m_Layer: 0
-  m_Name: Lightning
+  m_Name: OutdoorLights
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -20789,7 +22377,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4089854101717298833, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
       propertyPath: m_Name
-      value: Hotel Candle Light (29)
+      value: CandleLight_23
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -20867,7 +22455,7 @@ GameObject:
   - component: {fileID: 1572187514}
   - component: {fileID: 1572187513}
   m_Layer: 0
-  m_Name: Level2D1 (6)
+  m_Name: Dialogue_RidOfToys
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -21048,7 +22636,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4089854101717298833, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
       propertyPath: m_Name
-      value: Hotel Candle Light (30)
+      value: CandleLight_08
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -21156,7 +22744,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3710762396695503500, guid: 160d66e25a406c446848040389d6bd31, type: 3}
       propertyPath: m_Name
-      value: Invisible Plane
+      value: InvisiblePlane_01
       objectReference: {fileID: 0}
     - target: {fileID: 8531282464388425818, guid: 160d66e25a406c446848040389d6bd31, type: 3}
       propertyPath: m_LocalScale.x
@@ -21390,7 +22978,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 565395784611878288, guid: c6963b7c1804cb54fbce71cf67fda0ac, type: 3}
       propertyPath: m_Name
-      value: L2FirstD5
+      value: Dialogue_VioletNewToys
       objectReference: {fileID: 0}
     - target: {fileID: 5999314408794196853, guid: c6963b7c1804cb54fbce71cf67fda0ac, type: 3}
       propertyPath: dialogue
@@ -21500,7 +23088,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4089854101717298833, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
       propertyPath: m_Name
-      value: Hotel Candle Light (2)
+      value: CandleLight_04
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -21600,7 +23188,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: df29981b46ef9e342aa9b8010a4f94c3, type: 3}
       propertyPath: m_Name
-      value: wife (3)
+      value: MafiaWife_04
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
@@ -21694,7 +23282,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4089854101717298833, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
       propertyPath: m_Name
-      value: Hotel Candle Light (4)
+      value: CandleLight_26
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -21794,7 +23382,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: df29981b46ef9e342aa9b8010a4f94c3, type: 3}
       propertyPath: m_Name
-      value: wife (2)
+      value: MafiaWife_03
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -21922,6 +23510,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -9193389481879349366, guid: 1f8baa8b5dd449242b438c6bfbbe95ec, type: 3}
+      propertyPath: m_Name
+      value: Body
+      objectReference: {fileID: 0}
     - target: {fileID: -3910990755373119420, guid: 1f8baa8b5dd449242b438c6bfbbe95ec, type: 3}
       propertyPath: m_LocalPosition.x
       value: 35.703
@@ -21962,9 +23554,13 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -221758329941772118, guid: 1f8baa8b5dd449242b438c6bfbbe95ec, type: 3}
+      propertyPath: m_Name
+      value: EmptyNode
+      objectReference: {fileID: 0}
     - target: {fileID: 8771091787928289351, guid: 1f8baa8b5dd449242b438c6bfbbe95ec, type: 3}
       propertyPath: m_Name
-      value: MafiaWomanNPC3
+      value: MafiaWifeSitting_01
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
@@ -22066,7 +23662,7 @@ GameObject:
   - component: {fileID: 1685245517}
   - component: {fileID: 1685245516}
   m_Layer: 0
-  m_Name: Hotel Fall Restart Zone
+  m_Name: HotelFallRestartZone
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -22327,7 +23923,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4089854101717298833, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
       propertyPath: m_Name
-      value: Hotel Candle Light (15)
+      value: CandleLight_30
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -22427,7 +24023,7 @@ GameObject:
   - component: {fileID: 1724972471}
   - component: {fileID: 1724972470}
   m_Layer: 8
-  m_Name: Circle.091 (2)
+  m_Name: TobaccoTin_02
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -23250,7 +24846,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4089854101717298833, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
       propertyPath: m_Name
-      value: "Hotel Candle Light - Ayakl\u0131Lamba"
+      value: FloorLampLight_02
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -23366,7 +24962,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: df29981b46ef9e342aa9b8010a4f94c3, type: 3}
       propertyPath: m_Name
-      value: wife
+      value: MafiaWife_01
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -23486,7 +25082,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4089854101717298833, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
       propertyPath: m_Name
-      value: "Hotel Candle Light - MasaLambas\u01312 (2)"
+      value: TableLampLight_04
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -23565,7 +25161,7 @@ GameObject:
   - component: {fileID: 1845972942}
   - component: {fileID: 1845972941}
   m_Layer: 8
-  m_Name: iron_chandelier_01.005 (2)
+  m_Name: Chandelier_10
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -23943,7 +25539,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4089854101717298833, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
       propertyPath: m_Name
-      value: "Hotel Candle Light - MasaLambas\u0131"
+      value: TableLampLight_01
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -24240,7 +25836,7 @@ GameObject:
   - component: {fileID: 1906148428}
   - component: {fileID: 1906148427}
   m_Layer: 5
-  m_Name: Dialouge
+  m_Name: DialogueText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -24451,7 +26047,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4089854101717298833, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
       propertyPath: m_Name
-      value: "Hotel Candle Light - MasaLambas\u01315 (2)"
+      value: TableLampLight_11
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -24529,7 +26125,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: df29981b46ef9e342aa9b8010a4f94c3, type: 3}
       propertyPath: m_Name
-      value: wife (1)
+      value: MafiaWife_02
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -24549,7 +26145,7 @@ GameObject:
   - component: {fileID: 1917660764}
   - component: {fileID: 1917660763}
   m_Layer: 8
-  m_Name: Milkcan (2)
+  m_Name: MilkCan_02
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -24823,7 +26419,7 @@ GameObject:
   - component: {fileID: 1988513187}
   - component: {fileID: 1988513186}
   m_Layer: 8
-  m_Name: "\u041E\u043A\u0440\u0443\u0436\u043D\u043E\u0441\u0442\u044C (3)"
+  m_Name: WineBottle_02
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -25016,7 +26612,7 @@ GameObject:
   - component: {fileID: 2001545488}
   - component: {fileID: 2001545487}
   m_Layer: 8
-  m_Name: iron_chandelier_01.003 (2)
+  m_Name: Chandelier_06
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -25159,7 +26755,7 @@ GameObject:
   - component: {fileID: 2016139472}
   - component: {fileID: 2016139471}
   m_Layer: 8
-  m_Name: "MasaLambas\u01312 (1)"
+  m_Name: TableLamp_05
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -25283,7 +26879,7 @@ PrefabInstance:
       objectReference: {fileID: 11400000, guid: 1f716ab6002b9fd4c82ffbd954dda791, type: 2}
     - target: {fileID: 5874753007384947614, guid: 8d241292b3b3b65409fc924af306dd30, type: 3}
       propertyPath: m_Name
-      value: MemoryBall (3)
+      value: MemoryBall_03
       objectReference: {fileID: 0}
     - target: {fileID: 8864920943872680327, guid: 8d241292b3b3b65409fc924af306dd30, type: 3}
       propertyPath: m_LocalPosition.x
@@ -25482,7 +27078,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 7bdcd815b7f771a4e8ae3b27ab6c3191, type: 3}
       propertyPath: m_Name
-      value: hitman
+      value: MafiaHitman_01
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -25694,7 +27290,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4089854101717298833, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
       propertyPath: m_Name
-      value: Hotel Candle Light (12)
+      value: CandleLight_06
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -25768,7 +27364,7 @@ GameObject:
   - component: {fileID: 2080568522}
   - component: {fileID: 2080568521}
   m_Layer: 8
-  m_Name: "Ayakl\u0131Lamba (4)"
+  m_Name: FloorLamp_04
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -25881,7 +27477,7 @@ GameObject:
   - component: {fileID: 2086417814}
   - component: {fileID: 2086417813}
   m_Layer: 8
-  m_Name: "\u041E\u043A\u0440\u0443\u0436\u043D\u043E\u0441\u0442\u044C (1)"
+  m_Name: WineBottle_04
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -26009,7 +27605,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 565395784611878288, guid: c6963b7c1804cb54fbce71cf67fda0ac, type: 3}
       propertyPath: m_Name
-      value: L2FirstD8
+      value: Dialogue_ChestAching_01b
       objectReference: {fileID: 0}
     - target: {fileID: 5999314408794196853, guid: c6963b7c1804cb54fbce71cf67fda0ac, type: 3}
       propertyPath: dialogue
@@ -26112,7 +27708,7 @@ GameObject:
   - component: {fileID: 2096904865}
   - component: {fileID: 2096904864}
   m_Layer: 8
-  m_Name: "Ayakl\u0131Lamba (1)"
+  m_Name: FloorLamp_03
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -26263,7 +27859,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 565395784611878288, guid: c6963b7c1804cb54fbce71cf67fda0ac, type: 3}
       propertyPath: m_Name
-      value: L2FirstD
+      value: Dialogue_HotelStillSame
       objectReference: {fileID: 0}
     - target: {fileID: 5999314408794196853, guid: c6963b7c1804cb54fbce71cf67fda0ac, type: 3}
       propertyPath: dialogue
@@ -26556,7 +28152,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4089854101717298833, guid: 27856e6538b34134e801229e13eeb4f1, type: 3}
       propertyPath: m_Name
-      value: Hotel Candle Light
+      value: CandleLight_01
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

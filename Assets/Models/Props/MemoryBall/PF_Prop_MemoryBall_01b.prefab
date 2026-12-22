@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 1173414243155030629}
   - component: {fileID: 7816294326541744775}
   m_Layer: 0
-  m_Name: Outer Ring
+  m_Name: OuterRing
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -216,7 +216,7 @@ GameObject:
   - component: {fileID: 212621675447448650}
   - component: {fileID: 407782274350056188}
   m_Layer: 0
-  m_Name: Drifting Sparkles
+  m_Name: DriftingSparkles
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5052,7 +5052,7 @@ GameObject:
   - component: {fileID: 183162254584403253}
   - component: {fileID: 4706680021904525327}
   m_Layer: 0
-  m_Name: Glowing Core
+  m_Name: GlowingCore
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5140,7 +5140,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5382201902941947824}
   m_Layer: 0
-  m_Name: Floating Visual
+  m_Name: FloatingVisual
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5177,7 +5177,7 @@ GameObject:
   - component: {fileID: 6788681051496712907}
   - component: {fileID: 2359672237945855217}
   m_Layer: 0
-  m_Name: Inner Ring
+  m_Name: InnerRing
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5381,7 +5381,7 @@ GameObject:
   - component: {fileID: 7423833508636766363}
   - component: {fileID: 4951276707785098230}
   m_Layer: 0
-  m_Name: Blue Glow
+  m_Name: BlueGlow
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5542,6 +5542,7 @@ MonoBehaviour:
   interactOnlyOnce: 1
   prompt: {fileID: 0}
   promptShowsBorder: 0
+  screenHint: 
   stopWhenPlayerLeaves: 1
   leaveDistance: 0.5
   interactAction:
@@ -5607,6 +5608,7 @@ MonoBehaviour:
   onCollected:
     m_PersistentCalls:
       m_Calls: []
+  collectHint: E to collect
 --- !u!1 &8155672122701138782
 GameObject:
   m_ObjectHideFlags: 0
@@ -5619,7 +5621,7 @@ GameObject:
   - component: {fileID: 6740419754189130329}
   - component: {fileID: 3432841129680067716}
   m_Layer: 0
-  m_Name: Collection Burst
+  m_Name: CollectionBurst
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

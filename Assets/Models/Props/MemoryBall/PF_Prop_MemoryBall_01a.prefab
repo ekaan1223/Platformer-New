@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 627006855557211084}
   - component: {fileID: 783695243160343703}
   m_Layer: 0
-  m_Name: Blue Glow
+  m_Name: BlueGlow
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -138,7 +138,7 @@ GameObject:
   - component: {fileID: 8259940268110212524}
   - component: {fileID: 321377905647998794}
   m_Layer: 0
-  m_Name: Inner Ring
+  m_Name: InnerRing
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -341,7 +341,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5031343687407292658}
   m_Layer: 0
-  m_Name: Floating Visual
+  m_Name: FloatingVisual
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -379,7 +379,7 @@ GameObject:
   - component: {fileID: 2506801880312226677}
   - component: {fileID: 6972272010061772759}
   m_Layer: 0
-  m_Name: Collection Burst
+  m_Name: CollectionBurst
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5555,7 +5555,7 @@ GameObject:
   - component: {fileID: 6923133342404642519}
   - component: {fileID: 3570144281400407868}
   m_Layer: 0
-  m_Name: Outer Ring
+  m_Name: OuterRing
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5760,7 +5760,7 @@ GameObject:
   - component: {fileID: 7610009572046730308}
   - component: {fileID: 2493859903704852111}
   m_Layer: 0
-  m_Name: Glowing Core
+  m_Name: GlowingCore
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5850,7 +5850,7 @@ GameObject:
   - component: {fileID: 1011181081138372881}
   - component: {fileID: 8504522548932307853}
   m_Layer: 0
-  m_Name: Drifting Sparkles
+  m_Name: DriftingSparkles
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

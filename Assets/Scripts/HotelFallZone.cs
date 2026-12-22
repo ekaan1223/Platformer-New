@@ -56,17 +56,17 @@ public sealed class HotelFallZone : MonoBehaviour
             return;
         }
 
-        var hotel = scene.GetRootGameObjects().FirstOrDefault(root => root.name == "HotelV4");
+        var hotel = scene.GetRootGameObjects().FirstOrDefault(root => root.name == "HotelInterior");
         if (hotel == null)
         {
-            Debug.LogError("HotelV4 was not found in Level02.");
+            Debug.LogError("HotelInterior was not found in Level02.");
             return;
         }
 
         var meshes = hotel.GetComponentsInChildren<MeshRenderer>();
         if (meshes.Length == 0)
         {
-            Debug.LogError("HotelV4 has no visible mesh bounds.");
+            Debug.LogError("HotelInterior has no visible mesh bounds.");
             return;
         }
 

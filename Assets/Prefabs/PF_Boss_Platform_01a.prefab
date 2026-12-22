@@ -47,6 +47,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RisingPlatform
   warningMarker: {fileID: 8311426065085743904}
+  showWarningMarker: 0
+  groundTag: Ground
+  groundLayer: Ground
 --- !u!1 &7640810537467710000
 GameObject:
   m_ObjectHideFlags: 0
@@ -171,7 +174,7 @@ GameObject:
   - component: {fileID: 2966384032521925193}
   - component: {fileID: 997445893444228131}
   m_Layer: 0
-  m_Name: Warning Marker
+  m_Name: WarningMarker
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
