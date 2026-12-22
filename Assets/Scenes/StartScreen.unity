@@ -1001,7 +1001,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4dd55574e5768bb40b930e94b8d3f992, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenuManager
-  firstLevelName: Level 1.1
+  firstLevelName: Level01
   PauseScreen: {fileID: 267043566}
   SettingsScreen: {fileID: 2071080105}
   MemoriesScreen: {fileID: 879542614}

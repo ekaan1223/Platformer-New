@@ -236,3 +236,9 @@ Assets/Real Stars Skybox/Demo Scene/Skybox Camera.prefab.meta
 Assets/Real Stars Skybox/Demo Scene/RealStarsSkyboxFreeAsset.unity.meta
 Assets/Real Stars Skybox/Demo Scene/Documentation.txt.meta
 Assets/Real Stars Skybox/Demo Scene.meta
+
+# Real Stars Skybox files under their new names (never were in git)
+/Assets/Skyboxes/Stars/
+/Assets/Skyboxes/Stars.meta
+/Assets/Deprecated/Level01Assets/RealStarsSkybox/
+/Assets/Deprecated/Level01Assets/RealStarsSkybox.meta

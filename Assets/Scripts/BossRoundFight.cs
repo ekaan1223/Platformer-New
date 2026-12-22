@@ -6,7 +6,7 @@ using UnityEngine.Events;          // gives us UnityEvent (the event lists you c
 using UnityEngine.SceneManagement; // gives us SceneManager, for the scene name and loading the next scene
 
 // BOSS ROUND FIGHT
-// Runs the boss fight of the "Boss Level" scene (the level after Level 3). There are no memories in this level.
+// Runs the boss fight of the "BossLevel" scene (the level after Level 3). There are no memories in this level.
 //
 // The fight:
 //   1. INTRO   : BossIntro plays a short camera scene of the boss (skipped when the player retries after dying).

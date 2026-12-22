@@ -12,7 +12,7 @@ using UnityEngine.SceneManagement; // gives us SceneManager, to load the level
 [RequireComponent(typeof(BoxCollider))] // Unity adds a Box Collider automatically if the object has none
 public class LevelPortal : MonoBehaviour // MonoBehaviour = a script Unity can put on an object
 {
-    public string sceneName = "Level 2"; // the level to load: its exact name in the Project window, without ".unity"
+    public string sceneName = "Level02"; // the level to load: its exact name in the Project window, without ".unity"
     [Min(0f)]                            // the Inspector never lets this go below 0
     public float delaySeconds = 0f;      // wait this long before loading (0 = right away). Time for a sound or a fade
 

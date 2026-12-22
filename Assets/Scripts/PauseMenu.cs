@@ -24,7 +24,7 @@ using UnityEngine.UI;              // gives us Image, Button, Canvas pieces for 
 [DefaultExecutionOrder(100)] // run after CursorLocker, which also reacts to Esc, so our "lock the mouse again" on Continue wins
 public class PauseMenu : MonoBehaviour // MonoBehaviour = a script Unity can put on an object and call every frame
 {
-    public const string SavedLevelKey = "SavedLevel"; // the name the saved level is stored under (the main menu reads it too)
+    public const string SavedLevelKey = "SavedLevelName"; // the name the saved level is stored under (the main menu reads it too)
 
     [Header("Screens (empty = a simple placeholder is built)")]
     public GameObject pausePanel;   // the pause menu UI. Hidden until the game is paused

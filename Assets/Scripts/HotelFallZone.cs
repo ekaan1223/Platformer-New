@@ -5,7 +5,7 @@ using UnityEngine.SceneManagement;
 [RequireComponent(typeof(BoxCollider), typeof(Rigidbody))]
 public sealed class HotelFallZone : MonoBehaviour
 {
-    const string HotelScenePath = "Assets/Scenes/Level 2.unity";
+    const string HotelScenePath = "Assets/Scenes/Level02.unity";
 
     [SerializeField] private DeathScreen restartScreen;
     private BoxCollider zone;
@@ -52,14 +52,14 @@ public sealed class HotelFallZone : MonoBehaviour
         var scene = SceneManager.GetActiveScene();
         if (scene.path != HotelScenePath || Application.isPlaying)
         {
-            Debug.LogError("Open Level 2 in Edit mode first.");
+            Debug.LogError("Open Level02 in Edit mode first.");
             return;
         }
 
         var hotel = scene.GetRootGameObjects().FirstOrDefault(root => root.name == "HotelV4");
         if (hotel == null)
         {
-            Debug.LogError("HotelV4 was not found in Level 2.");
+            Debug.LogError("HotelV4 was not found in Level02.");
             return;
         }
 

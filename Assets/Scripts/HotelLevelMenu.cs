@@ -6,7 +6,7 @@ using UnityEngine.UI;
 
 public sealed class HotelLevelMenu : MonoBehaviour
 {
-    private const string HotelScene = "Assets/Scenes/Level 2.unity";
+    private const string HotelScene = "Assets/Scenes/Level02.unity";
     private PauseMenu pauseMenu;
     private bool loading;
 
