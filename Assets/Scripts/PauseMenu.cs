@@ -32,6 +32,8 @@ public class PauseMenu : MonoBehaviour // MonoBehaviour = a script Unity can put
 
     [Header("Look of the placeholder screens")]
     public TMP_FontAsset font; // the font of every text on the pause / options screens (empty = TextMeshPro's default font)
+    [Min(1f)] public float buttonFontSize = 36f; // text size of the buttons
+    public Color buttonBackground = new Color(0f, 0f, 0f, 0f); // colour behind each button (alpha 0 = see-through)
     public GameObject soundControlsPrefab; // the volume slider and mute tick box shown on the options screen (empty = none)
 
     [Header("Input (empty = Esc / gamepad Start)")]
@@ -183,13 +185,13 @@ public class PauseMenu : MonoBehaviour // MonoBehaviour = a script Unity can put
     private GameObject BuildPlaceholderPauseScreen()
     {
         GameObject screen = MakeScreen("Placeholder Pause Screen"); // full-screen dark background
-        MakeText(screen.transform, "PAUSED", 64, 220);              // the title near the top
+        MakeText(screen.transform, "Paused", 64, 220);              // the title near the top
 
-        MakeButton(screen.transform, "Continue", 30, new Vector2(360f, 56f), 100, Continue);     // each button: its text, font size, button size, height on screen, and what it calls
-        MakeButton(screen.transform, "Options", 30, new Vector2(360f, 56f), 30, OpenOptions);
-        MakeButton(screen.transform, "Save Game", 30, new Vector2(360f, 56f), -40, SaveGame);
-        MakeButton(screen.transform, "Load Game", 30, new Vector2(360f, 56f), -110, LoadGame);
-        MakeButton(screen.transform, "Quit Game", 30, new Vector2(360f, 56f), -180, QuitGame);
+        MakeButton(screen.transform, "Continue", buttonFontSize, new Vector2(360f, 56f), 100, Continue);     // each button: its text, font size, button size, height on screen, and what it calls
+        MakeButton(screen.transform, "Options", buttonFontSize, new Vector2(360f, 56f), 30, OpenOptions);
+        MakeButton(screen.transform, "Save Game", buttonFontSize, new Vector2(360f, 56f), -40, SaveGame);
+        MakeButton(screen.transform, "Load Game", buttonFontSize, new Vector2(360f, 56f), -110, LoadGame);
+        MakeButton(screen.transform, "Quit Game", buttonFontSize, new Vector2(360f, 56f), -180, QuitGame);
 
         return screen; // hand it back so Awake can put it in the Pause Panel slot
     }
@@ -206,7 +208,7 @@ public class PauseMenu : MonoBehaviour // MonoBehaviour = a script Unity can put
             GameObject controls = Instantiate(soundControlsPrefab, screen.transform, false); // ...so put a copy on the screen
             controls.GetComponent<RectTransform>().anchoredPosition = new Vector2(0f, 50f);  // a bit above the middle
         }
-        MakeButton(screen.transform, "Back", 45, buttonSize, -170, CloseOptions); // back to the pause menu
+        MakeButton(screen.transform, "Back", 50, buttonSize, -170, CloseOptions); // back to the pause menu
 
         return screen; // hand it back so Awake can put it in the Options Panel slot
     }
@@ -262,9 +264,9 @@ public class PauseMenu : MonoBehaviour // MonoBehaviour = a script Unity can put
     {
         GameObject buttonObject = new GameObject(label + " Button"); // a new object named after the button
         buttonObject.transform.SetParent(parent, false);             // put it on the screen
-        Image image = buttonObject.AddComponent<Image>();            // the button's background
-        image.color = new Color(0.25f, 0.25f, 0.25f, 1f);            // dark grey
-        Button button = buttonObject.AddComponent<Button>();         // makes it clickable (and lighter when hovered)
+        Image image = buttonObject.AddComponent<Image>();            // the button's background (also what catches the click)
+        image.color = buttonBackground;                              // see-through unless changed in the Inspector
+        Button button = buttonObject.AddComponent<Button>();         // makes it clickable
         button.onClick.AddListener(onClick);                         // what happens when it is clicked
         RectTransform rect = buttonObject.GetComponent<RectTransform>(); // its UI position/size
         rect.sizeDelta = buttonSize;                                 // the button's size in pixels
@@ -272,6 +274,11 @@ public class PauseMenu : MonoBehaviour // MonoBehaviour = a script Unity can put
 
         TextMeshProUGUI text = MakeText(buttonObject.transform, label, fontSize, 0f); // the label, in the middle of the button
         text.rectTransform.sizeDelta = rect.sizeDelta; // as big as the button
+
+        button.targetGraphic = text; // the background is see-through, so the text reacts to the mouse instead
+        ColorBlock colors = button.colors;
+        colors.highlightedColor = new Color(1f, 1f, 1f, 0.6f); // text fades a little under the mouse, like on the start screen
+        button.colors = colors;
     }
 
     // Buttons only receive clicks if the scene has an EventSystem. Some levels have none, so add one if needed.

@@ -30,6 +30,8 @@ public class DeathScreen : MonoBehaviour // MonoBehaviour = a script Unity can p
     [Header("Look of the placeholder screen")]
     [Tooltip("Font of the texts. Empty = the same font as the Pause Menu.")]
     public TMP_FontAsset font;
+    [Min(1f)] public float buttonFontSize = 36f; // text size of the buttons
+    public Color buttonBackground = new Color(0f, 0f, 0f, 0f); // colour behind each button (alpha 0 = see-through)
 
     [Header("Timing")]
     [Tooltip("Seconds between the player dying and the screen showing up (time for the death animation).")]
@@ -201,14 +203,19 @@ public class DeathScreen : MonoBehaviour // MonoBehaviour = a script Unity can p
         GameObject buttonObject = new GameObject(label + " Button");
         buttonObject.transform.SetParent(parent, false);
         Image image = buttonObject.AddComponent<Image>();
-        image.color = new Color(0.25f, 0.25f, 0.25f, 1f); // dark grey, like the pause menu
+        image.color = buttonBackground; // see-through unless changed in the Inspector, like the pause menu
         Button button = buttonObject.AddComponent<Button>();
         button.onClick.AddListener(onClick);
         RectTransform rect = buttonObject.GetComponent<RectTransform>();
         rect.sizeDelta = new Vector2(360f, 56f);
         rect.anchoredPosition = new Vector2(0f, y);
 
-        TextMeshProUGUI text = MakeText(buttonObject.transform, label, 30, 0f);
+        TextMeshProUGUI text = MakeText(buttonObject.transform, label, buttonFontSize, 0f);
         text.rectTransform.sizeDelta = rect.sizeDelta; // as big as the button
+
+        button.targetGraphic = text; // the background is see-through, so the text reacts to the mouse instead
+        ColorBlock colors = button.colors;
+        colors.highlightedColor = new Color(1f, 1f, 1f, 0.6f); // text fades a little under the mouse, like on the start screen
+        button.colors = colors;
     }
 }
