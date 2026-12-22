@@ -28,6 +28,20 @@ public class Damageable : MonoBehaviour, IDamageable // IDamageable = "the sword
     [SerializeField] private UnityEvent onDamaged; // every hit
     [SerializeField] private UnityEvent onDied;    // once, when health reaches 0
 
+    // A "shout" for scripts: fires on every health change (the player's health bar listens to it).
+    public event System.Action<float, float> HealthChanged; // (current, max)
+
+    // Read-only values for other scripts.
+    public float CurrentHealth
+    {
+        get { return currentHealth; }
+    }
+
+    public float MaxHealth
+    {
+        get { return maxHealth; }
+    }
+
     // True once health has reached 0. EnemyWeaponAttack reads it.
     public bool IsDead
     {
@@ -74,6 +88,7 @@ public class Damageable : MonoBehaviour, IDamageable // IDamageable = "the sword
         if (IsDead) return; // already dead: more hits change nothing
 
         currentHealth -= amount;
+        if (HealthChanged != null) HealthChanged(currentHealth, maxHealth); // tell the health bar
 
         // Application.isEditor = only while testing in Unity. Building the message costs time, so the game never does it.
         if (logDamage && Application.isEditor)

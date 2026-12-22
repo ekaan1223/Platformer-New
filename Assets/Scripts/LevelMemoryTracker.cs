@@ -26,7 +26,7 @@ public class LevelMemoryTracker : MonoBehaviour // MonoBehaviour = a script Unit
     [Tooltip("The big one: fires when the main memory is collected, i.e. ALL memories of this level are done.")]
     [SerializeField] private UnityEvent onMainCollected;
 
-    // "Shouts" for scripts (MemoryCounterUI shows "1 / 3", BossController waits for the arena memories).
+    // "Shouts" for scripts (MemoryHeartUI fills the heart, BossController waits for the arena memories).
     public event System.Action<int, int> SmallCountChanged; // (collected, required)
     public event System.Action MainUnlocked;
     public event System.Action MainCollected;
