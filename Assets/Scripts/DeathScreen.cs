@@ -30,7 +30,7 @@ public class DeathScreen : MonoBehaviour // MonoBehaviour = a script Unity can p
     [Header("Look of the placeholder screen")]
     [Tooltip("Font of the texts. Empty = the same font as the Pause Menu.")]
     public TMP_FontAsset font;
-    [Min(1f)] public float buttonFontSize = 36f; // text size of the buttons
+    [Min(1f)] public float buttonFontSize = 72f; // text size of the buttons
     public Color buttonBackground = new Color(0f, 0f, 0f, 0f); // colour behind each button (alpha 0 = see-through)
 
     [Header("Timing")]

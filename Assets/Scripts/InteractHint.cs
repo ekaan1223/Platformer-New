@@ -13,7 +13,7 @@ public class InteractHint : MonoBehaviour // MonoBehaviour = a script Unity can 
 {
     private const int CanvasSortingOrder = 6;                              // drawn above the game and the memory counter, below the pause menu
     private static Vector2 ReferenceResolution = new Vector2(1920f, 1080f); // the UI is laid out as if the screen were this size
-    private const float FontSize = 42f;                                    // text size, in pixels at 1920 x 1080
+    private const float FontSize = 80f;                                    // text size, in pixels at 1920 x 1080
     private const float MarginFromBottom = 140f;                           // distance from the bottom of the screen, in pixels at 1920 x 1080
 
     private static InteractHint instance; // the one hint of this scene (built on first use, gone when the scene unloads)
@@ -65,7 +65,7 @@ public class InteractHint : MonoBehaviour // MonoBehaviour = a script Unity can 
         label.color = Color.white;
         label.alignment = TextAlignmentOptions.Center; // centered under the player
         label.raycastTarget = false;                   // the mouse goes through it (never blocks a button)
-        label.outlineWidth = 0.2f;                     // a dark edge so it reads on bright backgrounds too
+        label.outlineWidth = 0.1f;                     // a dark edge so it reads on bright backgrounds too
         label.outlineColor = new Color32(0, 0, 0, 200);
         instance.text = label;
 

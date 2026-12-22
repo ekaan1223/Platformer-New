@@ -32,7 +32,7 @@ public class PauseMenu : MonoBehaviour // MonoBehaviour = a script Unity can put
 
     [Header("Look of the placeholder screens")]
     public TMP_FontAsset font; // the font of every text on the pause / options screens (empty = TextMeshPro's default font)
-    [Min(1f)] public float buttonFontSize = 36f; // text size of the buttons
+    [Min(1f)] public float buttonFontSize = 72f; // text size of the buttons
     public Color buttonBackground = new Color(0f, 0f, 0f, 0f); // colour behind each button (alpha 0 = see-through)
     public GameObject soundControlsPrefab; // the volume slider and mute tick box shown on the options screen (empty = none)
 
@@ -185,7 +185,7 @@ public class PauseMenu : MonoBehaviour // MonoBehaviour = a script Unity can put
     private GameObject BuildPlaceholderPauseScreen()
     {
         GameObject screen = MakeScreen("Placeholder Pause Screen"); // full-screen dark background
-        MakeText(screen.transform, "Paused", 64, 220);              // the title near the top
+        MakeText(screen.transform, "Paused", 110, 220);             // the title near the top
 
         MakeButton(screen.transform, "Continue", buttonFontSize, new Vector2(360f, 56f), 100, Continue);     // each button: its text, font size, button size, height on screen, and what it calls
         MakeButton(screen.transform, "Options", buttonFontSize, new Vector2(360f, 56f), 30, OpenOptions);
@@ -208,7 +208,7 @@ public class PauseMenu : MonoBehaviour // MonoBehaviour = a script Unity can put
             GameObject controls = Instantiate(soundControlsPrefab, screen.transform, false); // ...so put a copy on the screen
             controls.GetComponent<RectTransform>().anchoredPosition = new Vector2(0f, 50f);  // a bit above the middle
         }
-        MakeButton(screen.transform, "Back", 50, buttonSize, -170, CloseOptions); // back to the pause menu
+        MakeButton(screen.transform, "Back", 90, buttonSize, -170, CloseOptions); // back to the pause menu
 
         return screen; // hand it back so Awake can put it in the Options Panel slot
     }
