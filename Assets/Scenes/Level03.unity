@@ -1911,7 +1911,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 2d5b5d51cc324574daaecff014fe5e6a, type: 3}
+  m_Resource: {fileID: 8300000, guid: 664a95c3068588e4395b7256cbae2e44, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
@@ -5154,6 +5154,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1009998566}
     m_Modifications:
+    - target: {fileID: 1564204261317906889, guid: 8d241292b3b3b65409fc924af306dd30, type: 3}
+      propertyPath: m_Volume
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2273667817905757560, guid: 8d241292b3b3b65409fc924af306dd30, type: 3}
+      propertyPath: volume
+      value: 0.8
+      objectReference: {fileID: 0}
     - target: {fileID: 5405900418589112717, guid: 8d241292b3b3b65409fc924af306dd30, type: 3}
       propertyPath: collectDialogue
       value: 
@@ -5323,6 +5331,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1009998566}
     m_Modifications:
+    - target: {fileID: 1564204261317906889, guid: 8d241292b3b3b65409fc924af306dd30, type: 3}
+      propertyPath: m_Volume
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2273667817905757560, guid: 8d241292b3b3b65409fc924af306dd30, type: 3}
+      propertyPath: volume
+      value: 0.8
+      objectReference: {fileID: 0}
     - target: {fileID: 5405900418589112717, guid: 8d241292b3b3b65409fc924af306dd30, type: 3}
       propertyPath: collectDialogue
       value: 
@@ -6565,6 +6581,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1009998566}
     m_Modifications:
+    - target: {fileID: 1564204261317906889, guid: 8d241292b3b3b65409fc924af306dd30, type: 3}
+      propertyPath: m_Volume
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2273667817905757560, guid: 8d241292b3b3b65409fc924af306dd30, type: 3}
+      propertyPath: volume
+      value: 0.8
+      objectReference: {fileID: 0}
     - target: {fileID: 5405900418589112717, guid: 8d241292b3b3b65409fc924af306dd30, type: 3}
       propertyPath: collectDialogue
       value: 
@@ -7449,6 +7473,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1009998566}
     m_Modifications:
+    - target: {fileID: 1564204261317906889, guid: 8d241292b3b3b65409fc924af306dd30, type: 3}
+      propertyPath: m_Volume
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 2273667817905757560, guid: 8d241292b3b3b65409fc924af306dd30, type: 3}
+      propertyPath: volume
+      value: 0.8
+      objectReference: {fileID: 0}
     - target: {fileID: 5405900418589112717, guid: 8d241292b3b3b65409fc924af306dd30, type: 3}
       propertyPath: collectDialogue
       value: 
@@ -10722,13 +10754,45 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 473149653689628695, guid: 97b99bcb0e1751b48a99689cd434f20e, type: 3}
+      propertyPath: hitSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 2598657f7deb74cb2a6b901c300996e2, type: 3}
+    - target: {fileID: 473149653689628695, guid: 97b99bcb0e1751b48a99689cd434f20e, type: 3}
       propertyPath: runSound
       value: 
-      objectReference: {fileID: 8300000, guid: de812b515a5c45d4fa030cf39e846e84, type: 3}
+      objectReference: {fileID: 8300000, guid: 4d6f9ef662a06c148bdbf92d8972618f, type: 3}
+    - target: {fileID: 473149653689628695, guid: 97b99bcb0e1751b48a99689cd434f20e, type: 3}
+      propertyPath: dashSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 5777bd69665764cfcb1873a61f617a18, type: 3}
+    - target: {fileID: 473149653689628695, guid: 97b99bcb0e1751b48a99689cd434f20e, type: 3}
+      propertyPath: fallSound
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 473149653689628695, guid: 97b99bcb0e1751b48a99689cd434f20e, type: 3}
+      propertyPath: jumpSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 3085033eb809448c1aa04c41f2b036ae, type: 3}
     - target: {fileID: 473149653689628695, guid: 97b99bcb0e1751b48a99689cd434f20e, type: 3}
       propertyPath: walkSound
       value: 
-      objectReference: {fileID: 8300000, guid: bd7d6d8f9efe64749a3be0dd47d8519c, type: 3}
+      objectReference: {fileID: 8300000, guid: 38025832fbb2254429dd042621e613bc, type: 3}
+    - target: {fileID: 473149653689628695, guid: 97b99bcb0e1751b48a99689cd434f20e, type: 3}
+      propertyPath: climbSound
+      value: 
+      objectReference: {fileID: 8300000, guid: f4b410b3df3b1324abd88e123b60fafb, type: 3}
+    - target: {fileID: 473149653689628695, guid: 97b99bcb0e1751b48a99689cd434f20e, type: 3}
+      propertyPath: deathSound
+      value: 
+      objectReference: {fileID: 8300000, guid: ece00a0715fdb5f4ca5774da6cb56235, type: 3}
+    - target: {fileID: 473149653689628695, guid: 97b99bcb0e1751b48a99689cd434f20e, type: 3}
+      propertyPath: attackSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 554332353fd5944d19d4d25eb6375888, type: 3}
+    - target: {fileID: 473149653689628695, guid: 97b99bcb0e1751b48a99689cd434f20e, type: 3}
+      propertyPath: doubleJumpSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 2598657f7deb74cb2a6b901c300996e2, type: 3}
     - target: {fileID: 1752230784466818401, guid: 97b99bcb0e1751b48a99689cd434f20e, type: 3}
       propertyPath: m_LocalPosition.y
       value: 3.5897055
