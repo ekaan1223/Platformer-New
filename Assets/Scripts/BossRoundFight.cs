@@ -26,6 +26,8 @@ using UnityEngine.SceneManagement; // gives us SceneManager, for the scene name 
 // Extra enemies: put EnemySpawnTrigger zones in the scene. They are reset with every round (enemies removed, zone armed again).
 // Dying (enemies) reloads the scene, but the fight continues from the round the player was in (a checkpoint).
 //
+// Light run: a round with a "Light Run" (BossLightRun) does not raise its path. That script runs the round's platforms instead.
+//
 // All numbers of a round are set in the "Rounds" list below, so you can tune the fight without touching code.
 
 public class BossRoundFight : MonoBehaviour // MonoBehaviour = a script Unity can put on an object and call every frame
@@ -44,6 +46,11 @@ public class BossRoundFight : MonoBehaviour // MonoBehaviour = a script Unity ca
         public Transform playerStartPoint;
         [Tooltip("Optional. The boss moves here when the round starts (e.g. higher every round). Empty = stays.")]
         public Transform bossPoint;
+
+        [Header("Light run (optional)")]
+        [Tooltip("Drag a BossLightRun here to play this round as a light run. The path and the platform and enemy numbers below are then not used. " +
+                 "Empty = a normal round.")]
+        public BossLightRun lightRun;
 
         [Header("Platforms (smaller numbers = harder)")]
         [Tooltip("Seconds between one platform rising and the next one.")]
@@ -238,7 +245,12 @@ public class BossRoundFight : MonoBehaviour // MonoBehaviour = a script Unity ca
 
         for (int r = 0; r < rounds.Length; r++)
         {
-            roundPaths[r] = BuildRoundPath(rounds[r].path, copies);
+            if (rounds[r].lightRun != null) // a light run raises its own platforms, so this round has no path to raise
+            {
+                roundPaths[r] = BuildRoundPath(null, copies);
+                rounds[r].lightRun.Setup(platforms); // remembers its spots and adds its platforms to our list
+            }
+            else roundPaths[r] = BuildRoundPath(rounds[r].path, copies);
         }
 
         // Hide them only after every spot was saved.
@@ -337,6 +349,9 @@ public class BossRoundFight : MonoBehaviour // MonoBehaviour = a script Unity ca
     // The height under which the player counts as "fallen" this round.
     private float FallLimitY()
     {
+        BossLightRun lightRun = rounds[roundIndex].lightRun;
+        if (lightRun != null && lightRun.HasRespawnPoint) return lightRun.RespawnPosition.y - fallDepth; // measured from the arena
+
         Transform start = rounds[roundIndex].playerStartPoint;
         if (start != null) return start.position.y - fallDepth;
         return boss.position.y - fallDepth - 10f; // no start point: a generous limit under the boss
@@ -385,12 +400,14 @@ public class BossRoundFight : MonoBehaviour // MonoBehaviour = a script Unity ca
         if (round.onRoundStarted != null) round.onRoundStarted.Invoke();
 
         state = FightState.Fighting;
-        pathRoutine = StartCoroutine(RaisePath(round));
+        if (round.lightRun != null) round.lightRun.Begin(player, playerBody); // the light run raises its own platforms
+        else pathRoutine = StartCoroutine(RaisePath(round));
     }
 
     // The player fell: they lose some health, the screen slowly goes dark, they are moved back to the round's
     // start point, and the screen slowly clears again.
     // The platforms, the rising path and the enemies are NOT reset: everything carries on where it was.
+    // (Only a light run raises the platforms of the current stretch again.)
     private IEnumerator ReturnAfterFall()
     {
         returningFromFall = true;
@@ -410,6 +427,7 @@ public class BossRoundFight : MonoBehaviour // MonoBehaviour = a script Unity ca
         }
 
         PlacePlayerAtStart(rounds[roundIndex]);                   // back to the start, while the screen is dark
+        if (rounds[roundIndex].lightRun != null) rounds[roundIndex].lightRun.RestartAfterFall(); // its platforms start again
         if (fallFadeHoldSeconds > 0f) yield return new WaitForSeconds(fallFadeHoldSeconds);
         yield return StartCoroutine(fader.FadeTo(0f, fallFadeInSeconds)); // slowly clear again
 
@@ -419,9 +437,19 @@ public class BossRoundFight : MonoBehaviour // MonoBehaviour = a script Unity ca
         returningFromFall = false;
     }
 
+    // Stops every light run: its lights and enemies go away. Does nothing if none is running.
+    private void StopLightRuns()
+    {
+        for (int i = 0; i < rounds.Length; i++)
+        {
+            if (rounds[i].lightRun != null) rounds[i].lightRun.StopRun();
+        }
+    }
+
     // Stops the path, hides every platform at once and removes this round's enemies.
     private void ResetRoundObjects()
     {
+        StopLightRuns();
         if (pathRoutine != null) StopCoroutine(pathRoutine);
         pathRoutine = null;
 
@@ -437,6 +465,11 @@ public class BossRoundFight : MonoBehaviour // MonoBehaviour = a script Unity ca
     private void PlacePlayerAtStart(BossRound round)
     {
         if (player == null || round.playerStartPoint == null) return;
+        if (round.lightRun != null && round.lightRun.HasRespawnPoint) // an arena was reached: back to its middle
+        {
+            TeleportPlayer(round.lightRun.RespawnPosition, round.playerStartPoint.rotation);
+            return;
+        }
         TeleportPlayer(round.playerStartPoint.position, round.playerStartPoint.rotation);
     }
 
@@ -577,6 +610,7 @@ public class BossRoundFight : MonoBehaviour // MonoBehaviour = a script Unity ca
     {
         if (pathRoutine != null) StopCoroutine(pathRoutine);
         pathRoutine = null;
+        StopLightRuns();
 
         BossRound round = rounds[roundIndex];
         bool lastRound = roundIndex >= rounds.Length - 1;

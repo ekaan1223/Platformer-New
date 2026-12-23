@@ -11,6 +11,7 @@ using UnityEngine;                // gives us access to Unity classes (MonoBehav
 //   2. RISING  : it comes up out of the ground to its spot (smooth start and stop).
 //   3. UP      : it stays there. If it has a lifetime, it starts sinking when the time runs out.
 //   4. SINKING : it goes back under the ground, then switches itself off so the boss can use it again (a "pool").
+// In the light run (BossLightRun) a platform can also SHAKE around its spot and then DROP (fall down fast).
 //
 // The prefab needs a solid (not trigger) collider, so the player can stand on it.
 // The PIVOT should be at the TOP-MIDDLE of the platform (that point is moved to the path spot).
@@ -18,7 +19,7 @@ using UnityEngine;                // gives us access to Unity classes (MonoBehav
 public class RisingPlatform : MonoBehaviour // MonoBehaviour = a script Unity can put on an object and call every frame
 {
     // The steps above. "enum" = a list of named choices.
-    private enum State { Hidden, Warning, Rising, Up, Sinking }
+    private enum State { Hidden, Warning, Rising, Up, Sinking, Shaking, Dropping }
 
     [Tooltip("Optional. A child object (a glowing circle, a shadow) shown at the spot during the warning, " +
              "so the player sees where the next step will be.")]
@@ -39,6 +40,9 @@ public class RisingPlatform : MonoBehaviour // MonoBehaviour = a script Unity ca
     private float warningSeconds;    // how long the warning lasts (set in Rise)
     private float moveSeconds;       // how long rising / sinking takes (set in Rise)
     private float lifetimeSeconds;   // how long it stays up before sinking (0 = until told to sink)
+    private float shakeSeconds;      // how long it shakes before it falls (set in ShakeAndDrop)
+    private float shakeMeters;       // how far it shakes to the sides (set in ShakeAndDrop)
+    private float dropSeconds;       // how long the fall takes (set in ShakeAndDrop)
 
     private Renderer[] bodyRenderers; // the platform's own meshes (not the marker), found once in Awake
     private Collider[] bodyColliders; // the platform's own colliders (not the marker), found once in Awake
@@ -134,7 +138,7 @@ public class RisingPlatform : MonoBehaviour // MonoBehaviour = a script Unity ca
     // Called by BossRoundFight (or by the lifetime running out): go back under the ground.
     public void Sink()
     {
-        if (state == State.Hidden || state == State.Sinking) return; // already gone / going
+        if (state == State.Hidden || state == State.Sinking || state == State.Dropping) return; // already gone / going
 
         if (state == State.Warning) // it never came up: just hide it
         {
@@ -147,6 +151,65 @@ public class RisingPlatform : MonoBehaviour // MonoBehaviour = a script Unity ca
         upPosition = transform.position;
         timer = 0f;
         state = State.Sinking;
+    }
+
+    // Called by BossLightRun: shake around the spot for a moment, then fall 'depth' meters down and disappear.
+    public void ShakeAndDrop(float shakeTime, float shakeDistance, float depth, float fallTime)
+    {
+        if (state != State.Up && state != State.Rising) return; // not there yet, or already on its way down
+
+        upPosition = transform.position; // shake around the place where it is now
+        downPosition = upPosition + Vector3.down * depth;
+        shakeSeconds = shakeTime;
+        shakeMeters = shakeDistance;
+        dropSeconds = Mathf.Max(fallTime, 0.01f); // never 0, because we divide by it
+        timer = 0f;
+        state = State.Shaking;
+        if (warningMarker != null) warningMarker.SetActive(false);
+    }
+
+    // Called by BossLightRun for a wrong platform: it falls right now, without shaking, and nobody can stand on it any more.
+    public void DropNow(float depth, float fallTime)
+    {
+        if (state == State.Hidden || state == State.Warning || state == State.Dropping) return; // not there, or already falling
+
+        upPosition = transform.position;
+        downPosition = upPosition + Vector3.down * depth;
+        dropSeconds = Mathf.Max(fallTime, 0.01f); // never 0, because we divide by it
+        timer = 0f;
+        state = State.Dropping;
+        if (warningMarker != null) warningMarker.SetActive(false);
+        for (int i = 0; i < bodyColliders.Length; i++) bodyColliders[i].enabled = false; // the player falls through at once (Rise switches them on again)
+    }
+
+    // Called by BossLightRun after a fall: the platform is simply there, without rising.
+    public void PlaceNow(Vector3 spot, Quaternion rotation)
+    {
+        upPosition = spot;
+        downPosition = spot;
+        lifetimeSeconds = 0f; // stays until told to go
+        timer = 0f;
+        state = State.Up;
+        transform.SetPositionAndRotation(spot, rotation);
+        gameObject.SetActive(true);
+        if (warningMarker != null) warningMarker.SetActive(false);
+        SetBodyVisible(true);
+    }
+
+    // True if these feet are on top of this platform. bodyRadius = how far the body reaches past the feet to the sides.
+    // tolerance = how far above / below the top still counts (meters).
+    public bool IsUnderFeet(Vector3 feet, float bodyRadius, float tolerance)
+    {
+        if (state == State.Hidden || state == State.Warning || state == State.Dropping) return false; // nobody can stand on it
+        for (int i = 0; i < bodyColliders.Length; i++)
+        {
+            Bounds box = bodyColliders[i].bounds;
+            bool above = Mathf.Abs(feet.y - box.max.y) <= tolerance;
+            bool insideX = Mathf.Abs(feet.x - box.center.x) <= box.extents.x + bodyRadius;
+            bool insideZ = Mathf.Abs(feet.z - box.center.z) <= box.extents.z + bodyRadius;
+            if (above && insideX && insideZ) return true;
+        }
+        return false;
     }
 
     // Switches the platform off at once (round restart). It goes back to the pool.
@@ -195,6 +258,24 @@ public class RisingPlatform : MonoBehaviour // MonoBehaviour = a script Unity ca
             float t = Mathf.Clamp01(timer / moveSeconds);
             transform.position = Vector3.Lerp(upPosition, downPosition, Mathf.SmoothStep(0f, 1f, t));
             if (t >= 1f) Hide(); // fully under the ground: back to the pool
+        }
+        else if (state == State.Shaking)
+        {
+            // Only to the sides, so the player can still stand on it.
+            Vector3 shake = new Vector3(Random.Range(-shakeMeters, shakeMeters), 0f, Random.Range(-shakeMeters, shakeMeters));
+            transform.position = upPosition + shake;
+            if (timer >= shakeSeconds)
+            {
+                timer = 0f;
+                state = State.Dropping;
+                transform.position = upPosition;
+            }
+        }
+        else if (state == State.Dropping)
+        {
+            float t = Mathf.Clamp01(timer / dropSeconds);
+            transform.position = Vector3.Lerp(upPosition, downPosition, t * t); // t * t = slow at first, then faster and faster
+            if (t >= 1f) Hide(); // gone: back to the pool
         }
     }
 }
