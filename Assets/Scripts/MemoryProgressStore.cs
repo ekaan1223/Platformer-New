@@ -6,10 +6,12 @@ using UnityEngine;                // gives us RuntimeInitializeOnLoadMethod
 // "static" means there is exactly one of it, living outside any scene, so it survives LoadScene
 // (a normal MonoBehaviour is destroyed with its scene). The boss level reads it (MemoryVariantSwitch) to decide
 // which version of its memory to show.
-// It is cleared when the game closes. When you add saving to disk, THIS is the one place to change.
+// The list is also saved with PlayerPrefs, so it is still there after the game closes. "New Game" clears it (ResetAll).
 
 public static class MemoryProgressStore
 {
+    private const string SaveKey = "MainMemoriesCollected"; // the name the list is saved under (the level ids with "|" between them)
+
     private static List<string> collectedMainLevels = new List<string>(); // the Level Ids whose main memory was collected
 
     // How many main memories were collected.
@@ -22,7 +24,11 @@ public static class MemoryProgressStore
     public static void MarkMainCollected(string levelId)
     {
         if (string.IsNullOrEmpty(levelId)) return;                         // no name: nothing to remember
-        if (!collectedMainLevels.Contains(levelId)) collectedMainLevels.Add(levelId); // each level only once
+        if (collectedMainLevels.Contains(levelId)) return; // each level only once
+
+        collectedMainLevels.Add(levelId);                                      // remember it
+        PlayerPrefs.SetString(SaveKey, string.Join("|", collectedMainLevels)); // save the whole list as one text
+        PlayerPrefs.Save();                                                    // write it to disk right away
     }
 
     // True if this level's main memory was collected.
@@ -45,13 +51,19 @@ public static class MemoryProgressStore
     public static void ResetAll()
     {
         collectedMainLevels.Clear();
+        PlayerPrefs.DeleteKey(SaveKey); // forget the saved list too
+        PlayerPrefs.Save();             // write it to disk right away
     }
 
-    // Static data normally resets when Unity reloads scripts on entering Play mode. If you ever turn that off
-    // (Project Settings > Editor > Enter Play Mode Options), this keeps each Play session clean.
+    // Runs once when the game starts (or Play is pressed): reads the saved list.
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    private static void ClearOnPlay()
+    private static void LoadOnStart()
     {
-        collectedMainLevels.Clear();
+        collectedMainLevels.Clear(); // start empty, also when Unity kept the old list from the last Play session
+
+        string saved = PlayerPrefs.GetString(SaveKey, ""); // nothing saved = an empty text
+        if (saved == "") return;                           // nothing to load
+
+        collectedMainLevels.AddRange(saved.Split('|')); // cut the text at every "|" and fill the list
     }
 }

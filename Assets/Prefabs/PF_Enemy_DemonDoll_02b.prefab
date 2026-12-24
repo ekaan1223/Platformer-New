@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &5120394857261034871
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2626565153209400200, guid: 661c5d6c8209f53468e0dbdb3c4f82cd, type: 3}
+      propertyPath: m_Name
+      value: PF_Enemy_DemonDoll_02b
+      objectReference: {fileID: 0}
+    - target: {fileID: 4431067302632536688, guid: 661c5d6c8209f53468e0dbdb3c4f82cd, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: becbf5148f4d54446b271852bd0a84d4, type: 2}
+    - target: {fileID: 231767572563594948, guid: 661c5d6c8209f53468e0dbdb3c4f82cd, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 6a1d283c781ec3e4394304e8adaf35d6, type: 2}
+    - target: {fileID: 2162736854362204001, guid: 661c5d6c8209f53468e0dbdb3c4f82cd, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 30c369095ad5a0f409717134517423fc, type: 2}
+    - target: {fileID: 2162736854362204001, guid: 661c5d6c8209f53468e0dbdb3c4f82cd, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: cdb83c0a34f2b0c4289754205b24a116, type: 2}
+    - target: {fileID: 2162736854362204001, guid: 661c5d6c8209f53468e0dbdb3c4f82cd, type: 3}
+      propertyPath: 'm_Materials.Array.data[3]'
+      value: 
+      objectReference: {fileID: 2100000, guid: ef05ae7328c1ba643b2d358c4d6d5688, type: 2}
+    - target: {fileID: 2162736854362204001, guid: 661c5d6c8209f53468e0dbdb3c4f82cd, type: 3}
+      propertyPath: 'm_Materials.Array.data[4]'
+      value: 
+      objectReference: {fileID: 2100000, guid: ef05ae7328c1ba643b2d358c4d6d5688, type: 2}
+    - target: {fileID: 8204091312186292414, guid: 661c5d6c8209f53468e0dbdb3c4f82cd, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 6a1d283c781ec3e4394304e8adaf35d6, type: 2}
+    - target: {fileID: 6061635081104431320, guid: 661c5d6c8209f53468e0dbdb3c4f82cd, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 9d660ce5350302d4aa845e6e48d9067d, type: 2}
+    - target: {fileID: 6675042432679664977, guid: 661c5d6c8209f53468e0dbdb3c4f82cd, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2cb979b789f1bee488ca4fffcf92df2b, type: 2}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 661c5d6c8209f53468e0dbdb3c4f82cd, type: 3}

@@ -5334,7 +5334,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e594654ecbdcc44b8b05ac268950b99, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interactable
-  interaction: {fileID: 11400000, guid: 60b8b2b65f05f21479a7f682b6bfbac0, type: 2}
+  interaction: {fileID: 0}
   zone: {fileID: 2745535671495528419}
   interactOnlyOnce: 1
   prompt: {fileID: 0}
@@ -5422,7 +5422,7 @@ MonoBehaviour:
   audioFadeOutSeconds: 0.6
   collectSound: {fileID: 0}
   collectVolume: 1
-  collectDialogue: {fileID: 11400000, guid: 9b23f26f719368c42afdc05ba29bfda6, type: 2}
+  collectDialogue: {fileID: 0}
   onCollected:
     m_PersistentCalls:
       m_Calls: []

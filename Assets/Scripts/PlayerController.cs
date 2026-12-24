@@ -76,6 +76,11 @@ public class PlayerController : MonoBehaviour   // MonoBehaviour = a script Unit
     [Range(0f, 1f)]
     public float jumpReleaseMultiplier = 0.4f; // upward speed is multiplied by this when jump is let go early (short hop). 1 = always full height
 
+    [Header("Ladder Jump (jump while climbing = leap backwards off the ladder)")]
+    public float ladderJumpHeight = 1f;     // how high the leap goes (meters)
+    public float ladderJumpSpeed = 5f;      // how fast it carries us away from the ladder (m/s). Bigger = farther
+    public float ladderJumpSeconds = 0.3f;  // for this long after the leap we can't steer and can't grab a ladder again
+
     [Header("Dash")]
     public float dashWindupSeconds = 0f;     // optional tiny crouch before the dash shoots off: the player hangs still for this long. 0 = instant (a pause reads as lag). Keep equal to PlayerMoveClipBuilder.DashWindupSeconds
     [Range(0f, 1f)]
@@ -149,6 +154,8 @@ public class PlayerController : MonoBehaviour   // MonoBehaviour = a script Unit
     [System.NonSerialized] public Vector3 HorizontalVelocity; // sideways speed (no up/down part). Read by JumpPad
 
     public event System.Action Landed; // a "shout" sent the frame we touch the ground again. PlayerStomp listens to it to end the stomp combo
+    public event System.Action AirJumped; // a double jump just happened. PlayerMoveEffects listens to it (a puff under the feet)
+    public event System.Action Launched;  // a jump pad or a stomp bounce just threw us up. PlayerMoveEffects listens to it
 
     // Dash "shouts", for effects (PlayerDashEffects: particles, camera shake, sound). DashDirection says which way.
     public event System.Action DashWindupStarted; // dash pressed: the short crouch begins
@@ -201,6 +208,12 @@ public class PlayerController : MonoBehaviour   // MonoBehaviour = a script Unit
     private bool jumpCutAvailable;     // true while a jump can still be made shorter by letting go of the button
     private bool lastJumpWasAirJump;   // true if the last jump was a double jump, so the DoubleJump animation plays
 
+    // Ladder jump
+    private Vector3 ladderJumpDirection = Vector3.back; // the flat direction away from the ladder, picked when we grab it (StartClimbing)
+    private bool isLadderJumping;      // true while the leap carries us and steering is off (set in JumpOffLadder, ended in UpdateLadderJump)
+    private Vector2 ladderJumpInput;   // the move keys that were held when we leaped
+    private float lastLadderJumpTime = float.NegativeInfinity; // when the last leap happened
+
     // Dash
     private Vector3 dashDirection;     // the direction of the current dash (flat)
     private float dashTimeLeft;        // seconds left in the current dash
@@ -220,6 +233,7 @@ public class PlayerController : MonoBehaviour   // MonoBehaviour = a script Unit
     private bool rotationLocked;              // true = don't turn (during a sword swing)
     private float hitTimeLeft;                // seconds left of the Hit animation (set in PlayHit)
     private Ladder currentLadder;             // the ladder we are holding on to (null = none). Set by StartClimbing, cleared by StopClimbing
+    private Vector3 climbFacing = Vector3.forward; // the flat direction from us to the ladder, picked once when we grab it (only used if the ladder has Hold In Middle on)
 
     // Animator parameters. Unity finds them fastest by a number ("hash") instead of by name, so each name becomes a number once.
     // "static" = worked out once for every player, not once per object.
@@ -446,6 +460,9 @@ public class PlayerController : MonoBehaviour   // MonoBehaviour = a script Unit
     // Moves the sideways speed a little toward the speed we want. This gives smooth speeding up and slowing down.
     private void ApplyHorizontal(float deltaTime)
     {
+        UpdateLadderJump();          // is the leap off a ladder over?
+        if (isLadderJumping) return; // not yet: keep flying away from the ladder
+
         if (IsDashing) // during a dash the speed is fixed
         {
             if (dashWindupLeft > 0f) return;                // winding up: keep the slowed-down speed set in StartDash
@@ -687,6 +704,7 @@ public class PlayerController : MonoBehaviour   // MonoBehaviour = a script Unit
         restartAnimation = true;                // play the jump sound again, even if it was already playing
         if (airJump) SetAnimatorTrigger(DoubleJumpParameter); // the DoubleJump arrow fires...
         else SetAnimatorTrigger(JumpParameter);               // ...or the Jump arrow
+        if (airJump && AirJumped != null) AirJumped();        // tell the effects about the double jump
     }
 
     // If we will touch the ground before the jump press expires, keep the press for a real ground jump
@@ -707,13 +725,96 @@ public class PlayerController : MonoBehaviour   // MonoBehaviour = a script Unit
     // Moves us up and down the ladder. Called by Update instead of the normal movement while IsClimbing.
     private void Climb(float deltaTime)
     {
+        if (IsPressRecent(jumpPressedTime, jumpBufferSeconds)) // jump pressed: leap off instead of climbing on
+        {
+            JumpOffLadder();
+            return;
+        }
+
+        if (currentLadder.holdInMiddle) TurnToLadder(deltaTime); // look at the ladder instead of hanging beside it
+
         HorizontalVelocity = cameraRight * moveInput.x * currentLadder.climbSpeed; // A = left, D = right (as the camera sees it). Leaving the ladder's box sideways lets go (Ladder.OnTriggerExit), so we fall
         VerticalVelocity = moveInput.y * currentLadder.climbSpeed; // W = up (+), S = down (-), nothing = hang still (0)
         Vector3 velocity = HorizontalVelocity + Vector3.up * VerticalVelocity; // sideways and up/down together
+        if (currentLadder.holdInMiddle && Mathf.Abs(moveInput.x) < 0.1f) velocity += PullToLadder(deltaTime); // no A / D: slide to the middle of the ladder
         CollisionFlags flags = controller.Move(velocity * deltaTime); // speed x time = distance; returns what we bumped into
 
         bool reachedFloor = (flags & CollisionFlags.Below) != 0;      // our feet touched the floor while climbing down
         if (reachedFloor && VerticalVelocity < 0f) StopClimbing(currentLadder); // at the bottom: let go, so we can walk away
+    }
+
+    // Leaps backwards off the ladder. Called by Climb when jump is pressed.
+    private void JumpOffLadder()
+    {
+        // The ladder hangs on a wall and we would leap into it? Then the free side is the other one.
+        if (IsWallClose(ladderJumpDirection) && !IsWallClose(-ladderJumpDirection)) ladderJumpDirection = -ladderJumpDirection;
+
+        StopClimbing(currentLadder);        // let go first
+        IsGrounded = false;                 // climbing doesn't update this, so it could still be true from before the ladder
+        groundJumpAvailable = false;        // this leap is the normal jump...
+        airJumpsUsed = 0;                   // ...and the double jump is available after it
+        Jump(ladderJumpHeight, false);
+        jumpCutAvailable = false;           // a short tap leaps just as far as a long press
+
+        HorizontalVelocity = ladderJumpDirection * ladderJumpSpeed;
+        isLadderJumping = true;
+        ladderJumpInput = moveInput;
+        lastLadderJumpTime = Time.time;
+    }
+
+    // True if something solid is right beside the middle of our body in this direction. Called by JumpOffLadder.
+    private bool IsWallClose(Vector3 direction)
+    {
+        Vector3 center = transform.TransformPoint(controller.center);
+        float distance = controller.radius * transform.lossyScale.y + 0.3f; // from our middle to a bit past our side
+        return Physics.Raycast(center, direction, distance, groundMask, QueryTriggerInteraction.Ignore);
+    }
+
+    // Decides when we can steer again after a leap. Called by ApplyHorizontal.
+    // Most players still hold W (climb up) when they leap, and that would fly them straight back to the ladder.
+    // So the keys that were held during the leap do nothing until they change, or until we land.
+    private void UpdateLadderJump()
+    {
+        if (!isLadderJumping) return;
+
+        bool justLeaped = Time.time - lastLadderJumpTime < ladderJumpSeconds;
+        bool sameKeysHeld = hasMoveInput && (moveInput - ladderJumpInput).sqrMagnitude < 0.1f;
+        if (IsGrounded || IsDashing || IsDead) isLadderJumping = false; // landed, dashed or died
+        else if (!justLeaped && !sameKeysHeld) isLadderJumping = false; // the leap is done and the keys changed
+    }
+
+    // Picks which side of the ladder we are on, so we can face it. Called once, by StartClimbing.
+    // Only the four sides count (never a corner), so the player always hangs flat against one side.
+    private void PickClimbSide(Ladder ladder)
+    {
+        Vector3 toLadder = ladder.transform.position - transform.position; // from us to the middle of the ladder
+        Vector3 forward = Flatten(ladder.transform.forward);
+        Vector3 right = Flatten(ladder.transform.right);
+        float alongForward = Vector3.Dot(toLadder, forward);
+        float alongRight = Vector3.Dot(toLadder, right);
+
+        if (Mathf.Abs(alongForward) >= Mathf.Abs(alongRight)) climbFacing = forward * Mathf.Sign(alongForward);
+        else climbFacing = right * Mathf.Sign(alongRight);
+    }
+
+    // Turns the player toward the ladder. Called by Climb.
+    private void TurnToLadder(float deltaTime)
+    {
+        Quaternion target = Quaternion.LookRotation(climbFacing, Vector3.up);
+        transform.rotation = Quaternion.RotateTowards(transform.rotation, target, turnSpeed * deltaTime);
+    }
+
+    // The speed that slides us in front of the middle of the ladder and keeps us against it. Called by Climb.
+    private Vector3 PullToLadder(float deltaTime)
+    {
+        Vector3 toLadder = currentLadder.transform.position - transform.position;
+        toLadder.y = 0f;
+        Vector3 sideways = toLadder - climbFacing * Vector3.Dot(toLadder, climbFacing); // only the part along the ladder's side
+
+        // Never faster than climbSpeed, and slower at the end so we stop exactly in the middle.
+        Vector3 pull = Vector3.zero;
+        if (deltaTime > 0f) pull = Vector3.ClampMagnitude(sideways / deltaTime, currentLadder.climbSpeed);
+        return pull + climbFacing * (currentLadder.climbSpeed * 0.5f); // the ladder itself is solid, so this only holds us against it
     }
 
     // =====================================================================================
@@ -800,6 +901,13 @@ public class PlayerController : MonoBehaviour   // MonoBehaviour = a script Unit
         SetAnimatorBool(ClimbingParameter, IsClimbing);
         SetAnimatorBool(DeadParameter, IsDead);
 
+        // On a ladder the Climb animation only plays while we move on it. Hanging still = the animation stands still too.
+        // Only the Climb animation itself is stopped: while the Animator blends to or from it, time keeps running.
+        bool hangingStill = IsClimbing && !IsDead && moveInput.sqrMagnitude < 0.01f;
+        bool playingClimb = animator.GetCurrentAnimatorStateInfo(0).shortNameHash == climbHash && !animator.IsInTransition(0);
+        if (hangingStill && playingClimb) animator.speed = 0f;
+        else animator.speed = 1f;
+
         // MoveX / MoveY: which way we walk compared to where we face, for the Walk blend tree:
         // W = forward, S = walking backwards, A / D = strafe, W+A / W+D = turning walk.
         // In the other rotation mode the player always faces where it walks, so it is always "forward".
@@ -873,6 +981,13 @@ public class PlayerController : MonoBehaviour   // MonoBehaviour = a script Unit
     // Plays the sound of an animation when that animation starts. Called by UpdateAnimation every frame.
     private void UpdateSound(int animation)
     {
+        if (GamePause.IsDialogueFreezing) // a conversation froze the game: the footsteps must not go on without moving
+        {
+            loopSource.Pause();
+            return;
+        }
+        loopSource.UnPause(); // carry on afterwards (does nothing if it was not paused)
+
         if (animation == currentSound && !restartAnimation) return; // same animation as last frame: its sound is already playing
         currentSound = animation;                                  // remember it, so it starts only once
 
@@ -959,6 +1074,7 @@ public class PlayerController : MonoBehaviour   // MonoBehaviour = a script Unit
     public void StartClimbing(Ladder ladder)
     {
         if (IsDead) return; // the dead don't climb
+        if (Time.time - lastLadderJumpTime < ladderJumpSeconds) return; // just leaped off: don't grab it again right away
 
         if (IsDashing) EndDash();      // grabbing a ladder stops a dash
         currentLadder = ladder;        // remember which ladder (Climb reads its speed)
@@ -966,6 +1082,12 @@ public class PlayerController : MonoBehaviour   // MonoBehaviour = a script Unit
         VerticalVelocity = 0f;         // stop falling / rising the moment we grab it
         HorizontalVelocity = Vector3.zero; // and stop sliding sideways
         jumpCutAvailable = false;      // a jump that was going on is over
+        ResetAnimatorTrigger(AttackParameter); // a swing that did not start yet must not start on the ladder
+        PickClimbSide(ladder);         // which side of the ladder are we on? (Climb turns us to it)
+        ladderJumpDirection = ladder.AwayFrom(transform.position); // where a jump takes us
+        if (ladder.holdInMiddle) ladderJumpDirection = -climbFacing; // we face the ladder here, so straight backwards
+        isLadderJumping = false;
+        jumpPressedTime = float.NegativeInfinity; // a press from before the grab must not throw us off
     }
 
     // Lets go of a ladder. Called by Ladder when we leave it, by Climb at the bottom, and by Die.
@@ -978,10 +1100,10 @@ public class PlayerController : MonoBehaviour   // MonoBehaviour = a script Unit
     }
 
     // Starts a sword swing: aims, slows the player and plays the attack animation. Called by PlayerSwordAttack.
-    // Returns false if the swing isn't allowed (dead).
+    // Returns false if the swing isn't allowed (dead, or holding on to a ladder).
     public bool BeginAttack(float moveSpeedMultiplier, bool lockRotation)
     {
-        if (IsDead) return false;
+        if (IsDead || IsClimbing) return false;
 
         Vector3 aim = moveDirection;                                          // aim where the stick points...
         if (faceCameraDirection && cameraTransform != null) aim = cameraForward; // ...or where the camera looks in camera-facing mode
@@ -1038,6 +1160,7 @@ public class PlayerController : MonoBehaviour   // MonoBehaviour = a script Unit
         isOnEdge = false;                  // don't carry an edge push over to the new place
         edgePushVelocity = Vector3.zero;
         isLedgeLifting = false;            // ...or a ledge lift
+        isLadderJumping = false;           // ...or a leap off a ladder
 
         // A teleport is a fresh start: give back the jumps and dashes, so a respawn never leaves the player
         // unable to jump (they may have used them all while falling).
@@ -1191,6 +1314,7 @@ public class PlayerController : MonoBehaviour   // MonoBehaviour = a script Unit
 
         if (IsDashing) EndDash();                 // a launch cancels a dash
         isLedgeLifting = false;                   // ...and a ledge lift (a jump pad or stomp bounce takes over)
+        isLadderJumping = false;                  // ...and a leap off a ladder
         VerticalVelocity = JumpSpeed(heightMeters); // throw upward
         lastLaunchTime = Time.time;                 // ground snapping must leave this launch alone
 
@@ -1204,6 +1328,7 @@ public class PlayerController : MonoBehaviour   // MonoBehaviour = a script Unit
         lastJumpWasAirJump = false; // play the normal Jump animation
         restartAnimation = true;    // play the jump sound again (each stomp bounce plays it)
         SetAnimatorTrigger(JumpParameter); // the Jump arrow fires
+        if (Launched != null) Launched();  // tell the effects about the launch
     }
 
     // Throws an invisible ball down from our feet and returns true if it hits flat-enough ground.

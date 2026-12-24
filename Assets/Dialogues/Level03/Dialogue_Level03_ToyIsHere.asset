@@ -19,13 +19,13 @@ MonoBehaviour:
     text: '"Mother! Here it is! The very toy they spoke of is right here!"'
     voiceLine: {fileID: 0}
     secondsOnScreen: 3
-  - portrait: {fileID: 21300000, guid: 0ca7a54f1783256419c7cb3bee24b7ad, type: 3}
+  - portrait: {fileID: 21300000, guid: c6ba06507fb42914eae2d7d85e69148a, type: 3}
     border: {fileID: 0}
     speakerName: Ellis
     text: '"A... a toy?"'
     voiceLine: {fileID: 0}
     secondsOnScreen: 3
-  - portrait: {fileID: 21300000, guid: 0ca7a54f1783256419c7cb3bee24b7ad, type: 3}
+  - portrait: {fileID: 21300000, guid: c6ba06507fb42914eae2d7d85e69148a, type: 3}
     border: {fileID: 0}
     speakerName: Ellis
     text: '"Don''t tell me..." '

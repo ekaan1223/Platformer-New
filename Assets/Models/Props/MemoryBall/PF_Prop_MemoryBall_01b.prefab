@@ -5537,7 +5537,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e594654ecbdcc44b8b05ac268950b99, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interactable
-  interaction: {fileID: 11400000, guid: 60b8b2b65f05f21479a7f682b6bfbac0, type: 2}
+  interaction: {fileID: 0}
   zone: {fileID: 7786544002607323497}
   interactOnlyOnce: 1
   prompt: {fileID: 0}

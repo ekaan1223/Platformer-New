@@ -12,6 +12,9 @@ using UnityEngine; // gives us access to Unity classes (Time, AudioListener, Run
 //   - closing the pause menu during a frozen conversation keeps the game frozen (the conversation still wants it)
 //   - a conversation that ends while the pause menu is open can't unfreeze the game (the menu still wants it)
 //
+// SOUND: only the pause menu silences the game. During a conversation the music goes on, so the game does not look
+// stuck. DialogueMuffle (on the main camera) makes it sound a little muffled meanwhile.
+//
 // "static" = there is exactly one of it, it lives outside any scene and needs no object in the scene.
 
 public static class GamePause
@@ -23,6 +26,12 @@ public static class GamePause
     public static bool IsMenuOpen
     {
         get { return menuWantsPause; }
+    }
+
+    // True while a conversation has frozen the game. DialogueMuffle and PlayerController read it.
+    public static bool IsDialogueFreezing
+    {
+        get { return dialogueWantsPause; }
     }
 
     // Called by PauseMenu and MainMenuManager: true when their menu opens, false when it closes.
@@ -56,7 +65,7 @@ public static class GamePause
         if (frozen) Time.timeScale = 0f; // 0 = everything stops (movement, physics, animations)
         else Time.timeScale = 1f;        // 1 = normal speed
 
-        AudioListener.pause = frozen; // pause every sound while frozen (voice lines ignore this on purpose)
+        AudioListener.pause = menuWantsPause; // only the menu silences the game, a conversation lets the music go on
     }
 
     // Static data survives into the next Play session if "Enter Play Mode Options" skips the script reload.

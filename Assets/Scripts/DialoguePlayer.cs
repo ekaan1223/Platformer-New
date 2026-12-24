@@ -10,7 +10,7 @@ using UnityEngine.UI;          // gives us Image, for the portrait
 //
 // Each line stays for its "Seconds On Screen" (or as long as its voice line), then the next one shows.
 // The skip button (E / Enter / gamepad Y by default) jumps to the next line right away and stops its voice line.
-// When the game is paused for a conversation, the voice line still plays; all other sounds pause.
+// When the game is paused for a conversation, the music goes on a little muffled (DialogueMuffle); the voice line stays clear.
 // The freezing itself is done by GamePause. While the pause menu is open, the conversation waits: the line stays,
 // its voice line pauses, and the skip button does nothing, until the menu closes.
 
@@ -49,6 +49,7 @@ public class DialoguePlayer : MonoBehaviour // MonoBehaviour = a script Unity ca
         if (voiceSource == null) voiceSource = gameObject.AddComponent<AudioSource>(); // no speaker given: make one
         voiceSource.playOnAwake = false;       // silent until a line plays
         voiceSource.ignoreListenerPause = true; // keep talking while the game's other sounds are paused
+        voiceSource.bypassListenerEffects = true; // the muffling of the music (DialogueMuffle) must not muffle the voice
 
         if (skipAction.bindings.Count == 0) // no keys set in the Inspector: give default ones
         {
@@ -107,7 +108,7 @@ public class DialoguePlayer : MonoBehaviour // MonoBehaviour = a script Unity ca
         CurrentDialogue = dialogue;      // remember which conversation is on screen
         pausedTheGame = pauseGame;       // remember if we freeze the game, so Finish knows to unfreeze it
 
-        if (pauseGame) GamePause.SetDialoguePause(true); // freeze the game and pause every sound except the voice line (ignoreListenerPause)
+        if (pauseGame) GamePause.SetDialoguePause(true); // freeze the game (the music goes on, muffled by DialogueMuffle)
 
         if (dialogueBox != null) dialogueBox.SetActive(true); // show the dialogue UI
 

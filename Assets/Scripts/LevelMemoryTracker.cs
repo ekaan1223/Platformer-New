@@ -14,9 +14,6 @@ public class LevelMemoryTracker : MonoBehaviour // MonoBehaviour = a script Unit
     public static LevelMemoryTracker Current;
 
     [Header("Level")]
-    [Tooltip("A unique name for this level, e.g. Level1, Level2, Level3, Boss. " +
-             "It is how the game remembers which main memories you collected.")]
-    [SerializeField] private string levelId = "Level1";
     [Tooltip("How many small memories unlock the main memory. Boss level: 0.")]
     [SerializeField, Min(0)] private int smallMemoriesRequired = 3;
 
@@ -35,9 +32,12 @@ public class LevelMemoryTracker : MonoBehaviour // MonoBehaviour = a script Unit
     private bool mainCollected;   // true once the main memory was collected
 
     // Read-only values for other scripts.
+
+    // The level's name = the name of its scene (Level01, Level02...). It is how the game remembers which main memories
+    // were collected, so it must be different in every level. The scene name always is, and nobody has to type it in.
     public string LevelId
     {
-        get { return levelId; }
+        get { return gameObject.scene.name; }
     }
 
     public int SmallCollected
@@ -81,14 +81,14 @@ public class LevelMemoryTracker : MonoBehaviour // MonoBehaviour = a script Unit
         if (IsMainUnlocked) return; // already have enough; extra small memories change nothing
 
         smallCollected++;
-        if (Application.isEditor) Debug.Log("[" + levelId + "] Small memory " + smallCollected + "/" + smallMemoriesRequired, this);
+        if (Application.isEditor) Debug.Log("[" + LevelId + "] Small memory " + smallCollected + "/" + smallMemoriesRequired, this);
 
         if (SmallCountChanged != null) SmallCountChanged(smallCollected, smallMemoriesRequired);
         if (onSmallMemoryCollected != null) onSmallMemoryCollected.Invoke();
 
         if (smallCollected == smallMemoriesRequired) // that was the last one needed
         {
-            if (Application.isEditor) Debug.Log("[" + levelId + "] Main memory unlocked!", this);
+            if (Application.isEditor) Debug.Log("[" + LevelId + "] Main memory unlocked!", this);
             if (MainUnlocked != null) MainUnlocked();
             if (onMainUnlocked != null) onMainUnlocked.Invoke();
         }
@@ -100,8 +100,8 @@ public class LevelMemoryTracker : MonoBehaviour // MonoBehaviour = a script Unit
         if (mainCollected) return;
 
         mainCollected = true;
-        MemoryProgressStore.MarkMainCollected(levelId); // remembered even after this scene is gone
-        if (Application.isEditor) Debug.Log("[" + levelId + "] Main memory collected. Level memories complete.", this);
+        MemoryProgressStore.MarkMainCollected(LevelId); // remembered even after this scene is gone
+        if (Application.isEditor) Debug.Log("[" + LevelId + "] Main memory collected. Level memories complete.", this);
 
         if (MainCollected != null) MainCollected();
         if (onMainCollected != null) onMainCollected.Invoke();

@@ -22,7 +22,10 @@ public abstract class MemoryPickup : MonoBehaviour // MonoBehaviour = a script U
     [Tooltip("Played once when collected (a chime, a whoosh...). Empty = silent. Each prefab can have its own.")]
     [SerializeField] private AudioClip collectSound;
     [SerializeField, Range(0f, 1f)] private float collectVolume = 1f;
-    [Tooltip("The conversation shown when collected (this memory's lines). Empty = no text. Needs a DialoguePlayer in the scene.")]
+
+    [Header("Dialogue (this memory only)")]
+    [Tooltip("The conversation shown when THIS memory is collected. Select the ball in the Hierarchy and drag its conversation here. " +
+             "Don't set it inside the prefab: that gives the same text to every ball. Empty = no text.")]
     [SerializeField] private DialogueData collectDialogue;
 
     [Header("Events (hook VFX / sound / UI here)")]

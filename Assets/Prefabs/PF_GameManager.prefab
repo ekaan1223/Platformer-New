@@ -106,7 +106,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PauseMenu
   pausePanel: {fileID: 0}
   optionsPanel: {fileID: 0}
+  settingsPrefab: {fileID: 3277238330075065736, guid: 1880696e1598913479f0a06ae7d07f1a, type: 3}
   font: {fileID: 11400000, guid: f8340810af53fde4db19f637f8c03112, type: 2}
+  buttonFontSize: 72
+  buttonBackground: {r: 0, g: 0, b: 0, a: 0}
   soundControlsPrefab: {fileID: 6913272823192421420, guid: c853054c374ab0040a45032bd10c276c, type: 3}
   pauseAction:
     m_Name: Pause
@@ -131,4 +134,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DeathScreen
   deathPanel: {fileID: 0}
   font: {fileID: 11400000, guid: f8340810af53fde4db19f637f8c03112, type: 2}
+  buttonFontSize: 72
+  buttonBackground: {r: 0, g: 0, b: 0, a: 0}
   showDelaySeconds: 2

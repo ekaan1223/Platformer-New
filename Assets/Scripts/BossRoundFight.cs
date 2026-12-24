@@ -138,8 +138,14 @@ public class BossRoundFight : MonoBehaviour // MonoBehaviour = a script Unity ca
 
     [Header("Boss animation triggers (empty = none)")]
     [SerializeField] private string hitTrigger = "Hit";
+    [Tooltip("Seconds the boss reacts to the hit, before it swings back (or falls, after the last hit).")]
+    [SerializeField, Min(0f)] private float hitReactSeconds = 0.6f;
+    [Tooltip("Played at the start of every round.")]
+    [SerializeField] private string roarTrigger = "Roar";
+    [Tooltip("Seconds the boss stands at its place before it roars.")]
+    [SerializeField, Min(0f)] private float roarDelaySeconds = 0.3f;
     [SerializeField] private string defeatTrigger = "Defeat";
-    [Tooltip("Played when the boss throws the player back (an attack swing). Empty = the Hit trigger above is used instead.")]
+    [Tooltip("Played when the boss throws the player back (an attack swing). Empty = only the Hit animation.")]
     [SerializeField] private string throwTrigger = "Attack";
     [Tooltip("Seconds between the start of the attack swing and the moment the player flies (the swing 'connects').")]
     [SerializeField, Min(0f)] private float throwWindupSeconds = 0.8f; // the clown's attack_4 swing hits at about 0.8 s
@@ -168,12 +174,15 @@ public class BossRoundFight : MonoBehaviour // MonoBehaviour = a script Unity ca
     [Header("Events (hook UI / sound / effects here)")]
     [Tooltip("Fires every time the boss is hit and throws the player back.")]
     [SerializeField] private UnityEvent onBossHit;
+    [Tooltip("Fires when the boss roars at the start of a round.")]
+    [SerializeField] private UnityEvent onRoar;
     [Tooltip("Fires once, when the last round is won.")]
     [SerializeField] private UnityEvent onDefeated;
 
     // CHECKPOINT: "static" values live outside the scene, so they survive the reload after the player dies.
     private static string checkpointScene = ""; // the scene the checkpoint belongs to
     private static int checkpointRound;         // the round to continue from
+    private static bool checkpointAtTop;        // true = continue on the last arena of that round's light run
 
     private List<RisingPlatform> platforms = new List<RisingPlatform>(); // every platform of the fight (hand-placed ones and copies)
     private RoundPath[] roundPaths;                             // one per round: which platforms rise and where (filled in Start)
@@ -196,6 +205,7 @@ public class BossRoundFight : MonoBehaviour // MonoBehaviour = a script Unity ca
     {
         checkpointScene = "";
         checkpointRound = 0;
+        checkpointAtTop = false;
     }
 
     // ---- Setup ----------------------------------------------------------------
@@ -337,6 +347,9 @@ public class BossRoundFight : MonoBehaviour // MonoBehaviour = a script Unity ca
 
         if (player.IsDead) playerDied = true;
 
+        // Reached the last arena of a light run: dying there continues from there.
+        if (state == FightState.Fighting && rounds[roundIndex].lightRun != null && rounds[roundIndex].lightRun.AtTheTop) checkpointAtTop = true;
+
         if (bossFacesPlayer && boss != null && state != FightState.Defeated) TurnBossTowardsPlayer();
 
         // Fell off the path during a round: back to the start of the round.
@@ -380,6 +393,10 @@ public class BossRoundFight : MonoBehaviour // MonoBehaviour = a script Unity ca
         roundIndex = index;
         BossRound round = rounds[index];
 
+        // Died on the last arena of this round's light run: start there again (only on a retry).
+        bool atTop = movePlayer && checkpointAtTop && round.lightRun != null;
+        checkpointAtTop = atTop;
+
         // Save the checkpoint, so dying continues from this round.
         checkpointScene = SceneManager.GetActiveScene().name;
         checkpointRound = index;
@@ -388,11 +405,16 @@ public class BossRoundFight : MonoBehaviour // MonoBehaviour = a script Unity ca
         if (movePlayer) PlacePlayerAtStart(round);
         // Move the boss to this round's Boss Point. The first round is skipped: there the boss stays
         // exactly where it was placed by hand in the scene.
+        float roarWait = roarDelaySeconds; // how long until the boss roars
         if (index > 0 && round.bossPoint != null && boss != null)
         {
             // After a hit (the player was just thrown): the boss sinks and rises at the new point.
             // A retry after dying (movePlayer = true): it is simply put there.
-            if (!movePlayer && bossSinkSeconds > 0f) StartCoroutine(MoveBossUnderground(round.bossPoint.position, round.bossPoint.rotation));
+            if (!movePlayer && bossSinkSeconds > 0f)
+            {
+                StartCoroutine(MoveBossUnderground(round.bossPoint.position, round.bossPoint.rotation));
+                roarWait += bossSinkSeconds + bossWaitUnderSeconds + bossRiseSeconds; // first it has to come up there
+            }
             else boss.SetPositionAndRotation(round.bossPoint.position, round.bossPoint.rotation);
         }
 
@@ -400,8 +422,22 @@ public class BossRoundFight : MonoBehaviour // MonoBehaviour = a script Unity ca
         if (round.onRoundStarted != null) round.onRoundStarted.Invoke();
 
         state = FightState.Fighting;
-        if (round.lightRun != null) round.lightRun.Begin(player, playerBody); // the light run raises its own platforms
+        if (!atTop) StartCoroutine(RoarAtRoundStart(index, roarWait)); // at the top the light run lets it roar
+        if (round.lightRun != null)
+        {
+            round.lightRun.Begin(player, playerBody, atTop); // the light run raises its own platforms
+            if (atTop) PlacePlayerAtStart(round);            // now the arena is there: put the player on it
+        }
         else pathRoutine = StartCoroutine(RaisePath(round));
+    }
+
+    // The boss roars when it stands at its place. Not if the round is already over by then.
+    private IEnumerator RoarAtRoundStart(int index, float wait)
+    {
+        yield return new WaitForSeconds(wait);
+        if (state != FightState.Fighting || roundIndex != index) yield break;
+        if (bossAnimator != null && !string.IsNullOrEmpty(roarTrigger)) bossAnimator.SetTrigger(roarTrigger);
+        if (onRoar != null) onRoar.Invoke();
     }
 
     // The player fell: they lose some health, the screen slowly goes dark, they are moved back to the round's
@@ -600,6 +636,9 @@ public class BossRoundFight : MonoBehaviour // MonoBehaviour = a script Unity ca
     {
         if (state != FightState.Fighting) return false; // intro, between rounds or already defeated: ignore
 
+        BossLightRun lightRun = rounds[roundIndex].lightRun;
+        if (lightRun != null && !lightRun.BossCanBeHit) return false; // the boss is still hidden in the dark
+
         state = FightState.Knockback;
         StartCoroutine(HitSequence());
         return true;
@@ -617,26 +656,25 @@ public class BossRoundFight : MonoBehaviour // MonoBehaviour = a script Unity ca
 
         if (onBossHit != null) onBossHit.Invoke();
 
+        if (bossAnimator != null && !string.IsNullOrEmpty(hitTrigger)) bossAnimator.SetTrigger(hitTrigger); // it feels the hit
+
         if (lastRound)
         {
+            if (hitReactSeconds > 0f) yield return new WaitForSeconds(hitReactSeconds);
             Defeat();
             yield break;
         }
 
-        // The boss swings at the player (attack animation). Without an attack trigger it plays the hit animation.
-        string swing = throwTrigger;
-        if (string.IsNullOrEmpty(swing)) swing = hitTrigger;
-        if (bossAnimator != null && !string.IsNullOrEmpty(swing)) bossAnimator.SetTrigger(swing);
+        // The player is held still until the swing "connects", then the throw starts.
+        if (player != null) player.enabled = false;         // no input while the boss swings
+        if (playerBody != null) playerBody.enabled = false; // no falling while the boss swings
 
-        // Wind-up: the player is held still until the swing "connects", then the throw starts.
-        if (player != null && throwWindupSeconds > 0f)
-        {
-            player.enabled = false;                             // no input while the boss swings
-            if (playerBody != null) playerBody.enabled = false; // no falling while the boss swings
-            yield return new WaitForSeconds(throwWindupSeconds);
-            if (playerBody != null) playerBody.enabled = true;  // ThrowPlayer below switches them off again for the flight
-            player.enabled = true;
-        }
+        if (hitReactSeconds > 0f) yield return new WaitForSeconds(hitReactSeconds);
+        if (bossAnimator != null && !string.IsNullOrEmpty(throwTrigger)) bossAnimator.SetTrigger(throwTrigger); // now it swings back
+        if (throwWindupSeconds > 0f) yield return new WaitForSeconds(throwWindupSeconds);
+
+        if (playerBody != null) playerBody.enabled = true;  // ThrowPlayer below switches them off again for the flight
+        if (player != null) player.enabled = true;
 
         // The path sinks back into the ground (the next round raises a new one).
         for (int i = 0; i < platforms.Count; i++)
@@ -732,6 +770,7 @@ public class BossRoundFight : MonoBehaviour // MonoBehaviour = a script Unity ca
         state = FightState.Defeated;
         checkpointScene = ""; // a new visit to the boss level starts from the intro again
         checkpointRound = 0;
+        checkpointAtTop = false;
 
         ClearEnemies();
         for (int i = 0; i < spawnTriggers.Length; i++) // the boss is beaten: no more enemies from the zones
@@ -761,6 +800,7 @@ public class BossRoundFight : MonoBehaviour // MonoBehaviour = a script Unity ca
         {
             checkpointScene = "";
             checkpointRound = 0;
+            checkpointAtTop = false;
         }
     }
 

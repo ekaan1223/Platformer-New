@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: Dialogue_Level01_PeopleInNeed
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   lines:
-  - portrait: {fileID: 21300000, guid: 0ca7a54f1783256419c7cb3bee24b7ad, type: 3}
+  - portrait: {fileID: 21300000, guid: c6ba06507fb42914eae2d7d85e69148a, type: 3}
     border: {fileID: 0}
     speakerName: Ellis
     text: '"It seems as though everyone here is truly in need of help."'
     voiceLine: {fileID: 0}
     secondsOnScreen: 3
-  - portrait: {fileID: 21300000, guid: 0ca7a54f1783256419c7cb3bee24b7ad, type: 3}
+  - portrait: {fileID: 21300000, guid: c6ba06507fb42914eae2d7d85e69148a, type: 3}
     border: {fileID: 0}
     speakerName: Ellis
     text: '"Then why does no one help them?"'

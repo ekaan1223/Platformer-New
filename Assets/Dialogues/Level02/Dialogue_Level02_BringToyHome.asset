@@ -19,13 +19,13 @@ MonoBehaviour:
     text: '"I cannot wait to bring my new toy home!"'
     voiceLine: {fileID: 0}
     secondsOnScreen: 3
-  - portrait: {fileID: 21300000, guid: 0ca7a54f1783256419c7cb3bee24b7ad, type: 3}
+  - portrait: {fileID: 21300000, guid: c6ba06507fb42914eae2d7d85e69148a, type: 3}
     border: {fileID: 0}
     speakerName: Ellis
     text: '"Did Violet ever mention getting a new toy...? I am not certain."'
     voiceLine: {fileID: 0}
     secondsOnScreen: 3
-  - portrait: {fileID: 21300000, guid: f618e36549867d94396e0cffef4e4025, type: 3}
+  - portrait: {fileID: 21300000, guid: 0e8ecab24e387cb4cb22a83f2ac08c9f, type: 3}
     border: {fileID: 0}
     speakerName: Ellis
     text: '"If that be true, then what on earth am I remembering?"'

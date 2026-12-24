@@ -29,6 +29,7 @@ public class PauseMenu : MonoBehaviour // MonoBehaviour = a script Unity can put
     [Header("Screens (empty = a simple placeholder is built)")]
     public GameObject pausePanel;   // the pause menu UI. Hidden until the game is paused
     public GameObject optionsPanel; // the options UI. Opened from the pause menu
+    public SettingsMenu settingsPrefab; // the settings screen of the start screen (PF_UI_SettingsScreen), used when Options Panel is empty
 
     [Header("Look of the placeholder screens")]
     public TMP_FontAsset font; // the font of every text on the pause / options screens (empty = TextMeshPro's default font)
@@ -63,13 +64,20 @@ public class PauseMenu : MonoBehaviour // MonoBehaviour = a script Unity can put
         }
 
         if (pausePanel == null) pausePanel = BuildPlaceholderPauseScreen();     // no real menu yet: build the grey one
-        if (optionsPanel == null) optionsPanel = BuildPlaceholderOptionsScreen(); // no real options yet: build the grey one
+        if (optionsPanel == null) optionsPanel = BuildOptionsScreen();        // the settings screen of the start screen
 
         pausePanel.SetActive(false);   // hidden until the game is paused
         optionsPanel.SetActive(false); // hidden until Options is clicked
 
         MakeSureClicksWork(); // buttons need an EventSystem in the scene; add one if the level has none
     }
+
+    // Start runs once, before the first frame: remember that the player reached this level (for the Level Progression screen).
+    private void Start()
+    {
+        LevelProgressStore.MarkReached(SceneManager.GetActiveScene().name);
+    }
+
 
     // OnEnable runs when the script is switched on: start listening to the pause key.
     private void OnEnable()
@@ -196,6 +204,23 @@ public class PauseMenu : MonoBehaviour // MonoBehaviour = a script Unity can put
         return screen; // hand it back so Awake can put it in the Pause Panel slot
     }
 
+    // Makes a copy of the settings screen prefab, the same screen as on the start screen. Its Exit button comes back here.
+    private GameObject BuildOptionsScreen()
+    {
+        if (settingsPrefab == null) // the slot is empty: fall back to the simple screen with only the sound controls
+        {
+            Debug.LogWarning("Pause Menu: Settings Prefab is not assigned, so Options only shows the sound controls.", this);
+            return BuildPlaceholderOptionsScreen();
+        }
+
+        MakeCanvas(); // the canvas to put it on
+        SettingsMenu settings = Instantiate(settingsPrefab, placeholderCanvas, false); // a copy of the settings screen
+        settings.GetComponent<RectTransform>().anchoredPosition = Vector2.zero;        // in the middle of the screen
+        settings.onClosed.AddListener(CloseOptions);                                   // Exit goes back to the pause menu
+
+        return settings.gameObject; // hand it back so Awake can put it in the Options Panel slot
+    }
+
     // Builds the grey options screen: a title, the sound controls (slider and mute) and a Back button.
     private GameObject BuildPlaceholderOptionsScreen()
     {
@@ -213,22 +238,27 @@ public class PauseMenu : MonoBehaviour // MonoBehaviour = a script Unity can put
         return screen; // hand it back so Awake can put it in the Options Panel slot
     }
 
-    // Makes a full-screen dark panel on the placeholder canvas (the canvas is made the first time).
+    // Makes the canvas that all our screens are on. Does nothing if it is already there.
+    private void MakeCanvas()
+    {
+        if (placeholderCanvas != null) return; // already made
+
+        GameObject canvasObject = new GameObject("Placeholder Pause Canvas"); // a new empty object for the canvas
+        canvasObject.transform.SetParent(transform, false);                   // keep it under this object, tidy in the Hierarchy
+        Canvas canvas = canvasObject.AddComponent<Canvas>();                  // the canvas that draws the UI
+        canvas.renderMode = RenderMode.ScreenSpaceOverlay;                    // drawn on top of the game, on the screen
+        canvas.sortingOrder = 100;                                            // above every other UI (dialogue, HUD)
+        CanvasScaler scaler = canvasObject.AddComponent<CanvasScaler>();      // makes the UI the same size on every screen
+        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;      // scale with the screen...
+        scaler.referenceResolution = new Vector2(1920f, 1080f);               // ...as if it were 1920 x 1080
+        canvasObject.AddComponent<GraphicRaycaster>();                        // lets the mouse click things on this canvas
+        placeholderCanvas = canvasObject.transform;                           // remember it for the next screen
+    }
+
+    // Makes a full-screen dark panel on the placeholder canvas.
     private GameObject MakeScreen(string screenName)
     {
-        if (placeholderCanvas == null) // no canvas yet: make one
-        {
-            GameObject canvasObject = new GameObject("Placeholder Pause Canvas"); // a new empty object for the canvas
-            canvasObject.transform.SetParent(transform, false);                   // keep it under this object, tidy in the Hierarchy
-            Canvas canvas = canvasObject.AddComponent<Canvas>();                  // the canvas that draws the UI
-            canvas.renderMode = RenderMode.ScreenSpaceOverlay;                    // drawn on top of the game, on the screen
-            canvas.sortingOrder = 100;                                            // above every other UI (dialogue, HUD)
-            CanvasScaler scaler = canvasObject.AddComponent<CanvasScaler>();      // makes the UI the same size on every screen
-            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;      // scale with the screen...
-            scaler.referenceResolution = new Vector2(1920f, 1080f);               // ...as if it were 1920 x 1080
-            canvasObject.AddComponent<GraphicRaycaster>();                        // lets the mouse click things on this canvas
-            placeholderCanvas = canvasObject.transform;                           // remember it for the next screen
-        }
+        MakeCanvas(); // the canvas to put it on
 
         GameObject screen = new GameObject(screenName);       // a new object for this screen
         screen.transform.SetParent(placeholderCanvas, false); // put it on the canvas

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Dialogue_Level02_WasVioletMyFriend
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   lines:
-  - portrait: {fileID: 21300000, guid: 6cf0c7431e7636944aaed42067e872a6, type: 3}
+  - portrait: {fileID: 21300000, guid: 0b9dae3f112984f44bc43bd5cb0e0662, type: 3}
     speakerName: Ellis
     text: '"Am i wrong? Wasn''t Violet my friend? Why am i feeling like this?"'
     voiceLine: {fileID: 0}

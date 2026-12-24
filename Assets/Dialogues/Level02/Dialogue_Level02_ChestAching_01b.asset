@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Dialogue_Level02_ChestAching_01b
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   lines:
-  - portrait: {fileID: 21300000, guid: 0ca7a54f1783256419c7cb3bee24b7ad, type: 3}
+  - portrait: {fileID: 21300000, guid: c6ba06507fb42914eae2d7d85e69148a, type: 3}
     speakerName: Ellis
     text: '"My chest is aching, even though i don''T have a heart to feel..why?"'
     voiceLine: {fileID: 0}

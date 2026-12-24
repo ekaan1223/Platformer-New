@@ -13,14 +13,14 @@ MonoBehaviour:
   m_Name: Dialogue_Level01_StrangePeople
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   lines:
-  - portrait: {fileID: 21300000, guid: 6cf0c7431e7636944aaed42067e872a6, type: 3}
+  - portrait: {fileID: 21300000, guid: 0b9dae3f112984f44bc43bd5cb0e0662, type: 3}
     border: {fileID: 0}
     speakerName: Ellis
     text: "\"Everyone here is acting strangely. No one answered me\u2014one of them
       even said I had been carved!\""
     voiceLine: {fileID: 0}
     secondsOnScreen: 5
-  - portrait: {fileID: 21300000, guid: 6cf0c7431e7636944aaed42067e872a6, type: 3}
+  - portrait: {fileID: 21300000, guid: 0b9dae3f112984f44bc43bd5cb0e0662, type: 3}
     border: {fileID: 0}
     speakerName: Ellis
     text: '"What is wrong with all of you?"'

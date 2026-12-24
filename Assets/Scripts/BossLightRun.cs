@@ -1,6 +1,7 @@
 using System.Collections;          // gives us IEnumerator, for coroutines (code that runs over several frames)
 using System.Collections.Generic;  // gives us List
 using UnityEngine;                 // gives us access to Unity classes (MonoBehaviour, Light, Transform, etc.)
+using UnityEngine.Events;          // gives us UnityEvent (the event lists you can fill in the Inspector)
 
 // BOSS LIGHT RUN
 // A dark platform run for one round of the boss fight (Round 3). BossRoundFight starts and stops it.
@@ -14,6 +15,11 @@ using UnityEngine;                 // gives us access to Unity classes (MonoBeha
 //   4. ARENA  : (optional) a grid of tiles at the end. The path falls and enemies come out of the ground.
 //               The light narrows here too, and dark tiles fall. The tiles inside the last small circle never fall.
 //               The next section rises only when all the enemies are dead.
+//
+// CLIMB : a section with "Climb" on is different. Only a few platforms ahead of the player are up. The darkness comes
+//         after the player and drops the platforms one by one, from the bottom. The red light moves along.
+// THE END: with "Reveal Boss At End" the darkness lifts when the player reaches the last arena, the boss spots go on
+//         one by one, the boss roars, and only then it can be hit.
 //
 // Falling: before an arena the player restarts the stretch. After reaching an arena they come back on its last tiles.
 //
@@ -66,6 +72,22 @@ public class BossLightRun : MonoBehaviour // MonoBehaviour = a script Unity can 
         [Tooltip("Seconds a platform needs to come up.")]
         [Min(0.05f)] public float riseSeconds = 0.5f;
 
+        [Header("Climb (optional)")]
+        [Tooltip("ON = a climb: the platforms rise just ahead of the player and the darkness drops them from behind. " +
+                 "Hold Seconds = how long the darkness waits. Start Margin = how far the light reaches past the platforms. " +
+                 "Wrong platforms rise and fall together with the path platforms at their height.")]
+        public bool climb = false;
+        [Tooltip("How many platforms ahead of the player are up.")]
+        [Min(1)] public int climbAhead = 3;
+        [Tooltip("Seconds between one platform falling into the dark and the next one. Smaller = harder.")]
+        [Min(0.1f)] public float chaseSeconds = 1.6f;
+        [Tooltip("The darkness is never more than this many platforms behind the player.")]
+        [Min(1)] public int chaseMaxBehind = 3;
+
+        [Header("Checkpoint (optional, only without an arena)")]
+        [Tooltip("ON = after this section the player comes back on its last platform when they fall.")]
+        public bool checkpointAtEnd = false;
+
         [Header("Arena at the end (optional)")]
         [Tooltip("The tiles of the fight. Empty = no fight: the next section comes when the player reaches the last path platform. " +
                  "To fill it, select all the tiles and drop them on the words 'Arena Tiles'.")]
@@ -83,7 +105,8 @@ public class BossLightRun : MonoBehaviour // MonoBehaviour = a script Unity can 
         [Min(0.1f)] public float arenaShrinkSeconds = 40f;
         [Tooltip("Enemy prefabs (EnemyAI + Damageable). One is picked at random for each spawn point.")]
         public GameObject[] enemyPrefabs;
-        [Tooltip("Where the enemies come out, on top of the tiles. One enemy for each point.")]
+        [Tooltip("Where the enemies come out, on top of the tiles. One enemy for each point. " +
+                 "In the last section with Reveal Boss At End on, they come out when the boss roars.")]
         public Transform[] enemySpawnPoints;
     }
 
@@ -172,13 +195,27 @@ public class BossLightRun : MonoBehaviour // MonoBehaviour = a script Unity can 
     [Tooltip("Seconds between the last enemy's death and the next section rising.")]
     [SerializeField, Min(0f)] private float pauseAfterFightSeconds = 0.8f;
 
-    [Header("Boss roar at the start")]
+    [Header("The end: the boss in the light (optional)")]
+    [Tooltip("ON = the boss can only be hit after the player reached the last arena and the boss was revealed there.")]
+    [SerializeField] private bool revealBossAtEnd = false;
+    [Tooltip("The spotlights on the boss. They stay off until the reveal and then go on one by one.")]
+    [SerializeField] private Light[] bossSpots;
+    [Tooltip("Seconds between one boss spot and the next.")]
+    [SerializeField, Min(0f)] private float secondsBetweenSpots = 0.5f;
     [Tooltip("The boss's Animator. Empty = no roar.")]
     [SerializeField] private Animator bossAnimator;
     [Tooltip("The Animator trigger of the roar. Empty = no roar.")]
     [SerializeField] private string roarTrigger = "Roar";
-    [Tooltip("Seconds before the roar (the boss needs about 1.8 seconds to come up at its new place).")]
-    [SerializeField, Min(0f)] private float roarDelaySeconds = 1.8f;
+    [Tooltip("Seconds the roar takes. The boss can be hit after it.")]
+    [SerializeField, Min(0f)] private float revealRoarSeconds = 2.6f;
+
+    [Header("Events (hook sounds / effects here)")]
+    [Tooltip("Fires when the player steps on a wrong platform.")]
+    [SerializeField] private UnityEvent onWrongPlatform;
+    [Tooltip("Fires every time a boss spot goes on.")]
+    [SerializeField] private UnityEvent onBossSpotOn;
+    [Tooltip("Fires when the boss roars at the reveal.")]
+    [SerializeField] private UnityEvent onRevealRoar;
 
     private const float FeetTolerance = 0.3f; // the feet may be this far above / below a platform's top and still count as standing on it
 
@@ -186,6 +223,8 @@ public class BossLightRun : MonoBehaviour // MonoBehaviour = a script Unity can 
     private bool usable;                 // true if Setup found everything the run needs
     private bool running;                // true while the run is being played
     private bool fighting;               // true while the player fights on an arena
+    private bool revealing;              // true from the moment the last arena was reached: nothing falls or restarts any more
+    private bool revealed;               // true once the reveal is over: now the boss can be hit
     private int restartSection;          // the section to start again from after a fall
     private List<PlatformSpot> leftBehind = new List<PlatformSpot>(); // what the player still stands on from the section before: it falls when they have moved on
     private List<PlatformSpot> safeTiles = new List<PlatformSpot>();  // the arena tiles that survived the last fight: they come back after a fall
@@ -206,6 +245,7 @@ public class BossLightRun : MonoBehaviour // MonoBehaviour = a script Unity can 
     private Color normalEquator;
     private Color normalGround;
     private float normalReflection;      // the strength of the reflections before the run
+    private Color normalFog;             // the colour of the fog before the run
 
     private List<GameObject> enemies = new List<GameObject>();         // the enemies on the arena
     private List<Damageable> enemyHealth = new List<Damageable>();     // their health (same order)
@@ -215,6 +255,18 @@ public class BossLightRun : MonoBehaviour // MonoBehaviour = a script Unity can 
     public bool HasRespawnPoint
     {
         get { return running && hasRespawnPoint; }
+    }
+
+    // False while the run still hides the boss in the dark. BossRoundFight asks before it counts a hit.
+    public bool BossCanBeHit
+    {
+        get { return !running || !revealBossAtEnd || revealed; }
+    }
+
+    // True once the player reached the last arena, where the boss is. BossRoundFight remembers it for a retry after dying.
+    public bool AtTheTop
+    {
+        get { return running && revealing; }
     }
 
     // Where the player comes back after a fall (only if HasRespawnPoint).
@@ -235,7 +287,8 @@ public class BossLightRun : MonoBehaviour // MonoBehaviour = a script Unity can 
         if (count == 0) Problem("add at least one Section.");
         if (sectionLight == null) Problem("Section Light is empty.");
         if (guideLight == null) Debug.LogWarning(name + ": Guide Light is empty, so the forks show no correct way.", this);
-        if (bossAnimator == null) Debug.LogWarning(name + ": Boss Animator is empty, so the boss does not roar.", this);
+        if (bossAnimator == null) Debug.LogWarning(name + ": Boss Animator is empty, so the boss does not roar at the reveal.", this);
+        if (revealBossAtEnd && (bossSpots == null || bossSpots.Length == 0)) Debug.LogWarning(name + ": Boss Spots is empty, so no light goes on at the reveal.", this);
 
         sectionSpots = new SectionSpots[count];
         for (int i = 0; i < count; i++)
@@ -250,7 +303,7 @@ public class BossLightRun : MonoBehaviour // MonoBehaviour = a script Unity can 
             if (spots.path.Count == 0) Problem(section.label + " has no Path Platforms.");
             if (section.lightStart == null || section.lightEnd == null) Problem(section.label + " needs a Light Start and a Light End.");
             CheckArena(section, spots.arena);
-            if (spots.arena.Count > 0 && (section.enemyPrefabs == null || section.enemyPrefabs.Length == 0 ||
+            if (spots.arena.Count > 0 && !section.climb && (section.enemyPrefabs == null || section.enemyPrefabs.Length == 0 ||
                 section.enemySpawnPoints == null || section.enemySpawnPoints.Length == 0))
             {
                 Debug.LogWarning(name + ": the arena of " + section.label + " has no enemies or spawn points, so there is no fight.", this);
@@ -270,12 +323,15 @@ public class BossLightRun : MonoBehaviour // MonoBehaviour = a script Unity can 
         normalEquator = RenderSettings.ambientEquatorColor;
         normalGround = RenderSettings.ambientGroundColor;
         normalReflection = RenderSettings.reflectionIntensity;
+        normalFog = RenderSettings.fogColor;
 
         SwitchRunLightsOff();
+        SwitchBossSpotsOff();
     }
 
     // Starts the run from the first section.
-    public void Begin(PlayerController scenePlayer, CharacterController scenePlayerBody)
+    // atTop = the player died in the last fight: skip the way up and start on the last arena.
+    public void Begin(PlayerController scenePlayer, CharacterController scenePlayerBody, bool atTop)
     {
         if (!usable || scenePlayer == null || scenePlayerBody == null)
         {
@@ -289,14 +345,38 @@ public class BossLightRun : MonoBehaviour // MonoBehaviour = a script Unity can 
         playerBody = scenePlayerBody;
         running = true;
         fighting = false;
+        revealing = false;
+        revealed = false;
         hasRespawnPoint = false;
         restartSection = 0;
+        SwitchBossSpotsOff();
         leftBehind.Clear();
         safeTiles.Clear();
 
+        if (atTop && revealBossAtEnd && sectionSpots[sections.Length - 1].arena.Count > 0)
+        {
+            StartAtTop();
+            return;
+        }
+
         StartCoroutine(FadeDarkness(1f));
-        StartCoroutine(Roar());
         StartCoroutine(PlaySections(0, true));
+    }
+
+    // Puts the last arena in place at once and plays the reveal of the boss again.
+    // BossRoundFight moves the player to the respawn position right after this.
+    private void StartAtTop()
+    {
+        int last = sections.Length - 1;
+        List<PlatformSpot> tiles = sectionSpots[last].arena;
+        for (int i = 0; i < tiles.Count; i++) tiles[i].platform.PlaceNow(tiles[i].position, tiles[i].rotation);
+        Physics.SyncTransforms(); // the floor is solid right now, not only at the next physics step
+
+        hasRespawnPoint = true;
+        respawnPosition = GetArenaLightEnd(sections[last]).position + Vector3.up * 0.05f;
+        restartSection = sections.Length;
+        SetDarkness(1f);
+        StartCoroutine(RevealBoss());
     }
 
     // Stops the run: no more light, no enemies, and the scene gets bright again.
@@ -323,7 +403,7 @@ public class BossLightRun : MonoBehaviour // MonoBehaviour = a script Unity can 
     // During an arena fight nothing changes: the enemies stay.
     public void RestartAfterFall()
     {
-        if (!running || fighting) return;
+        if (!running || fighting || revealing) return; // at the top nothing falls any more, so nothing has to start again
 
         StopAllCoroutines();
         lightMove = null;
@@ -359,10 +439,16 @@ public class BossLightRun : MonoBehaviour // MonoBehaviour = a script Unity can 
             float moveSeconds = lightMoveSeconds;
             if (jumpLight) moveSeconds = 0f;
             jumpLight = false; // only for the first one
-            StartLightMove(GetLightCentre(section, 0f), GetLightRadius(section, 0f), moveSeconds);
-
-            yield return StartCoroutine(RaiseSection(section, spots));
-            yield return StartCoroutine(PlayStretch(section, spots, isLast)); // until the player is at the end
+            if (section.climb)
+            {
+                yield return StartCoroutine(PlayClimb(section, spots, moveSeconds)); // until the player is at the top
+            }
+            else
+            {
+                StartLightMove(GetLightCentre(section, 0f), GetLightRadius(section, 0f), moveSeconds);
+                yield return StartCoroutine(RaiseSection(section, spots));
+                yield return StartCoroutine(PlayStretch(section, spots, isLast)); // until the player is at the end
+            }
 
             if (spots.arena.Count == 0) // no fight: go on with the next section
             {
@@ -370,6 +456,14 @@ public class BossLightRun : MonoBehaviour // MonoBehaviour = a script Unity can 
                 DropPlatforms(spots, last);
                 leftBehind.Clear();
                 leftBehind.Add(last); // the player stands on it: it falls when they reach the next section
+                if (section.checkpointAtEnd) // from here a fall never repeats this section
+                {
+                    hasRespawnPoint = true;
+                    respawnPosition = last.position + Vector3.up * 0.05f;
+                    restartSection = i + 1;
+                    safeTiles.Clear();
+                    safeTiles.Add(last); // it is put back after a fall
+                }
                 continue;
             }
 
@@ -381,7 +475,8 @@ public class BossLightRun : MonoBehaviour // MonoBehaviour = a script Unity can 
             if (guideLight != null) guideLight.enabled = false;
             DropPlatforms(spots, null);
             StartLightMove(section.lightEnd.position, section.endRadius, lightMoveSeconds);
-            yield return StartCoroutine(FightOnArena(section, spots.arena));
+            if (isLast && revealBossAtEnd) yield return new WaitForSeconds(pauseAfterFightSeconds); // these enemies wait for the boss's roar (see RevealBoss)
+            else yield return StartCoroutine(FightOnArena(section, spots.arena));
 
             // The tiles that are left are the floor for the next section.
             safeTiles.Clear();
@@ -393,6 +488,57 @@ public class BossLightRun : MonoBehaviour // MonoBehaviour = a script Unity can 
                 leftBehind.Add(spots.arena[t]);
             }
             fighting = false;
+        }
+
+        if (revealBossAtEnd) yield return StartCoroutine(RevealBoss());
+    }
+
+    // The end of the run: the boss spots go on one by one, the darkness lifts and the boss roars.
+    // If the last section has enemies, they come out with the roar. When all of them are dead, the spots go on
+    // one by one again and the boss roars a second time. Then the boss can be hit.
+    private IEnumerator RevealBoss()
+    {
+        revealing = true;
+        if (lightMove != null) StopCoroutine(lightMove); // the red light has nothing to do any more
+        lightMove = null;
+        SwitchRunLightsOff();
+
+        yield return StartCoroutine(SwitchBossSpotsOn());
+        StartCoroutine(FadeDarkness(0f));
+        Roar();
+
+        int last = sections.Length - 1;
+        LightSection section = sections[last];
+        if (section.enemySpawnPoints != null && section.enemySpawnPoints.Length > 0 && sectionSpots[last].arena.Count > 0)
+        {
+            yield return StartCoroutine(FightOnArena(section, sectionSpots[last].arena)); // the last fight, until all are dead
+            SwitchBossSpotsOff();
+            yield return StartCoroutine(SwitchBossSpotsOn()); // the sign that the boss is open now
+            Roar();
+        }
+
+        if (revealRoarSeconds > 0f) yield return new WaitForSeconds(revealRoarSeconds);
+        revealed = true;
+    }
+
+    // The boss roars (animation and event).
+    private void Roar()
+    {
+        if (bossAnimator != null && !string.IsNullOrEmpty(roarTrigger)) bossAnimator.SetTrigger(roarTrigger);
+        if (onRevealRoar != null) onRevealRoar.Invoke();
+    }
+
+    // Switches the boss spots on, one after another.
+    private IEnumerator SwitchBossSpotsOn()
+    {
+        int count = 0;
+        if (bossSpots != null) count = bossSpots.Length;
+        for (int i = 0; i < count; i++)
+        {
+            if (bossSpots[i] == null) continue;
+            bossSpots[i].enabled = true;
+            if (onBossSpotOn != null) onBossSpotOn.Invoke();
+            if (secondsBetweenSpots > 0f) yield return new WaitForSeconds(secondsBetweenSpots);
         }
     }
 
@@ -459,21 +605,9 @@ public class BossLightRun : MonoBehaviour // MonoBehaviour = a script Unity can 
             {
                 if (i > reached && IsPlayerOn(spots.path[i].platform)) reached = i;
             }
-            bool onWrong = false;
-            for (int i = 0; i < spots.wrong.Count; i++)
-            {
-                if (!IsPlayerOn(spots.wrong[i].platform)) continue;
-                onWrong = true;
-                if (wrongShakeSeconds > 0f) spots.wrong[i].platform.ShakeAndDrop(wrongShakeSeconds, shakeMeters, dropDepth, wrongDropSeconds);
-                else spots.wrong[i].platform.DropNow(dropDepth, wrongDropSeconds); // the wrong way: it falls at once
-            }
+            bool onWrong = DropWrongPlatformUnderPlayer(spots);
             if (reached >= 0 || onWrong) started = true;
-
-            if (started && leftBehind.Count > 0) // the player has moved on from the section before
-            {
-                for (int i = 0; i < leftBehind.Count; i++) Drop(leftBehind[i].platform, darkShakeSeconds);
-                leftBehind.Clear();
-            }
+            if (started) DropLeftBehind(); // the player has moved on from the section before
 
             // Are we there?
             if (spots.arena.Count > 0)
@@ -502,6 +636,145 @@ public class BossLightRun : MonoBehaviour // MonoBehaviour = a script Unity can 
             UpdateGuideLight(section, spots, reached + 1);
             yield return null; // wait one frame
         }
+    }
+
+    // The climb: raises the platforms just ahead of the player, and lets the darkness come after them from below.
+    // Ends when the player stands on the arena at the top.
+    private IEnumerator PlayClimb(LightSection section, SectionSpots spots, float moveSeconds)
+    {
+        int count = spots.path.Count;
+        int reached = -1;                      // the farthest path platform the player stood on (-1 = none)
+        int raised = 0;                        // how many path platforms were raised so far
+        int dark = 0;                          // the next path platform that falls into the dark
+        bool started = false;                  // true once the player stood on a platform of the climb
+        bool arenaRaised = false;              // true once the arena at the top is on its way
+        float chaseTimer = section.holdSeconds + section.chaseSeconds; // seconds until the next platform falls
+        float raiseTimer = 0f;                 // seconds until the next platform may rise
+
+        // The light goes to the first platforms.
+        int firstVisible = Mathf.Min(section.climbAhead, count) - 1;
+        StartLightMove(GetClimbCentre(spots, 0, firstVisible), GetClimbRadius(section, spots, 0, firstVisible), moveSeconds);
+
+        while (true)
+        {
+            // Where is the player?
+            for (int i = 0; i < raised; i++)
+            {
+                if (i > reached && IsPlayerOn(spots.path[i].platform)) reached = i;
+            }
+            bool onWrong = DropWrongPlatformUnderPlayer(spots);
+            if (reached >= 0 || onWrong) started = true;
+            if (started) DropLeftBehind();
+
+            for (int i = 0; i < spots.arena.Count; i++)
+            {
+                if (IsPlayerOn(spots.arena[i].platform)) yield break; // at the top
+            }
+
+            // Raise the platforms ahead of the player, one shortly after another.
+            raiseTimer -= Time.deltaTime;
+            if (raised < count && raised <= reached + section.climbAhead && raiseTimer <= 0f)
+            {
+                RaisePlatform(section, spots.path[raised]);
+                RaiseWrongUpTo(section, spots, raised);
+                raised++;
+                raiseTimer = section.secondsBetweenPlatforms;
+            }
+            if (raised == count && !arenaRaised)
+            {
+                arenaRaised = true;
+                StartCoroutine(RaiseArena(section, spots.arena));
+            }
+
+            // The darkness: one platform after another, never one ahead of the player.
+            if (started) chaseTimer -= Time.deltaTime;
+            bool tooFarBehind = reached - dark > section.chaseMaxBehind;
+            if (dark <= reached && (chaseTimer <= 0f || tooFarBehind))
+            {
+                Drop(spots.path[dark].platform, darkShakeSeconds);
+                DropWrongUpTo(spots, dark);
+                dark++;
+                chaseTimer = section.chaseSeconds;
+            }
+
+            // The light glides along with the platforms that are still up.
+            if (lightMove == null && raised > 0)
+            {
+                int first = Mathf.Min(dark, raised - 1);
+                Vector3 centre = GetClimbCentre(spots, first, raised - 1);
+                float radius = GetClimbRadius(section, spots, first, raised - 1);
+                float part = 1f - Mathf.Exp(-3f * Time.deltaTime); // a soft follow that is the same at every frame rate
+                SetLight(Vector3.Lerp(lightCentre, centre, part), Mathf.Lerp(lightRadius, radius, part));
+            }
+
+            UpdateGuideLight(section, spots, reached + 1);
+            yield return null; // wait one frame
+        }
+    }
+
+    // Raises the wrong platforms that belong to path platform 'index': the ones not higher than it that were not raised yet.
+    private void RaiseWrongUpTo(LightSection section, SectionSpots spots, int index)
+    {
+        float below = float.MinValue; // the height of the path platform before it
+        if (index > 0) below = spots.path[index - 1].position.y;
+        for (int i = 0; i < spots.wrong.Count; i++)
+        {
+            float height = spots.wrong[i].position.y;
+            if (height > below + 0.01f && height <= spots.path[index].position.y + 0.01f) RaisePlatform(section, spots.wrong[i]);
+        }
+    }
+
+    // Drops the wrong platforms that are not higher than path platform 'index'.
+    private void DropWrongUpTo(SectionSpots spots, int index)
+    {
+        for (int i = 0; i < spots.wrong.Count; i++)
+        {
+            if (spots.wrong[i].position.y <= spots.path[index].position.y + 0.01f) Drop(spots.wrong[i].platform, darkShakeSeconds);
+        }
+    }
+
+    // The middle of the path platforms from number 'first' to number 'last'.
+    private Vector3 GetClimbCentre(SectionSpots spots, int first, int last)
+    {
+        Vector3 sum = Vector3.zero;
+        for (int i = first; i <= last; i++) sum += spots.path[i].position;
+        return sum / (last - first + 1);
+    }
+
+    // How wide the light must be to cover those platforms.
+    private float GetClimbRadius(LightSection section, SectionSpots spots, int first, int last)
+    {
+        Vector3 centre = GetClimbCentre(spots, first, last);
+        float farthest = 0f;
+        for (int i = first; i <= last; i++)
+        {
+            Vector3 offset = spots.path[i].position - centre;
+            offset.y = 0f;
+            farthest = Mathf.Max(farthest, offset.magnitude);
+        }
+        return farthest + section.startMargin;
+    }
+
+    // The player stands on a wrong platform: it falls. Returns true if there was one.
+    private bool DropWrongPlatformUnderPlayer(SectionSpots spots)
+    {
+        bool onWrong = false;
+        for (int i = 0; i < spots.wrong.Count; i++)
+        {
+            if (!IsPlayerOn(spots.wrong[i].platform)) continue;
+            onWrong = true;
+            if (wrongShakeSeconds > 0f) spots.wrong[i].platform.ShakeAndDrop(wrongShakeSeconds, shakeMeters, dropDepth, wrongDropSeconds);
+            else spots.wrong[i].platform.DropNow(dropDepth, wrongDropSeconds); // the wrong way: it falls at once
+            if (onWrongPlatform != null) onWrongPlatform.Invoke();
+        }
+        return onWrong;
+    }
+
+    // Drops what the player stood on at the end of the section before.
+    private void DropLeftBehind()
+    {
+        for (int i = 0; i < leftBehind.Count; i++) Drop(leftBehind[i].platform, darkShakeSeconds);
+        leftBehind.Clear();
     }
 
     // True while the player stands on this platform.
@@ -657,6 +930,15 @@ public class BossLightRun : MonoBehaviour // MonoBehaviour = a script Unity can 
         if (guideLight != null) guideLight.enabled = false;
     }
 
+    private void SwitchBossSpotsOff()
+    {
+        if (bossSpots == null) return;
+        for (int i = 0; i < bossSpots.Length; i++)
+        {
+            if (bossSpots[i] != null) bossSpots[i].enabled = false;
+        }
+    }
+
     // ---- Darkness -------------------------------------------------------------------
 
     // Slowly makes the scene dark (1) or normal (0).
@@ -687,15 +969,8 @@ public class BossLightRun : MonoBehaviour // MonoBehaviour = a script Unity can 
         RenderSettings.ambientSkyColor = normalSky * ambient;
         RenderSettings.ambientEquatorColor = normalEquator * ambient;
         RenderSettings.ambientGroundColor = normalGround * ambient;
+        RenderSettings.fogColor = normalFog * ambient;
         RenderSettings.reflectionIntensity = normalReflection * Mathf.Lerp(1f, reflectionBrightness, value);
-    }
-
-    // The boss roars once, when it has come up at its new place.
-    private IEnumerator Roar()
-    {
-        if (bossAnimator == null || string.IsNullOrEmpty(roarTrigger)) yield break;
-        yield return new WaitForSeconds(roarDelaySeconds);
-        bossAnimator.SetTrigger(roarTrigger);
     }
 
     // ---- The arena fight --------------------------------------------------------------

@@ -183,6 +183,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: MafiaWife_04
       objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: df29981b46ef9e342aa9b8010a4f94c3, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 23fdfb838e45e3d428d746fc1b453740, type: 2}
+    - target: {fileID: 5866666021909216657, guid: df29981b46ef9e342aa9b8010a4f94c3, type: 3}
+      propertyPath: m_ApplyRootMotion
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -190,6 +198,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: df29981b46ef9e342aa9b8010a4f94c3, type: 3}
       insertIndex: -1
       addedObject: {fileID: 176641}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: df29981b46ef9e342aa9b8010a4f94c3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 176644}
   m_SourcePrefab: {fileID: 100100000, guid: df29981b46ef9e342aa9b8010a4f94c3, type: 3}
 --- !u!1 &176640 stripped
 GameObject:
@@ -217,11 +228,31 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.8126893, y: 1.670697, z: 0.3332896}
   m_Center: {x: -0.015340594, y: 0.8197429, z: 0.034767903}
+--- !u!95 &176642 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: df29981b46ef9e342aa9b8010a4f94c3, type: 3}
+  m_PrefabInstance: {fileID: 176639}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &176643 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: df29981b46ef9e342aa9b8010a4f94c3, type: 3}
   m_PrefabInstance: {fileID: 176639}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &176644
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 176640}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30d55ddde698a794098eb2efc432339c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPCAnimation
+  animator: {fileID: 176642}
+  startPoint: 0.18
+  speed: 0.5
 --- !u!1001 &420552
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -603,6 +634,8 @@ GameObject:
   - component: {fileID: 44070537}
   - component: {fileID: 44070541}
   - component: {fileID: 44070540}
+  - component: {fileID: 1690000001}
+  - component: {fileID: 1690000002}
   m_Layer: 0
   m_Name: MainCamera
   m_TagString: MainCamera
@@ -610,6 +643,46 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!169 &1690000001
+AudioLowPassFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 44070536}
+  m_Enabled: 0
+  serializedVersion: 3
+  lowpassLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  m_LowpassResonanceQ: 1
+--- !u!114 &1690000002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 44070536}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f84198494e74bba9fa6c1503d720f80, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueMuffle
+  filter: {fileID: 1690000001}
+  muffledFrequency: 1200
+  fadeSeconds: 0.4
 --- !u!81 &44070537
 AudioListener:
   m_ObjectHideFlags: 0
@@ -2151,6 +2224,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: MafiaBoss_03
       objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: fcd65b8f7d2d138408214e94d63c2d91, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 23fdfb838e45e3d428d746fc1b453740, type: 2}
+    - target: {fileID: 5866666021909216657, guid: fcd65b8f7d2d138408214e94d63c2d91, type: 3}
+      propertyPath: m_ApplyRootMotion
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2158,6 +2239,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: fcd65b8f7d2d138408214e94d63c2d91, type: 3}
       insertIndex: -1
       addedObject: {fileID: 157090051}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: fcd65b8f7d2d138408214e94d63c2d91, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 157090054}
   m_SourcePrefab: {fileID: 100100000, guid: fcd65b8f7d2d138408214e94d63c2d91, type: 3}
 --- !u!1 &157090050 stripped
 GameObject:
@@ -2185,11 +2269,31 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.0520439, y: 1.8080604, z: 0.49377793}
   m_Center: {x: 0.0020701727, y: 0.90399754, z: -0.034387838}
+--- !u!95 &157090052 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: fcd65b8f7d2d138408214e94d63c2d91, type: 3}
+  m_PrefabInstance: {fileID: 157090049}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &157090053 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: fcd65b8f7d2d138408214e94d63c2d91, type: 3}
   m_PrefabInstance: {fileID: 157090049}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &157090054
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 157090050}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30d55ddde698a794098eb2efc432339c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPCAnimation
+  animator: {fileID: 157090052}
+  startPoint: 0.74
+  speed: 0.5
 --- !u!1001 &160448972
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2488,6 +2592,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: MafiaHitman_03
       objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: 7bdcd815b7f771a4e8ae3b27ab6c3191, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 23fdfb838e45e3d428d746fc1b453740, type: 2}
+    - target: {fileID: 5866666021909216657, guid: 7bdcd815b7f771a4e8ae3b27ab6c3191, type: 3}
+      propertyPath: m_ApplyRootMotion
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2495,6 +2607,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7bdcd815b7f771a4e8ae3b27ab6c3191, type: 3}
       insertIndex: -1
       addedObject: {fileID: 166465392}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7bdcd815b7f771a4e8ae3b27ab6c3191, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 166465395}
   m_SourcePrefab: {fileID: 100100000, guid: 7bdcd815b7f771a4e8ae3b27ab6c3191, type: 3}
 --- !u!1 &166465391 stripped
 GameObject:
@@ -2522,11 +2637,31 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1.8559858, z: 0.2389182}
   m_Center: {x: 1.0813783e-10, y: 0.88197756, z: -0.049013034}
+--- !u!95 &166465393 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 7bdcd815b7f771a4e8ae3b27ab6c3191, type: 3}
+  m_PrefabInstance: {fileID: 166465390}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &166465394 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 7bdcd815b7f771a4e8ae3b27ab6c3191, type: 3}
   m_PrefabInstance: {fileID: 166465390}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &166465395
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 166465391}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30d55ddde698a794098eb2efc432339c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPCAnimation
+  animator: {fileID: 166465393}
+  startPoint: 0.85
+  speed: 0.45000002
 --- !u!1 &193983503
 GameObject:
   m_ObjectHideFlags: 0
@@ -2943,6 +3078,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: MafiaHitman_02
       objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: 7bdcd815b7f771a4e8ae3b27ab6c3191, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 23fdfb838e45e3d428d746fc1b453740, type: 2}
+    - target: {fileID: 5866666021909216657, guid: 7bdcd815b7f771a4e8ae3b27ab6c3191, type: 3}
+      propertyPath: m_ApplyRootMotion
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2950,7 +3093,15 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7bdcd815b7f771a4e8ae3b27ab6c3191, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1109034792}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7bdcd815b7f771a4e8ae3b27ab6c3191, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1109034795}
   m_SourcePrefab: {fileID: 100100000, guid: 7bdcd815b7f771a4e8ae3b27ab6c3191, type: 3}
+--- !u!95 &223745247 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 7bdcd815b7f771a4e8ae3b27ab6c3191, type: 3}
+  m_PrefabInstance: {fileID: 223745246}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &225511004
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3415,6 +3566,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: MafiaWife_02
       objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: df29981b46ef9e342aa9b8010a4f94c3, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 23fdfb838e45e3d428d746fc1b453740, type: 2}
+    - target: {fileID: 5866666021909216657, guid: df29981b46ef9e342aa9b8010a4f94c3, type: 3}
+      propertyPath: m_ApplyRootMotion
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3422,7 +3581,15 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: df29981b46ef9e342aa9b8010a4f94c3, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1680681053}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: df29981b46ef9e342aa9b8010a4f94c3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1680681056}
   m_SourcePrefab: {fileID: 100100000, guid: df29981b46ef9e342aa9b8010a4f94c3, type: 3}
+--- !u!95 &266889841 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: df29981b46ef9e342aa9b8010a4f94c3, type: 3}
+  m_PrefabInstance: {fileID: 266889840}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &280267946
 GameObject:
   m_ObjectHideFlags: 0
@@ -3706,6 +3873,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: MafiaWife_03
       objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: df29981b46ef9e342aa9b8010a4f94c3, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 23fdfb838e45e3d428d746fc1b453740, type: 2}
+    - target: {fileID: 5866666021909216657, guid: df29981b46ef9e342aa9b8010a4f94c3, type: 3}
+      propertyPath: m_ApplyRootMotion
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3713,6 +3888,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: df29981b46ef9e342aa9b8010a4f94c3, type: 3}
       insertIndex: -1
       addedObject: {fileID: 354476170}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: df29981b46ef9e342aa9b8010a4f94c3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 354476173}
   m_SourcePrefab: {fileID: 100100000, guid: df29981b46ef9e342aa9b8010a4f94c3, type: 3}
 --- !u!1 &354476169 stripped
 GameObject:
@@ -3740,11 +3918,31 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.8126893, y: 1.670697, z: 0.3332896}
   m_Center: {x: -0.015340594, y: 0.8197429, z: 0.034767903}
+--- !u!95 &354476171 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: df29981b46ef9e342aa9b8010a4f94c3, type: 3}
+  m_PrefabInstance: {fileID: 354476168}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &354476172 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: df29981b46ef9e342aa9b8010a4f94c3, type: 3}
   m_PrefabInstance: {fileID: 354476168}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &354476173
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 354476169}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30d55ddde698a794098eb2efc432339c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPCAnimation
+  animator: {fileID: 354476171}
+  startPoint: 0.81
+  speed: 0.45000002
 --- !u!1001 &360376089
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5138,6 +5336,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: MafiaBoss_02
       objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: fcd65b8f7d2d138408214e94d63c2d91, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 23fdfb838e45e3d428d746fc1b453740, type: 2}
+    - target: {fileID: 5866666021909216657, guid: fcd65b8f7d2d138408214e94d63c2d91, type: 3}
+      propertyPath: m_ApplyRootMotion
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5145,7 +5351,30 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: fcd65b8f7d2d138408214e94d63c2d91, type: 3}
       insertIndex: -1
       addedObject: {fileID: 453096058}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: fcd65b8f7d2d138408214e94d63c2d91, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 637020056}
   m_SourcePrefab: {fileID: 100100000, guid: fcd65b8f7d2d138408214e94d63c2d91, type: 3}
+--- !u!95 &637020055 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: fcd65b8f7d2d138408214e94d63c2d91, type: 3}
+  m_PrefabInstance: {fileID: 637020054}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &637020056
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 453096057}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30d55ddde698a794098eb2efc432339c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPCAnimation
+  animator: {fileID: 637020055}
+  startPoint: 0.37
+  speed: 0.45000002
 --- !u!1001 &639332516
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5284,6 +5513,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: MafiaHitman_06
       objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: 7bdcd815b7f771a4e8ae3b27ab6c3191, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 23fdfb838e45e3d428d746fc1b453740, type: 2}
+    - target: {fileID: 5866666021909216657, guid: 7bdcd815b7f771a4e8ae3b27ab6c3191, type: 3}
+      propertyPath: m_ApplyRootMotion
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5291,6 +5528,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7bdcd815b7f771a4e8ae3b27ab6c3191, type: 3}
       insertIndex: -1
       addedObject: {fileID: 660507668}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7bdcd815b7f771a4e8ae3b27ab6c3191, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 660507671}
   m_SourcePrefab: {fileID: 100100000, guid: 7bdcd815b7f771a4e8ae3b27ab6c3191, type: 3}
 --- !u!1 &660507667 stripped
 GameObject:
@@ -5318,11 +5558,31 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1.8559858, z: 0.2389182}
   m_Center: {x: 1.0813783e-10, y: 0.88197756, z: -0.049013034}
+--- !u!95 &660507669 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 7bdcd815b7f771a4e8ae3b27ab6c3191, type: 3}
+  m_PrefabInstance: {fileID: 660507666}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &660507670 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 7bdcd815b7f771a4e8ae3b27ab6c3191, type: 3}
   m_PrefabInstance: {fileID: 660507666}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &660507671
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 660507667}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30d55ddde698a794098eb2efc432339c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPCAnimation
+  animator: {fileID: 660507669}
+  startPoint: 0.96
+  speed: 0.4
 --- !u!1001 &665367837
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6065,6 +6325,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: MafiaWife_01
       objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: df29981b46ef9e342aa9b8010a4f94c3, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 23fdfb838e45e3d428d746fc1b453740, type: 2}
+    - target: {fileID: 5866666021909216657, guid: df29981b46ef9e342aa9b8010a4f94c3, type: 3}
+      propertyPath: m_ApplyRootMotion
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -6072,7 +6340,30 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: df29981b46ef9e342aa9b8010a4f94c3, type: 3}
       insertIndex: -1
       addedObject: {fileID: 690712568}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: df29981b46ef9e342aa9b8010a4f94c3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 738793116}
   m_SourcePrefab: {fileID: 100100000, guid: df29981b46ef9e342aa9b8010a4f94c3, type: 3}
+--- !u!95 &738793115 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: df29981b46ef9e342aa9b8010a4f94c3, type: 3}
+  m_PrefabInstance: {fileID: 738793114}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &738793116
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 690712567}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30d55ddde698a794098eb2efc432339c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPCAnimation
+  animator: {fileID: 738793115}
+  startPoint: 0.07
+  speed: 0.55
 --- !u!1001 &740844374
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6789,6 +7080,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: MafiaHitman_07
       objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: 7bdcd815b7f771a4e8ae3b27ab6c3191, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 23fdfb838e45e3d428d746fc1b453740, type: 2}
+    - target: {fileID: 5866666021909216657, guid: 7bdcd815b7f771a4e8ae3b27ab6c3191, type: 3}
+      propertyPath: m_ApplyRootMotion
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -6796,6 +7095,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7bdcd815b7f771a4e8ae3b27ab6c3191, type: 3}
       insertIndex: -1
       addedObject: {fileID: 851857150}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7bdcd815b7f771a4e8ae3b27ab6c3191, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 851857153}
   m_SourcePrefab: {fileID: 100100000, guid: 7bdcd815b7f771a4e8ae3b27ab6c3191, type: 3}
 --- !u!1 &851857149 stripped
 GameObject:
@@ -6823,11 +7125,31 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1.8559858, z: 0.2389182}
   m_Center: {x: 1.0813783e-10, y: 0.88197756, z: -0.049013034}
+--- !u!95 &851857151 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 7bdcd815b7f771a4e8ae3b27ab6c3191, type: 3}
+  m_PrefabInstance: {fileID: 851857148}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &851857152 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 7bdcd815b7f771a4e8ae3b27ab6c3191, type: 3}
   m_PrefabInstance: {fileID: 851857148}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &851857153
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 851857149}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30d55ddde698a794098eb2efc432339c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPCAnimation
+  animator: {fileID: 851857151}
+  startPoint: 0.33
+  speed: 0.45000002
 --- !u!1 &855910266 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 211280466716591218, guid: 65a7bd34c8e08464e80c671ade66b5b0, type: 3}
@@ -7426,6 +7748,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: MafiaHitman_05
       objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: 7bdcd815b7f771a4e8ae3b27ab6c3191, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 23fdfb838e45e3d428d746fc1b453740, type: 2}
+    - target: {fileID: 5866666021909216657, guid: 7bdcd815b7f771a4e8ae3b27ab6c3191, type: 3}
+      propertyPath: m_ApplyRootMotion
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -7433,6 +7763,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7bdcd815b7f771a4e8ae3b27ab6c3191, type: 3}
       insertIndex: -1
       addedObject: {fileID: 896011475}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7bdcd815b7f771a4e8ae3b27ab6c3191, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 896011478}
   m_SourcePrefab: {fileID: 100100000, guid: 7bdcd815b7f771a4e8ae3b27ab6c3191, type: 3}
 --- !u!1 &896011474 stripped
 GameObject:
@@ -7460,11 +7793,31 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1.8559858, z: 0.2389182}
   m_Center: {x: 1.0813783e-10, y: 0.88197756, z: -0.049013034}
+--- !u!95 &896011476 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 7bdcd815b7f771a4e8ae3b27ab6c3191, type: 3}
+  m_PrefabInstance: {fileID: 896011473}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &896011477 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 7bdcd815b7f771a4e8ae3b27ab6c3191, type: 3}
   m_PrefabInstance: {fileID: 896011473}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &896011478
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 896011474}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30d55ddde698a794098eb2efc432339c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPCAnimation
+  animator: {fileID: 896011476}
+  startPoint: 0.59
+  speed: 0.55
 --- !u!1001 &904265832
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7603,6 +7956,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: MafiaHitman_08
       objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: 7bdcd815b7f771a4e8ae3b27ab6c3191, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 23fdfb838e45e3d428d746fc1b453740, type: 2}
+    - target: {fileID: 5866666021909216657, guid: 7bdcd815b7f771a4e8ae3b27ab6c3191, type: 3}
+      propertyPath: m_ApplyRootMotion
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -7610,6 +7971,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7bdcd815b7f771a4e8ae3b27ab6c3191, type: 3}
       insertIndex: -1
       addedObject: {fileID: 907101489}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7bdcd815b7f771a4e8ae3b27ab6c3191, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 907101492}
   m_SourcePrefab: {fileID: 100100000, guid: 7bdcd815b7f771a4e8ae3b27ab6c3191, type: 3}
 --- !u!1 &907101488 stripped
 GameObject:
@@ -7637,11 +8001,31 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1.8559858, z: 0.2389182}
   m_Center: {x: 1.0813783e-10, y: 0.88197756, z: -0.049013034}
+--- !u!95 &907101490 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 7bdcd815b7f771a4e8ae3b27ab6c3191, type: 3}
+  m_PrefabInstance: {fileID: 907101487}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &907101491 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 7bdcd815b7f771a4e8ae3b27ab6c3191, type: 3}
   m_PrefabInstance: {fileID: 907101487}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &907101492
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 907101488}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30d55ddde698a794098eb2efc432339c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPCAnimation
+  animator: {fileID: 907101490}
+  startPoint: 0.7
+  speed: 0.5
 --- !u!1001 &912841828
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8908,6 +9292,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: MafiaHitman_01
       objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: 7bdcd815b7f771a4e8ae3b27ab6c3191, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 23fdfb838e45e3d428d746fc1b453740, type: 2}
+    - target: {fileID: 5866666021909216657, guid: 7bdcd815b7f771a4e8ae3b27ab6c3191, type: 3}
+      propertyPath: m_ApplyRootMotion
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -8915,7 +9307,30 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7bdcd815b7f771a4e8ae3b27ab6c3191, type: 3}
       insertIndex: -1
       addedObject: {fileID: 696102155}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7bdcd815b7f771a4e8ae3b27ab6c3191, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1092703472}
   m_SourcePrefab: {fileID: 100100000, guid: 7bdcd815b7f771a4e8ae3b27ab6c3191, type: 3}
+--- !u!95 &1092703471 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 7bdcd815b7f771a4e8ae3b27ab6c3191, type: 3}
+  m_PrefabInstance: {fileID: 1092703470}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1092703472
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 696102154}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30d55ddde698a794098eb2efc432339c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPCAnimation
+  animator: {fileID: 1092703471}
+  startPoint: 0.11
+  speed: 0.55
 --- !u!1001 &1097967371
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9119,6 +9534,21 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 7bdcd815b7f771a4e8ae3b27ab6c3191, type: 3}
   m_PrefabInstance: {fileID: 223745246}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1109034795
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1109034791}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30d55ddde698a794098eb2efc432339c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPCAnimation
+  animator: {fileID: 223745247}
+  startPoint: 0.48
+  speed: 0.4
 --- !u!1 &1133487040
 GameObject:
   m_ObjectHideFlags: 0
@@ -15013,6 +15443,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: MafiaBoss_01
       objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: fcd65b8f7d2d138408214e94d63c2d91, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 23fdfb838e45e3d428d746fc1b453740, type: 2}
+    - target: {fileID: 5866666021909216657, guid: fcd65b8f7d2d138408214e94d63c2d91, type: 3}
+      propertyPath: m_ApplyRootMotion
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -15020,7 +15458,30 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: fcd65b8f7d2d138408214e94d63c2d91, type: 3}
       insertIndex: -1
       addedObject: {fileID: 441384554}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: fcd65b8f7d2d138408214e94d63c2d91, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1507862364}
   m_SourcePrefab: {fileID: 100100000, guid: fcd65b8f7d2d138408214e94d63c2d91, type: 3}
+--- !u!95 &1507862363 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: fcd65b8f7d2d138408214e94d63c2d91, type: 3}
+  m_PrefabInstance: {fileID: 1507862362}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1507862364
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 441384553}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30d55ddde698a794098eb2efc432339c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPCAnimation
+  animator: {fileID: 1507862363}
+  startPoint: 0
+  speed: 0.4
 --- !u!1 &1509806043
 GameObject:
   m_ObjectHideFlags: 0
@@ -16019,6 +16480,21 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: df29981b46ef9e342aa9b8010a4f94c3, type: 3}
   m_PrefabInstance: {fileID: 266889840}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1680681056
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1680681052}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30d55ddde698a794098eb2efc432339c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPCAnimation
+  animator: {fileID: 266889841}
+  startPoint: 0.44
+  speed: 0.4
 --- !u!1001 &1694600225
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -18900,6 +19376,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: MafiaHitman_04
       objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: 7bdcd815b7f771a4e8ae3b27ab6c3191, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 23fdfb838e45e3d428d746fc1b453740, type: 2}
+    - target: {fileID: 5866666021909216657, guid: 7bdcd815b7f771a4e8ae3b27ab6c3191, type: 3}
+      propertyPath: m_ApplyRootMotion
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -18907,7 +19391,30 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7bdcd815b7f771a4e8ae3b27ab6c3191, type: 3}
       insertIndex: -1
       addedObject: {fileID: 105934978}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7bdcd815b7f771a4e8ae3b27ab6c3191, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2132834453}
   m_SourcePrefab: {fileID: 100100000, guid: 7bdcd815b7f771a4e8ae3b27ab6c3191, type: 3}
+--- !u!95 &2132834452 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 7bdcd815b7f771a4e8ae3b27ab6c3191, type: 3}
+  m_PrefabInstance: {fileID: 2132834451}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2132834453
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 105934977}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30d55ddde698a794098eb2efc432339c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NPCAnimation
+  animator: {fileID: 2132834452}
+  startPoint: 0.22
+  speed: 0.5
 --- !u!1 &2136795052
 GameObject:
   m_ObjectHideFlags: 0

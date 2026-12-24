@@ -112,6 +112,13 @@ public class PlayerSwordAttack : MonoBehaviour // MonoBehaviour = a script Unity
     {
         if (hitStunRemaining > 0f) hitStunRemaining -= Time.deltaTime; // count down the Hit animation
 
+        if (player.IsClimbing) // both hands are on the ladder: no attacking
+        {
+            if (IsAttacking) EndAttack(); // a swing that was going on when we grabbed the ladder stops
+            player.ClearAttackPress();    // throw the click away, so it doesn't swing the moment we let go
+            return;
+        }
+
         if (phase == AttackPhase.Idle) // no swing yet: see if the player clicked
         {
             if (hitStunRemaining > 0f) // still playing the Hit animation: no attacking

@@ -7,6 +7,8 @@ using UnityEngine.InputSystem; // gives us InputAction, for the interact button
 // Stand close to it and press the interact button (E / gamepad Y by default): its interaction plays.
 // (Gamepad Y, not X: X swings the sword. Y is also the dialogue skip button, just like E is on the keyboard.)
 // WHAT happens is not in this script: drag an InteractionData asset into "Interaction" (it holds the sound and the text).
+// Careful: that asset is SHARED. Every object with the same asset in its slot plays the same sound and text.
+// Memory balls leave the slot empty: each ball has its own text in Memory Small / Memory Main > Collect Dialogue.
 // The texts are shown by the scene's DialoguePlayer, so the scene needs one (it already does if dialogue works there).
 //
 // "CLOSE" = the player's body touches the Zone collider. Any collider works (Box, Sphere, Capsule...).
@@ -16,7 +18,9 @@ using UnityEngine.InputSystem; // gives us InputAction, for the interact button
 
 public class Interactable : MonoBehaviour // MonoBehaviour = a script Unity can put on an object and call every frame
 {
-    public InteractionData interaction;   // what happens when the player interacts (drag an InteractionData asset here)
+    [Tooltip("Shared asset: every object that uses the same one plays the same sound and text. " +
+             "Memory balls leave this empty, their text goes in Memory Small / Memory Main > Collect Dialogue.")]
+    public InteractionData interaction;   // what happens when the player interacts (empty = only the events below run)
     public Collider zone;                 // how close the player must be. Empty = the first collider on this object
     public bool interactOnlyOnce = false; // ON = works the first time only. OFF = works every time the button is pressed
 
@@ -116,9 +120,10 @@ public class Interactable : MonoBehaviour // MonoBehaviour = a script Unity can 
     // Plays the interaction: the sound, the text and the event. Public so a UnityEvent (a button, a lever) can call it too.
     public void Interact()
     {
-        if (interaction == null) // no InteractionData asset was dragged in
+        bool hasEvents = onInteracted != null && onInteracted.GetPersistentEventCount() > 0; // is anything hooked up in the Inspector?
+        if (interaction == null && !hasEvents) // no asset and no events: this object can't do anything
         {
-            Debug.LogWarning(name + ": there is no Interaction asset in the slot, so nothing happens.", this);
+            Debug.LogWarning(name + ": there is no Interaction asset and no event, so nothing happens.", this);
             return; // stop here
         }
 
@@ -127,9 +132,9 @@ public class Interactable : MonoBehaviour // MonoBehaviour = a script Unity can 
 
         if (PromptIsShowing()) DialoguePlayer.Current.Stop(); // close the "Press E" prompt to make room for the real text
 
-        if (interaction.sound != null) speaker.PlayOneShot(interaction.sound, interaction.volume); // play the sound if there is one
+        if (interaction != null && interaction.sound != null) speaker.PlayOneShot(interaction.sound, interaction.volume); // play the sound if there is one
 
-        if (interaction.dialogue != null) // there is text to show
+        if (interaction != null && interaction.dialogue != null) // there is text to show
         {
             if (DialoguePlayer.Current != null) DialoguePlayer.Current.Play(interaction.dialogue, interaction.pauseGame); // show it
             else Debug.LogWarning(name + ": there is no DialoguePlayer in the scene, so the text can't show.", this); // no dialogue UI

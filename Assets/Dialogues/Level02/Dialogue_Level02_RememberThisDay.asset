@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Dialogue_Level02_RememberThisDay
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   lines:
-  - portrait: {fileID: 21300000, guid: 0ca7a54f1783256419c7cb3bee24b7ad, type: 3}
+  - portrait: {fileID: 21300000, guid: c6ba06507fb42914eae2d7d85e69148a, type: 3}
     speakerName: Ellis
     text: '"I remember this day. We and Violet had fun!"'
     voiceLine: {fileID: 0}
@@ -23,7 +23,7 @@ MonoBehaviour:
     text: '"I miss my other toys."'
     voiceLine: {fileID: 0}
     secondsOnScreen: 5
-  - portrait: {fileID: 21300000, guid: 0ca7a54f1783256419c7cb3bee24b7ad, type: 3}
+  - portrait: {fileID: 21300000, guid: c6ba06507fb42914eae2d7d85e69148a, type: 3}
     speakerName: Ellis
     text: '"..."'
     voiceLine: {fileID: 0}

@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: Dialogue_Level03_NoMatterWhat
   m_EditorClassIdentifier: Assembly-CSharp::DialogueData
   lines:
-  - portrait: {fileID: 21300000, guid: 6cf0c7431e7636944aaed42067e872a6, type: 3}
+  - portrait: {fileID: 21300000, guid: 0b9dae3f112984f44bc43bd5cb0e0662, type: 3}
     border: {fileID: 0}
     speakerName: Ellis
     text: '"No matter what you say,"'
     voiceLine: {fileID: 0}
     secondsOnScreen: 3
-  - portrait: {fileID: 21300000, guid: 6cf0c7431e7636944aaed42067e872a6, type: 3}
+  - portrait: {fileID: 21300000, guid: 0b9dae3f112984f44bc43bd5cb0e0662, type: 3}
     border: {fileID: 0}
     speakerName: Ellis
     text: '"I shall show you that I am far more than a mere toy!"'

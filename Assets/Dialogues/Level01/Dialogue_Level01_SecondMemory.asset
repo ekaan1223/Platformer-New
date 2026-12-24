@@ -19,7 +19,7 @@ MonoBehaviour:
     text: '"No! He can''t join my tea party!"'
     voiceLine: {fileID: 0}
     secondsOnScreen: 3
-  - portrait: {fileID: 21300000, guid: 6cf0c7431e7636944aaed42067e872a6, type: 3}
+  - portrait: {fileID: 21300000, guid: 0b9dae3f112984f44bc43bd5cb0e0662, type: 3}
     border: {fileID: 0}
     speakerName: Ellis
     text: '"This is wrong! Isn''t it...?"'
