@@ -892,7 +892,7 @@ MonoBehaviour:
   audioFadeOutSeconds: 0.6
   collectSound: {fileID: 0}
   collectVolume: 1
-  collectDialogue: {fileID: 11400000, guid: ade00b7063b19e34d9132d8b15ef9289, type: 2}
+  collectDialogue: {fileID: 11400000, guid: e6b0716afb7e19242af4f0853831aea2, type: 2}
   onCollected:
     m_PersistentCalls:
       m_Calls: []
@@ -4332,7 +4332,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1564204261317906889, guid: 8d241292b3b3b65409fc924af306dd30, type: 3}
       propertyPath: m_Volume
-      value: 0.28
+      value: 0.8
       objectReference: {fileID: 0}
     - target: {fileID: 1564204261317906889, guid: 8d241292b3b3b65409fc924af306dd30, type: 3}
       propertyPath: m_Resource
@@ -4345,7 +4345,7 @@ PrefabInstance:
     - target: {fileID: 5405900418589112717, guid: 8d241292b3b3b65409fc924af306dd30, type: 3}
       propertyPath: collectDialogue
       value: 
-      objectReference: {fileID: 11400000, guid: 2a1ccedfb173b4440ab5a90b90af2b44, type: 2}
+      objectReference: {fileID: 11400000, guid: 94e6dbd3389b8134ab79317dd8992425, type: 2}
     - target: {fileID: 5874753007384947614, guid: 8d241292b3b3b65409fc924af306dd30, type: 3}
       propertyPath: m_Name
       value: MemoryBall_01
@@ -13847,7 +13847,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1564204261317906889, guid: 8d241292b3b3b65409fc924af306dd30, type: 3}
       propertyPath: m_Volume
-      value: 0.28
+      value: 0.8
       objectReference: {fileID: 0}
     - target: {fileID: 1564204261317906889, guid: 8d241292b3b3b65409fc924af306dd30, type: 3}
       propertyPath: m_Resource
@@ -28381,7 +28381,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1564204261317906889, guid: 8d241292b3b3b65409fc924af306dd30, type: 3}
       propertyPath: m_Volume
-      value: 0.28
+      value: 0.8
       objectReference: {fileID: 0}
     - target: {fileID: 1564204261317906889, guid: 8d241292b3b3b65409fc924af306dd30, type: 3}
       propertyPath: m_Resource
