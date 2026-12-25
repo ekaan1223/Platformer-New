@@ -76,10 +76,12 @@ public class PlayerController : MonoBehaviour   // MonoBehaviour = a script Unit
     [Range(0f, 1f)]
     public float jumpReleaseMultiplier = 0.4f; // upward speed is multiplied by this when jump is let go early (short hop). 1 = always full height
 
-    [Header("Ladder Jump (jump while climbing = leap backwards off the ladder)")]
-    public float ladderJumpHeight = 1f;     // how high the leap goes (meters)
-    public float ladderJumpSpeed = 5f;      // how fast it carries us away from the ladder (m/s). Bigger = farther
-    public float ladderJumpSeconds = 0.3f;  // for this long after the leap we can't steer and can't grab a ladder again
+    [Header("Ladder Jump (jump while climbing)")]
+    public float ladderJumpHeight = 1f;     // how high the jump goes (meters)
+    public float ladderJumpSpeed = 4f;      // a direction is held (A / D / S): how fast we fly that way (m/s). Same as the player's Walk Speed (4) = as far as a normal walking jump
+    public float ladderHopSpeed = 1.5f;     // no direction held, or only W: a short hop away from the wall (m/s)
+    public float ladderJumpSeconds = 0.2f;  // for this long after the jump we can't steer and can't grab a ladder again
+    public float ladderLateJumpSeconds = 0.2f; // moving off the side of a ladder with A / D lets go of it: a jump this long after that still counts as a ladder jump
 
     [Header("Dash")]
     public float dashWindupSeconds = 0f;     // optional tiny crouch before the dash shoots off: the player hangs still for this long. 0 = instant (a pause reads as lag). Keep equal to PlayerMoveClipBuilder.DashWindupSeconds
@@ -210,8 +212,10 @@ public class PlayerController : MonoBehaviour   // MonoBehaviour = a script Unit
 
     // Ladder jump
     private Vector3 ladderJumpDirection = Vector3.back; // the flat direction away from the ladder, picked when we grab it (StartClimbing)
-    private bool isLadderJumping;      // true while the leap carries us and steering is off (set in JumpOffLadder, ended in UpdateLadderJump)
-    private Vector2 ladderJumpInput;   // the move keys that were held when we leaped
+    private bool isLadderJumping;      // true while the jump carries us and steering is off (set in JumpOffLadder, ended in UpdateLadderJump)
+    private bool isLadderHop;          // true if it is the short hop (no direction was held)
+    private Vector2 ladderJumpInput;   // the move keys that were held when we jumped
+    private float lastLadderSideExitTime = float.NegativeInfinity; // when we last moved off the side of a ladder (set in StopClimbing)
     private float lastLadderJumpTime = float.NegativeInfinity; // when the last leap happened
 
     // Dash
@@ -461,7 +465,7 @@ public class PlayerController : MonoBehaviour   // MonoBehaviour = a script Unit
     private void ApplyHorizontal(float deltaTime)
     {
         UpdateLadderJump();          // is the leap off a ladder over?
-        if (isLadderJumping) return; // not yet: keep flying away from the ladder
+        if (isLadderJumping) return; // not yet: keep the speed of the jump
 
         if (IsDashing) // during a dash the speed is fixed
         {
@@ -660,6 +664,14 @@ public class PlayerController : MonoBehaviour   // MonoBehaviour = a script Unit
 
     private void UpdateJump()
     {
+        // Holding A / D moves us off the side of a ladder. A jump pressed just after that is still a ladder jump.
+        bool justLeftLadder = !IsGrounded && Time.time - lastLadderSideExitTime <= ladderLateJumpSeconds;
+        if (justLeftLadder && IsPressRecent(jumpPressedTime, jumpBufferSeconds))
+        {
+            JumpOffLadder();
+            return;
+        }
+
         if (IsPressRecent(jumpPressedTime, jumpBufferSeconds)) // jump was pressed recently and not used yet
         {
             bool withinCoyoteTime = Time.time - lastGroundedTime <= coyoteSeconds; // left the ground only a moment ago?
@@ -743,20 +755,30 @@ public class PlayerController : MonoBehaviour   // MonoBehaviour = a script Unit
         if (reachedFloor && VerticalVelocity < 0f) StopClimbing(currentLadder); // at the bottom: let go, so we can walk away
     }
 
-    // Leaps backwards off the ladder. Called by Climb when jump is pressed.
+    // Jumps off the ladder toward the held direction. Called by Climb, and by UpdateJump right after we moved off its side.
     private void JumpOffLadder()
     {
-        // The ladder hangs on a wall and we would leap into it? Then the free side is the other one.
+        // The ladder hangs on a wall and "away" points into it? Then the free side is the other one.
         if (IsWallClose(ladderJumpDirection) && !IsWallClose(-ladderJumpDirection)) ladderJumpDirection = -ladderJumpDirection;
 
         StopClimbing(currentLadder);        // let go first
+        lastLadderSideExitTime = float.NegativeInfinity; // this jump uses up the late jump
         IsGrounded = false;                 // climbing doesn't update this, so it could still be true from before the ladder
-        groundJumpAvailable = false;        // this leap is the normal jump...
+        IsSprinting = false;                // same: a sprint from before the ladder would change the distance
+        groundJumpAvailable = false;        // this is the normal jump...
         airJumpsUsed = 0;                   // ...and the double jump is available after it
         Jump(ladderJumpHeight, false);
-        jumpCutAvailable = false;           // a short tap leaps just as far as a long press
+        jumpCutAvailable = false;           // a short tap jumps just as far as a long press
 
-        HorizontalVelocity = ladderJumpDirection * ladderJumpSpeed;
+        // The held direction, without the part that pushes into the wall (W while looking at the wall).
+        Vector3 direction = moveDirection;
+        float awayPart = Vector3.Dot(direction, ladderJumpDirection);
+        if (awayPart < 0f) direction -= ladderJumpDirection * awayPart;
+
+        isLadderHop = direction.magnitude < 0.5f; // almost nothing left: no direction, or only W
+        if (isLadderHop) HorizontalVelocity = ladderJumpDirection * ladderHopSpeed;
+        else HorizontalVelocity = direction.normalized * ladderJumpSpeed;
+
         isLadderJumping = true;
         ladderJumpInput = moveInput;
         lastLadderJumpTime = Time.time;
@@ -770,17 +792,17 @@ public class PlayerController : MonoBehaviour   // MonoBehaviour = a script Unit
         return Physics.Raycast(center, direction, distance, groundMask, QueryTriggerInteraction.Ignore);
     }
 
-    // Decides when we can steer again after a leap. Called by ApplyHorizontal.
-    // Most players still hold W (climb up) when they leap, and that would fly them straight back to the ladder.
-    // So the keys that were held during the leap do nothing until they change, or until we land.
+    // Decides when we can steer again after a ladder jump. Called by ApplyHorizontal.
+    // Most players still hold W (climb up) when they hop off, and that would fly them straight back to the ladder.
+    // So after a hop, the held W does nothing until the keys change, or until we land.
     private void UpdateLadderJump()
     {
         if (!isLadderJumping) return;
 
-        bool justLeaped = Time.time - lastLadderJumpTime < ladderJumpSeconds;
+        bool justJumped = Time.time - lastLadderJumpTime < ladderJumpSeconds;
         bool sameKeysHeld = hasMoveInput && (moveInput - ladderJumpInput).sqrMagnitude < 0.1f;
         if (IsGrounded || IsDashing || IsDead) isLadderJumping = false; // landed, dashed or died
-        else if (!justLeaped && !sameKeysHeld) isLadderJumping = false; // the leap is done and the keys changed
+        else if (!justJumped && !(isLadderHop && sameKeysHeld)) isLadderJumping = false; // normal steering again
     }
 
     // Picks which side of the ladder we are on, so we can face it. Called once, by StartClimbing.
@@ -893,11 +915,24 @@ public class PlayerController : MonoBehaviour   // MonoBehaviour = a script Unit
 
         if (animator == null || animator.runtimeAnimatorController == null) return; // nothing to animate
 
-        SetAnimatorFloat(SpeedParameter, HorizontalVelocity.magnitude);
+        // A conversation froze the game while we stand on the ground: play Idle instead of freezing in the last pose.
+        // On a ladder or in the air the pose stays frozen, because standing there would look wrong.
+        bool idleInDialogue = GamePause.IsDialogueFreezing && !GamePause.IsMenuOpen && IsGrounded && !IsClimbing && !IsDead;
+
+        // UnscaledTime = the Animator keeps playing while the game is frozen. Normal = it follows the game speed.
+        AnimatorUpdateMode wantedMode = AnimatorUpdateMode.Normal;
+        if (idleInDialogue) wantedMode = AnimatorUpdateMode.UnscaledTime;
+        if (animator.updateMode != wantedMode) animator.updateMode = wantedMode;
+
+        // For Idle the Animator is told that we stand still. The real speed is kept, so we carry on normally afterwards.
+        float shownSpeed = HorizontalVelocity.magnitude;
+        if (idleInDialogue) shownSpeed = 0f;
+
+        SetAnimatorFloat(SpeedParameter, shownSpeed);
         SetAnimatorFloat(VerticalSpeedParameter, VerticalVelocity);
         SetAnimatorBool(GroundedParameter, IsGrounded);
-        SetAnimatorBool(SprintingParameter, IsSprinting);
-        SetAnimatorBool(DashingParameter, IsDashing);
+        SetAnimatorBool(SprintingParameter, IsSprinting && !idleInDialogue);
+        SetAnimatorBool(DashingParameter, IsDashing && !idleInDialogue);
         SetAnimatorBool(ClimbingParameter, IsClimbing);
         SetAnimatorBool(DeadParameter, IsDead);
 
@@ -925,7 +960,13 @@ public class PlayerController : MonoBehaviour   // MonoBehaviour = a script Unit
         // Walking backwards flips it, so S+D turns the body so its back points down-right, where we are going.
         float targetYaw = 0f;                                                                    // no body turn...
         if (canTurnBody && faceCameraDirection) targetYaw = Mathf.Clamp(2f * moveBlend.x * moveBlend.y, -1f, 1f); // ...except on a diagonal
-        bodyYawAmount = Mathf.MoveTowards(bodyYawAmount, targetYaw, 4f * Time.deltaTime);
+        float turnTime = Time.deltaTime;
+        if (idleInDialogue) // standing still in a conversation: turn the body straight again, also while the game is frozen
+        {
+            targetYaw = 0f;
+            turnTime = Time.unscaledDeltaTime;
+        }
+        bodyYawAmount = Mathf.MoveTowards(bodyYawAmount, targetYaw, 4f * turnTime);
         if (animator.transform != transform)
             animator.transform.localRotation = modelBaseRotation * Quaternion.Euler(0f, bodyYawAmount * bodyTurnAngle, 0f);
     }
@@ -1074,7 +1115,7 @@ public class PlayerController : MonoBehaviour   // MonoBehaviour = a script Unit
     public void StartClimbing(Ladder ladder)
     {
         if (IsDead) return; // the dead don't climb
-        if (Time.time - lastLadderJumpTime < ladderJumpSeconds) return; // just leaped off: don't grab it again right away
+        if (Time.time - lastLadderJumpTime < ladderJumpSeconds) return; // just jumped off: don't grab it again right away
 
         if (IsDashing) EndDash();      // grabbing a ladder stops a dash
         currentLadder = ladder;        // remember which ladder (Climb reads its speed)
@@ -1084,7 +1125,7 @@ public class PlayerController : MonoBehaviour   // MonoBehaviour = a script Unit
         jumpCutAvailable = false;      // a jump that was going on is over
         ResetAnimatorTrigger(AttackParameter); // a swing that did not start yet must not start on the ladder
         PickClimbSide(ladder);         // which side of the ladder are we on? (Climb turns us to it)
-        ladderJumpDirection = ladder.AwayFrom(transform.position); // where a jump takes us
+        ladderJumpDirection = ladder.AwayFrom(transform.position); // away from the wall
         if (ladder.holdInMiddle) ladderJumpDirection = -climbFacing; // we face the ladder here, so straight backwards
         isLadderJumping = false;
         jumpPressedTime = float.NegativeInfinity; // a press from before the grab must not throw us off
@@ -1095,6 +1136,7 @@ public class PlayerController : MonoBehaviour   // MonoBehaviour = a script Unit
     {
         if (ladder != currentLadder) return; // that's not the ladder we're on (or we're on none): ignore
 
+        if (IsClimbing && Mathf.Abs(moveInput.x) > 0.1f) lastLadderSideExitTime = Time.time; // moved off the side: UpdateJump allows a late jump
         currentLadder = null;                    // not holding any ladder now
         IsClimbing = false;                      // Update goes back to normal movement and gravity
     }

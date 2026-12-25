@@ -327,7 +327,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7127044818041495183, guid: f900e9b642343b243abc76994db0f4c3, type: 3}
       propertyPath: m_Name
-      value: Tree_10 (3)
+      value: Tree_17
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -574,7 +574,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2626565153209400200, guid: 661c5d6c8209f53468e0dbdb3c4f82cd, type: 3}
       propertyPath: m_Name
-      value: PF_Enemy_DemonDoll_02a (1)
+      value: DemonDoll_03
       objectReference: {fileID: 0}
     - target: {fileID: 5041040977370991585, guid: 661c5d6c8209f53468e0dbdb3c4f82cd, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1433,7 +1433,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 565395784611878288, guid: c6963b7c1804cb54fbce71cf67fda0ac, type: 3}
       propertyPath: m_Name
-      value: Dialogue_Dialogue1
+      value: Dialogue_AboutToCry
       objectReference: {fileID: 0}
     - target: {fileID: 565395784611878288, guid: c6963b7c1804cb54fbce71cf67fda0ac, type: 3}
       propertyPath: m_IsActive
@@ -1864,7 +1864,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -2200511957187090084, guid: 23742e4dcaffc4e40bcc77d8196ad6f1, type: 3}
       propertyPath: m_Name
-      value: Balloons_03 (2)
+      value: Balloons_05
       objectReference: {fileID: 0}
     - target: {fileID: 8928665758765364925, guid: 23742e4dcaffc4e40bcc77d8196ad6f1, type: 3}
       propertyPath: m_Name
@@ -1940,9 +1940,9 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 79a75016ffb5b6a4f9f91dc7b2225831, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 0.108
+  m_Volume: 0.22
   m_Pitch: 1
-  Loop: 0
+  Loop: 1
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
@@ -2054,7 +2054,7 @@ AudioSource:
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
-  Loop: 0
+  Loop: 1
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
@@ -2422,7 +2422,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -2200511957187090084, guid: 23742e4dcaffc4e40bcc77d8196ad6f1, type: 3}
       propertyPath: m_Name
-      value: Balloons_03 (1)
+      value: Balloons_04
       objectReference: {fileID: 0}
     - target: {fileID: 8928665758765364925, guid: 23742e4dcaffc4e40bcc77d8196ad6f1, type: 3}
       propertyPath: m_Name
@@ -2865,7 +2865,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 8200000000000000001, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
       propertyPath: m_Name
-      value: PF_Enemy_DemonDoll_01a (1)
+      value: DemonDoll_04
       objectReference: {fileID: 0}
     - target: {fileID: 8200000000000000002, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
       propertyPath: m_LocalPosition.x
@@ -4083,7 +4083,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7127044818041495183, guid: f900e9b642343b243abc76994db0f4c3, type: 3}
       propertyPath: m_Name
-      value: Tree_01 (1)
+      value: Tree_13
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -5050,7 +5050,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9163731560777048348, guid: 8415df9d9bbbcbf45a4862c76e6dcee6, type: 3}
       propertyPath: m_Name
-      value: SM_Prop_TrashPileLarge_01a (1)
+      value: TrashPileLarge_02
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -6385,7 +6385,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 565395784611878288, guid: c6963b7c1804cb54fbce71cf67fda0ac, type: 3}
       propertyPath: m_Name
-      value: Dialogue_Dialogue1 (2)
+      value: Dialogue_BehindTheBalloons
       objectReference: {fileID: 0}
     - target: {fileID: 565395784611878288, guid: c6963b7c1804cb54fbce71cf67fda0ac, type: 3}
       propertyPath: m_IsActive
@@ -6788,7 +6788,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9163731560777048348, guid: 8415df9d9bbbcbf45a4862c76e6dcee6, type: 3}
       propertyPath: m_Name
-      value: SM_Prop_TrashPileLarge_01a
+      value: TrashPileLarge_01
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -6999,7 +6999,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7127044818041495183, guid: f900e9b642343b243abc76994db0f4c3, type: 3}
       propertyPath: m_Name
-      value: Tree_10 (7)
+      value: Tree_21
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -7098,7 +7098,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 565395784611878288, guid: c6963b7c1804cb54fbce71cf67fda0ac, type: 3}
       propertyPath: m_Name
-      value: Dialogue_Dialogue1 (1)
+      value: Dialogue_EllisHasHeart
       objectReference: {fileID: 0}
     - target: {fileID: 565395784611878288, guid: c6963b7c1804cb54fbce71cf67fda0ac, type: 3}
       propertyPath: m_IsActive
@@ -7166,10 +7166,6 @@ PrefabInstance:
       propertyPath: volume
       value: 0.8
       objectReference: {fileID: 0}
-    - target: {fileID: 5405900418589112717, guid: 8d241292b3b3b65409fc924af306dd30, type: 3}
-      propertyPath: collectDialogue
-      value: 
-      objectReference: {fileID: 11400000, guid: eb33463c1fc3ee44cac9f5a22055f585, type: 2}
     - target: {fileID: 5874753007384947614, guid: 8d241292b3b3b65409fc924af306dd30, type: 3}
       propertyPath: m_Name
       value: MainMemoryBall
@@ -7222,16 +7218,54 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 5405900418589112717, guid: 8d241292b3b3b65409fc924af306dd30, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5874753007384947614, guid: 8d241292b3b3b65409fc924af306dd30, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 821893681}
   m_SourcePrefab: {fileID: 100100000, guid: 8d241292b3b3b65409fc924af306dd30, type: 3}
 --- !u!4 &821893679 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8864920943872680327, guid: 8d241292b3b3b65409fc924af306dd30, type: 3}
   m_PrefabInstance: {fileID: 821893678}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &821893680 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5874753007384947614, guid: 8d241292b3b3b65409fc924af306dd30, type: 3}
+  m_PrefabInstance: {fileID: 821893678}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &821893681
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 821893680}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98c38547fcf1c554f96dfafc73f4222a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MemoryMain
+  memoryAudio: {fileID: 0}
+  audioFadeOutSeconds: 0.6
+  collectSound: {fileID: 0}
+  collectVolume: 1
+  collectDialogue: {fileID: 11400000, guid: eb33463c1fc3ee44cac9f5a22055f585, type: 2}
+  onCollected:
+    m_PersistentCalls:
+      m_Calls: []
+  destroyWhenCollected: []
+  lockedMaterial: {fileID: 0}
+  lockedHint: {fileID: 0}
+  onUnlocked:
+    m_PersistentCalls:
+      m_Calls: []
+  onTouchedWhileLocked:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!4 &826278619 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -5127070272814585931, guid: 648ef5a04eac33e4c82ea5c5e2bab296, type: 3}
@@ -7247,7 +7281,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2626565153209400200, guid: 661c5d6c8209f53468e0dbdb3c4f82cd, type: 3}
       propertyPath: m_Name
-      value: PF_Enemy_DemonDoll_02a
+      value: DemonDoll_01
       objectReference: {fileID: 0}
     - target: {fileID: 5041040977370991585, guid: 661c5d6c8209f53468e0dbdb3c4f82cd, type: 3}
       propertyPath: m_LocalScale.x
@@ -7547,7 +7581,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7127044818041495183, guid: f900e9b642343b243abc76994db0f4c3, type: 3}
       propertyPath: m_Name
-      value: Tree_10 (4)
+      value: Tree_18
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -7662,7 +7696,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7127044818041495183, guid: f900e9b642343b243abc76994db0f4c3, type: 3}
       propertyPath: m_Name
-      value: Tree_10 (1)
+      value: Tree_15
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -7915,7 +7949,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2626565153209400200, guid: 661c5d6c8209f53468e0dbdb3c4f82cd, type: 3}
       propertyPath: m_Name
-      value: PF_Enemy_DemonDoll_02a (2)
+      value: DemonDoll_05
       objectReference: {fileID: 0}
     - target: {fileID: 5041040977370991585, guid: 661c5d6c8209f53468e0dbdb3c4f82cd, type: 3}
       propertyPath: m_LocalScale.x
@@ -8386,7 +8420,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7127044818041495183, guid: f900e9b642343b243abc76994db0f4c3, type: 3}
       propertyPath: m_Name
-      value: Tree_10 (5)
+      value: Tree_19
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -8532,7 +8566,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 8200000000000000001, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
       propertyPath: m_Name
-      value: PF_Enemy_DemonDoll_01a (2)
+      value: DemonDoll_06
       objectReference: {fileID: 0}
     - target: {fileID: 8200000000000000002, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
       propertyPath: m_LocalPosition.x
@@ -8642,7 +8676,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 565395784611878288, guid: c6963b7c1804cb54fbce71cf67fda0ac, type: 3}
       propertyPath: m_Name
-      value: Dialogue_Dialogue1 (3)
+      value: Dialogue_NeitherFirstNorLast
       objectReference: {fileID: 0}
     - target: {fileID: 565395784611878288, guid: c6963b7c1804cb54fbce71cf67fda0ac, type: 3}
       propertyPath: m_IsActive
@@ -9858,7 +9892,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7127044818041495183, guid: f900e9b642343b243abc76994db0f4c3, type: 3}
       propertyPath: m_Name
-      value: Tree_11 (1)
+      value: Tree_22
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -10741,7 +10775,7 @@ GameObject:
   - component: {fileID: 1226982728}
   - component: {fileID: 1226982727}
   m_Layer: 0
-  m_Name: CalebDoll_05 (1)
+  m_Name: CalebDoll_09
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -13486,7 +13520,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 565395784611878288, guid: c6963b7c1804cb54fbce71cf67fda0ac, type: 3}
       propertyPath: m_Name
-      value: Dialogue_NPCDialogue
+      value: Dialogue_NPCMan_01a
       objectReference: {fileID: 0}
     - target: {fileID: 565395784611878288, guid: c6963b7c1804cb54fbce71cf67fda0ac, type: 3}
       propertyPath: m_IsActive
@@ -16813,7 +16847,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 8200000000000000001, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
       propertyPath: m_Name
-      value: PF_Enemy_DemonDoll_01a
+      value: DemonDoll_02
       objectReference: {fileID: 0}
     - target: {fileID: 8200000000000000002, guid: 8d3c7b1a5e9f4c2d8b6a3e1f7c9d0b53, type: 3}
       propertyPath: m_LocalPosition.x
@@ -17111,7 +17145,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7127044818041495183, guid: f900e9b642343b243abc76994db0f4c3, type: 3}
       propertyPath: m_Name
-      value: Tree_01 (2)
+      value: Tree_14
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -18338,7 +18372,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7127044818041495183, guid: f900e9b642343b243abc76994db0f4c3, type: 3}
       propertyPath: m_Name
-      value: Tree_10 (6)
+      value: Tree_20
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -20069,7 +20103,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7127044818041495183, guid: f900e9b642343b243abc76994db0f4c3, type: 3}
       propertyPath: m_Name
-      value: Tree_10 (2)
+      value: Tree_16
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

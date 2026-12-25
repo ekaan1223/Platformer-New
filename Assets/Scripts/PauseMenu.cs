@@ -72,13 +72,6 @@ public class PauseMenu : MonoBehaviour // MonoBehaviour = a script Unity can put
         MakeSureClicksWork(); // buttons need an EventSystem in the scene; add one if the level has none
     }
 
-    // Start runs once, before the first frame: remember that the player reached this level (for the Level Progression screen).
-    private void Start()
-    {
-        LevelProgressStore.MarkReached(SceneManager.GetActiveScene().name);
-    }
-
-
     // OnEnable runs when the script is switched on: start listening to the pause key.
     private void OnEnable()
     {

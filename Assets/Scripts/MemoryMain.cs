@@ -4,13 +4,18 @@ using UnityEngine.Events;         // gives us UnityEvent (the event lists you ca
 
 // MEMORY MAIN
 // "Memory Main": can't be collected until the level's small memories are all collected.
-// While locked it shows a semi-transparent "ghost" material; when unlocked, the model's own materials come back.
+// While locked it is completely hidden (Hide While Locked) and appears once the last small memory is collected.
+// With Hide While Locked off, it shows a semi-transparent "ghost" material instead; when unlocked, the model's own
+// materials come back.
 // Swapping MATERIALS (not the model) means this works with a placeholder sphere today and your Blender model
 // later, with no code changes.
 
 public class MemoryMain : MemoryPickup // built on MemoryPickup (touching, sound, fade, removal)
 {
     [Header("Locked look")]
+    [Tooltip("On = the memory can't be seen or heard until every small memory is collected. " +
+             "Off = it is visible from the start, with the Locked Material and the Locked Hint below.")]
+    [SerializeField] private bool hideWhileLocked = true;
     [Tooltip("A semi-transparent material shown while locked. EVERY material slot of the model is replaced " +
              "with it. Make it with Surface Type = Transparent (URP) or Rendering Mode = Fade (Standard).")]
     [SerializeField] private Material lockedMaterial;
@@ -54,7 +59,10 @@ public class MemoryMain : MemoryPickup // built on MemoryPickup (touching, sound
         if (Tracker == null) return;
 
         Tracker.MainUnlocked += HandleMainUnlocked; // "when the main memory unlocks, call HandleMainUnlocked"
-        ApplyLockedLook(!Tracker.IsMainUnlocked);   // boss level: already unlocked, so it starts solid
+        if (Tracker.IsMainUnlocked) return;         // boss level: already unlocked, so it starts solid
+
+        if (hideWhileLocked) gameObject.SetActive(false); // hides everything on it: model, light, sound and the E key
+        else ApplyLockedLook(true);
     }
 
     // OnDestroy runs when the memory goes away: stop listening.
@@ -79,7 +87,9 @@ public class MemoryMain : MemoryPickup // built on MemoryPickup (touching, sound
     // The tracker calls this when enough small memories are collected.
     private void HandleMainUnlocked()
     {
-        ApplyLockedLook(false);
+        if (hideWhileLocked) gameObject.SetActive(true); // now it appears
+        else ApplyLockedLook(false);
+
         if (onUnlocked != null) onUnlocked.Invoke();
     }
 

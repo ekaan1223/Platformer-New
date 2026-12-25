@@ -4,7 +4,7 @@ using UnityEngine.UI;              // gives us Button
 
 // LEVEL PROGRESSION MENU
 // The Level Progression tab of the settings screen: one button per level. Levels the player has reached can be clicked
-// and load that level. Later levels are dim and can't be clicked.
+// and load that level. The other levels are dim and can't be clicked. The first level is always open.
 // Setup: fill "Scene Names" and "Buttons" in the same order (element 0 of one belongs to element 0 of the other), and make
 // each button's On Click call LoadLevel with its number (0 = the first level).
 
@@ -23,17 +23,18 @@ public class LevelProgressionMenu : MonoBehaviour // MonoBehaviour = a script Un
             return;
         }
 
-        bool isOpen = false; // becomes true at the last level the player reached
-
-        // Go from the last level to the first: reaching a level also opens every level before it.
-        for (int i = sceneNames.Length - 1; i >= 0; i--)
+        for (int i = 0; i < sceneNames.Length; i++)
         {
-            if (LevelProgressStore.WasReached(sceneNames[i])) isOpen = true;
-            if (i == 0) isOpen = true; // the first level is always open
-
             if (buttons[i] == null) Debug.LogWarning("Level Progression: button " + i + " is not assigned.", this);
-            else buttons[i].interactable = isOpen;
+            else buttons[i].interactable = IsOpen(i);
         }
+    }
+
+    // True if the player may load this level: the first one, or one they have reached by playing.
+    private bool IsOpen(int number)
+    {
+        if (number == 0) return true;
+        return LevelProgressStore.WasReached(sceneNames[number]);
     }
 
     // Called by the level buttons: loads that level from its start.
@@ -44,6 +45,8 @@ public class LevelProgressionMenu : MonoBehaviour // MonoBehaviour = a script Un
             Debug.LogWarning("Level Progression: there is no level number " + number + ".", this);
             return;
         }
+
+        if (!IsOpen(number)) return; // not reached yet: stay in the menu
 
         GamePause.ResetAll();                       // the loaded level must not start frozen or silent
         SceneManager.LoadScene(sceneNames[number]); // load the chosen level

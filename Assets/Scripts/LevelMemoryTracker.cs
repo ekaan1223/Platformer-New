@@ -33,7 +33,7 @@ public class LevelMemoryTracker : MonoBehaviour // MonoBehaviour = a script Unit
 
     // Read-only values for other scripts.
 
-    // The level's name = the name of its scene (Level01, Level02...). It is how the game remembers which main memories
+    // The level's name = the name of its scene (Level01, Level02...). It is how the game remembers which memories
     // were collected, so it must be different in every level. The scene name always is, and nobody has to type it in.
     public string LevelId
     {
@@ -75,9 +75,11 @@ public class LevelMemoryTracker : MonoBehaviour // MonoBehaviour = a script Unit
         if (Current == this) Current = null;
     }
 
-    // MemorySmall calls this when it is collected.
-    public void RegisterSmallCollected()
+    // MemorySmall calls this when it is collected. memoryName = the name of its object.
+    public void RegisterSmallCollected(string memoryName)
     {
+        MemoryProgressStore.MarkSmallCollected(LevelId, memoryName); // remembered for the ending, even after this scene is gone
+
         if (IsMainUnlocked) return; // already have enough; extra small memories change nothing
 
         smallCollected++;

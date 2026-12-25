@@ -1180,7 +1180,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3557694955480225060, guid: 6156cc3e84d13804f842d264350491cf, type: 3}
       propertyPath: m_Name
-      value: SM_Road_Dirt_01a
+      value: DirtRoad_01
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1796,7 +1796,7 @@ GameObject:
   - component: {fileID: 500129811}
   - component: {fileID: 500129810}
   m_Layer: 0
-  m_Name: Plane
+  m_Name: CircusEntranceBackdrop
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

@@ -7,7 +7,7 @@ using UnityEngine; // gives us access to Unity classes (MonoBehaviour, Collider,
 // HOW IT PLAYS:
 //   touch the ladder -> you hold on to it
 //   W = climb up, S = climb down, A / D = move sideways, nothing = hang still
-//   jump = leap backwards off the ladder
+//   jump = jump off toward the held direction (nothing or only W held = a short hop away)
 //   climb out of the top or the sides of the box, or climb down onto the floor = let go (off the side = you fall)
 // The climbing itself is done by PlayerController (it owns all player movement); this script only says
 // "the player touched me" and "the player left me".
@@ -26,7 +26,7 @@ public class Ladder : MonoBehaviour      // MonoBehaviour = a script Unity can p
         GetComponent<BoxCollider>().isTrigger = true; // the zone must never block the player, only notice them
     }
 
-    // The flat direction from the ladder toward the side the player is on. PlayerController leaps that way.
+    // The flat direction from the ladder toward the side the player is on. PlayerController uses it for the ladder jump.
     // It compares how far out the point is on each side of the box, so it also works for thin ladders against a wall.
     public Vector3 AwayFrom(Vector3 point)
     {

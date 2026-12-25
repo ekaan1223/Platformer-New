@@ -46,6 +46,7 @@ public class LevelPortal : MonoBehaviour // MonoBehaviour = a script Unity can p
     {
         if (delaySeconds > 0f) yield return new WaitForSecondsRealtime(delaySeconds); // "Realtime" still counts if a dialogue froze the game
 
+        LevelProgressStore.MarkReached(sceneName); // the next level is now open on the Level Progression screen
         GamePause.ResetAll();              // the next level must not start frozen (a dialogue or the pause menu may have frozen this one)
         SceneManager.LoadScene(sceneName); // load the level
     }

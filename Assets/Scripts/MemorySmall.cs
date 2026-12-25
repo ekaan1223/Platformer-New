@@ -13,6 +13,6 @@ public class MemorySmall : MemoryPickup // built on MemoryPickup
     // Collecting it: one more for the level's counter.
     protected override void HandleCollected()
     {
-        Tracker.RegisterSmallCollected();
+        Tracker.RegisterSmallCollected(name);
     }
 }

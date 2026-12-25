@@ -285,7 +285,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8342371458081184658, guid: d8388d9136183d343bd4ddc0402e175f, type: 3}
       propertyPath: m_Name
-      value: PF_Prop_OilDrum_01a (20)
+      value: OilDrum_34
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -362,7 +362,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8771091787928289351, guid: 5faaa3216527b2e4788c750023c5750d, type: 3}
       propertyPath: m_Name
-      value: OldBuilding01_05 (6)
+      value: OldBuilding01_33
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -453,7 +453,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8342371458081184658, guid: d8388d9136183d343bd4ddc0402e175f, type: 3}
       propertyPath: m_Name
-      value: PF_Prop_OilDrum_01a (18)
+      value: OilDrum_32
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -690,7 +690,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8771091787928289351, guid: 5faaa3216527b2e4788c750023c5750d, type: 3}
       propertyPath: m_Name
-      value: OldBuilding01_05 (4)
+      value: OldBuilding01_31
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -793,7 +793,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3557694955480225060, guid: fde7ebce7a763ae419f488601ad116c6, type: 3}
       propertyPath: m_Name
-      value: StoneRoad_41 (1)
+      value: StoneRoad_58
       objectReference: {fileID: 0}
     - target: {fileID: 3557694955480225060, guid: fde7ebce7a763ae419f488601ad116c6, type: 3}
       propertyPath: m_Layer
@@ -892,7 +892,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9118743881176823193, guid: fa6f5c6fe0c0036488596edfd5072c5d, type: 3}
       propertyPath: m_Name
-      value: StreetLamp_03 (1)
+      value: StreetLamp_06
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1377,7 +1377,135 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8771091787928289351, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
       propertyPath: m_Name
-      value: "AtArabas\u0131V3"
+      value: HorseCart_01
+      objectReference: {fileID: 0}
+    - target: {fileID: -9194956587703205327, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: DoorHinge_03
+      objectReference: {fileID: 0}
+    - target: {fileID: -7539008317061606914, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: Bolts
+      objectReference: {fileID: 0}
+    - target: {fileID: -7423292665395797079, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: RearAxle
+      objectReference: {fileID: 0}
+    - target: {fileID: -6112224130079917507, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: DriverSeatCushion
+      objectReference: {fileID: 0}
+    - target: {fileID: -6019506194412061455, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: Brace_02
+      objectReference: {fileID: 0}
+    - target: {fileID: -6015795630693013532, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: EmptyNode
+      objectReference: {fileID: 0}
+    - target: {fileID: -4990196706659994949, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: DoorHandle_01
+      objectReference: {fileID: 0}
+    - target: {fileID: -4327459421183558536, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: DoorHandle_02
+      objectReference: {fileID: 0}
+    - target: {fileID: -3431045665771402271, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: LeafSprings_02
+      objectReference: {fileID: 0}
+    - target: {fileID: -3180050939096312747, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: DriverSeatRail
+      objectReference: {fileID: 0}
+    - target: {fileID: -2633545752863231247, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: Brace_01
+      objectReference: {fileID: 0}
+    - target: {fileID: -2599873265213217301, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: DoorHinge_01
+      objectReference: {fileID: 0}
+    - target: {fileID: -2111765933812610180, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: Hood
+      objectReference: {fileID: 0}
+    - target: {fileID: -2013863567698460154, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: DriverSeatBack
+      objectReference: {fileID: 0}
+    - target: {fileID: -1664034477188847322, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: AxleClamps
+      objectReference: {fileID: 0}
+    - target: {fileID: -1488240583194944360, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: TurningRing
+      objectReference: {fileID: 0}
+    - target: {fileID: -549657192374217041, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: FrontBody
+      objectReference: {fileID: 0}
+    - target: {fileID: -363014699383495178, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: DoorHandlePlate_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 937883348665177325, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: LeafSprings_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 983229589246498945, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: DriverSeatBase
+      objectReference: {fileID: 0}
+    - target: {fileID: 1289796849342039391, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: RearWheelHubs
+      objectReference: {fileID: 0}
+    - target: {fileID: 1914678736607767849, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: Door_02
+      objectReference: {fileID: 0}
+    - target: {fileID: 2569164660406035420, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: RearWheels
+      objectReference: {fileID: 0}
+    - target: {fileID: 4112044755523718325, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: Cabin
+      objectReference: {fileID: 0}
+    - target: {fileID: 4830590874818789711, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: DoorHinge_04
+      objectReference: {fileID: 0}
+    - target: {fileID: 5589165446427543880, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: Door_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 5964836965935786790, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: DoorHandlePlate_02
+      objectReference: {fileID: 0}
+    - target: {fileID: 6128893958182366200, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: Bracket
+      objectReference: {fileID: 0}
+    - target: {fileID: 7181854362740774065, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: FrontWheels
+      objectReference: {fileID: 0}
+    - target: {fileID: 7462295555914084348, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: FrontAxle
+      objectReference: {fileID: 0}
+    - target: {fileID: 8771570080469632000, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: DoorHinge_02
+      objectReference: {fileID: 0}
+    - target: {fileID: 9078206901791551878, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: FrontWheelHubs
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1554,7 +1682,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8771091787928289351, guid: 5faaa3216527b2e4788c750023c5750d, type: 3}
       propertyPath: m_Name
-      value: OldBuilding01_08 (8)
+      value: OldBuilding01_41
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1740,7 +1868,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 698023810544783315, guid: d9e4f8f8ea31eff46b021e20fcc5008b, type: 3}
       propertyPath: m_Name
-      value: PF_Prop_WoodenPallet_01a (6)
+      value: WoodenPallet_18
       objectReference: {fileID: 0}
     - target: {fileID: 7915063437066982308, guid: d9e4f8f8ea31eff46b021e20fcc5008b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2274,7 +2402,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8342371458081184658, guid: d8388d9136183d343bd4ddc0402e175f, type: 3}
       propertyPath: m_Name
-      value: PF_Prop_OilDrum_01a (4)
+      value: OilDrum_18
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2724,7 +2852,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7449782648777001352, guid: 59daa8228c4ecf041968b91456682f0e, type: 3}
       propertyPath: m_Name
-      value: SM_Prop_RockWall_01a (16)
+      value: RockWall_35
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3041,7 +3169,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3414859980291799314, guid: afc6b7f3234475742adbbe5ab9f4e831, type: 3}
       propertyPath: m_Name
-      value: SM_Prop_StreetSign_01a
+      value: StreetSign_03
+      objectReference: {fileID: 0}
+    - target: {fileID: 4744835289856869822, guid: afc6b7f3234475742adbbe5ab9f4e831, type: 3}
+      propertyPath: m_Name
+      value: SignModel
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3132,7 +3264,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8342371458081184658, guid: d8388d9136183d343bd4ddc0402e175f, type: 3}
       propertyPath: m_Name
-      value: PF_Prop_OilDrum_01a (12)
+      value: OilDrum_26
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3151,7 +3283,7 @@ GameObject:
   - component: {fileID: 129767686}
   - component: {fileID: 129767685}
   m_Layer: 0
-  m_Name: PointLight_01 (8)
+  m_Name: PointLight_18
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3507,7 +3639,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 3a5e56fb87dfc66498fa3ca9c0dcfb48, type: 2}
     - target: {fileID: 919132149155446097, guid: 03f1a54be250d3b409c9f5042f6c0891, type: 3}
       propertyPath: m_Name
-      value: SM_Prop_TrashCan_02a (1)
+      value: TrashCan_05
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -4174,7 +4306,7 @@ GameObject:
   - component: {fileID: 180421593}
   - component: {fileID: 180421592}
   m_Layer: 0
-  m_Name: PointLight_01 (16)
+  m_Name: PointLight_26
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4332,7 +4464,7 @@ GameObject:
   - component: {fileID: 189284891}
   - component: {fileID: 189284890}
   m_Layer: 0
-  m_Name: PointLight_01 (6)
+  m_Name: PointLight_16
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4730,7 +4862,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 698023810544783315, guid: d9e4f8f8ea31eff46b021e20fcc5008b, type: 3}
       propertyPath: m_Name
-      value: PF_Prop_WoodenPallet_01a (3)
+      value: WoodenPallet_15
       objectReference: {fileID: 0}
     - target: {fileID: 7915063437066982308, guid: d9e4f8f8ea31eff46b021e20fcc5008b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -4827,7 +4959,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8342371458081184658, guid: d8388d9136183d343bd4ddc0402e175f, type: 3}
       propertyPath: m_Name
-      value: PF_Prop_OilDrum_01a (13)
+      value: OilDrum_27
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -4884,7 +5016,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9163731560777048348, guid: 8415df9d9bbbcbf45a4862c76e6dcee6, type: 3}
       propertyPath: m_Name
-      value: SM_Prop_TrashPileLarge_01a (20)
+      value: TrashPileLarge_21
+      objectReference: {fileID: 0}
+    - target: {fileID: 9163731560777048348, guid: 8415df9d9bbbcbf45a4862c76e6dcee6, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -5755,7 +5891,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8771091787928289351, guid: 5faaa3216527b2e4788c750023c5750d, type: 3}
       propertyPath: m_Name
-      value: OldBuilding01_03 (4)
+      value: OldBuilding01_12
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -6115,7 +6251,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8771091787928289351, guid: 210c4246ef4a0294280cd90d1018ccab, type: 3}
       propertyPath: m_Name
-      value: SM_Prop_CardboardFloor_01a (1)
+      value: CardboardFloor_05
+      objectReference: {fileID: 0}
+    - target: {fileID: 3031609220515429044, guid: 210c4246ef4a0294280cd90d1018ccab, type: 3}
+      propertyPath: m_Name
+      value: Cardboard_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 3326940248762598266, guid: 210c4246ef4a0294280cd90d1018ccab, type: 3}
+      propertyPath: m_Name
+      value: Cardboard_02
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -6177,7 +6321,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7449782648777001352, guid: 59daa8228c4ecf041968b91456682f0e, type: 3}
       propertyPath: m_Name
-      value: SM_Prop_RockWall_01a (1)
+      value: RockWall_20
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -6550,7 +6694,7 @@ GameObject:
   - component: {fileID: 271617633}
   - component: {fileID: 271617632}
   m_Layer: 0
-  m_Name: PointLight_01 (1)
+  m_Name: PointLight_11
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6675,7 +6819,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 698023810544783315, guid: d9e4f8f8ea31eff46b021e20fcc5008b, type: 3}
       propertyPath: m_Name
-      value: PF_Prop_WoodenPallet_01a (1)
+      value: WoodenPallet_13
       objectReference: {fileID: 0}
     - target: {fileID: 7915063437066982308, guid: d9e4f8f8ea31eff46b021e20fcc5008b, type: 3}
       propertyPath: m_LocalScale.x
@@ -6857,7 +7001,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7449782648777001352, guid: 59daa8228c4ecf041968b91456682f0e, type: 3}
       propertyPath: m_Name
-      value: SM_Prop_RockWall_01a (18)
+      value: RockWall_37
       objectReference: {fileID: 0}
     - target: {fileID: 7449782648777001352, guid: 59daa8228c4ecf041968b91456682f0e, type: 3}
       propertyPath: m_Layer
@@ -7063,7 +7207,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8771091787928289351, guid: 5faaa3216527b2e4788c750023c5750d, type: 3}
       propertyPath: m_Name
-      value: OldBuilding01_03 (7)
+      value: OldBuilding01_15
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -7158,7 +7302,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 565395784611878288, guid: c6963b7c1804cb54fbce71cf67fda0ac, type: 3}
       propertyPath: m_Name
-      value: Dialogue_ManAndWomanTalking (3)
+      value: Dialogue_ManAndWomanTalk
       objectReference: {fileID: 0}
     - target: {fileID: 5999314408794196853, guid: c6963b7c1804cb54fbce71cf67fda0ac, type: 3}
       propertyPath: dialogue
@@ -7273,7 +7417,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8771091787928289351, guid: 5faaa3216527b2e4788c750023c5750d, type: 3}
       propertyPath: m_Name
-      value: OldBuilding01_03 (5)
+      value: OldBuilding01_13
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -7538,7 +7682,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 565395784611878288, guid: c6963b7c1804cb54fbce71cf67fda0ac, type: 3}
       propertyPath: m_Name
-      value: Dialogue_ThreeNPCTalking (2)
+      value: Dialogue_ThreeNPCsTalk
       objectReference: {fileID: 0}
     - target: {fileID: 5999314408794196853, guid: c6963b7c1804cb54fbce71cf67fda0ac, type: 3}
       propertyPath: dialogue
@@ -7979,7 +8123,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8771091787928289351, guid: 5faaa3216527b2e4788c750023c5750d, type: 3}
       propertyPath: m_Name
-      value: OldBuilding01_05 (1)
+      value: OldBuilding01_28
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -8206,7 +8350,7 @@ GameObject:
   - component: {fileID: 348413671}
   - component: {fileID: 348413670}
   m_Layer: 0
-  m_Name: PointLight_01 (19)
+  m_Name: PointLight_29
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -8755,7 +8899,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8771091787928289351, guid: 5faaa3216527b2e4788c750023c5750d, type: 3}
       propertyPath: m_Name
-      value: OldBuilding01_03 (6)
+      value: OldBuilding01_14
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -9054,7 +9198,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 698023810544783315, guid: d9e4f8f8ea31eff46b021e20fcc5008b, type: 3}
       propertyPath: m_Name
-      value: PF_Prop_WoodenPallet_01a (17)
+      value: WoodenPallet_29
       objectReference: {fileID: 0}
     - target: {fileID: 7915063437066982308, guid: d9e4f8f8ea31eff46b021e20fcc5008b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -10087,11 +10231,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8771091787928289351, guid: 210c4246ef4a0294280cd90d1018ccab, type: 3}
       propertyPath: m_Name
-      value: SM_Prop_CardboardFloor_01a
+      value: CardboardFloor_04
       objectReference: {fileID: 0}
     - target: {fileID: 8771091787928289351, guid: 210c4246ef4a0294280cd90d1018ccab, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 3031609220515429044, guid: 210c4246ef4a0294280cd90d1018ccab, type: 3}
+      propertyPath: m_Name
+      value: Cardboard_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 3326940248762598266, guid: 210c4246ef4a0294280cd90d1018ccab, type: 3}
+      propertyPath: m_Name
+      value: Cardboard_02
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -10393,7 +10545,7 @@ AudioSource:
   m_PlayOnAwake: 1
   m_Volume: 0.331
   m_Pitch: 1
-  Loop: 0
+  Loop: 1
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
@@ -10505,7 +10657,7 @@ AudioSource:
   m_PlayOnAwake: 1
   m_Volume: 0.632
   m_Pitch: 1
-  Loop: 0
+  Loop: 1
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
@@ -10637,11 +10789,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3414859980291799314, guid: afc6b7f3234475742adbbe5ab9f4e831, type: 3}
       propertyPath: m_Name
-      value: SM_Prop_StreetSign_01a (1)
+      value: StreetSign_04
       objectReference: {fileID: 0}
     - target: {fileID: 3414859980291799314, guid: afc6b7f3234475742adbbe5ab9f4e831, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 4744835289856869822, guid: afc6b7f3234475742adbbe5ab9f4e831, type: 3}
+      propertyPath: m_Name
+      value: SignModel
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -10731,7 +10887,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 75c48182cc6d94244acc8445cb42bf14, type: 2}
     - target: {fileID: 919132149155446097, guid: d4afdb212d09c9243989933c7d1f3f8e, type: 3}
       propertyPath: m_Name
-      value: SM_Prop_ParkBench_01a
+      value: ParkBench_05
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -10845,7 +11001,7 @@ GameObject:
   - component: {fileID: 432252068}
   - component: {fileID: 432252067}
   m_Layer: 0
-  m_Name: PointLight_09 (5)
+  m_Name: PointLight_36
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -11079,11 +11235,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3414859980291799314, guid: afc6b7f3234475742adbbe5ab9f4e831, type: 3}
       propertyPath: m_Name
-      value: SM_Prop_StreetSign_01a (2)
+      value: StreetSign_05
       objectReference: {fileID: 0}
     - target: {fileID: 3414859980291799314, guid: afc6b7f3234475742adbbe5ab9f4e831, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 4744835289856869822, guid: afc6b7f3234475742adbbe5ab9f4e831, type: 3}
+      propertyPath: m_Name
+      value: SignModel
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -11185,7 +11345,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8771091787928289351, guid: 5faaa3216527b2e4788c750023c5750d, type: 3}
       propertyPath: m_Name
-      value: OldBuilding01_03 (8)
+      value: OldBuilding01_16
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -11930,7 +12090,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4092984304417332890, guid: def7a44a9e7684f4ab8409a0568809fc, type: 3}
       propertyPath: m_Name
-      value: PF_Prop_Container_01a (1)
+      value: Container_02
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -12037,7 +12197,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8771091787928289351, guid: 5faaa3216527b2e4788c750023c5750d, type: 3}
       propertyPath: m_Name
-      value: OldBuilding01_03 (2)
+      value: OldBuilding01_10
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -12231,7 +12391,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9163731560777048348, guid: 8415df9d9bbbcbf45a4862c76e6dcee6, type: 3}
       propertyPath: m_Name
-      value: SM_Prop_TrashPileLarge_01a
+      value: TrashPileLarge_01
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -12286,7 +12446,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4730370009950917960, guid: 79728c21d3e6543439a178bc83ce314e, type: 3}
       propertyPath: m_Name
-      value: SK_Gunman (1)
+      value: Gunman_02
       objectReference: {fileID: 0}
     - target: {fileID: 5399383685058875378, guid: 79728c21d3e6543439a178bc83ce314e, type: 3}
       propertyPath: m_LocalPosition.x
@@ -12431,7 +12591,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2393038710957747942, guid: 4f8aac98386d9854887bd109b34feffd, type: 3}
       propertyPath: m_Name
-      value: OldBuilding03_01 (1)
+      value: OldBuilding03_04
       objectReference: {fileID: 0}
     - target: {fileID: 2393038710957747942, guid: 4f8aac98386d9854887bd109b34feffd, type: 3}
       propertyPath: m_Layer
@@ -13350,7 +13510,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 698023810544783315, guid: d9e4f8f8ea31eff46b021e20fcc5008b, type: 3}
       propertyPath: m_Name
-      value: PF_Prop_WoodenPallet_01a (2)
+      value: WoodenPallet_14
       objectReference: {fileID: 0}
     - target: {fileID: 7915063437066982308, guid: d9e4f8f8ea31eff46b021e20fcc5008b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -14044,7 +14204,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9163731560777048348, guid: 8415df9d9bbbcbf45a4862c76e6dcee6, type: 3}
       propertyPath: m_Name
-      value: SM_Prop_TrashPileLarge_01a (8)
+      value: TrashPileLarge_09
       objectReference: {fileID: 0}
     - target: {fileID: 9163731560777048348, guid: 8415df9d9bbbcbf45a4862c76e6dcee6, type: 3}
       propertyPath: m_Layer
@@ -14155,7 +14315,7 @@ GameObject:
   - component: {fileID: 554761071}
   - component: {fileID: 554761070}
   m_Layer: 0
-  m_Name: PointLight_01 (21)
+  m_Name: PointLight_31
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -14534,7 +14694,7 @@ GameObject:
   - component: {fileID: 580625264}
   - component: {fileID: 580625263}
   m_Layer: 0
-  m_Name: PointLight_01 (3)
+  m_Name: PointLight_13
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -14834,7 +14994,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: ca8e6d1747e8bef4fac933f966b8b49f, type: 3}
       propertyPath: m_Name
-      value: VentConnectorClosed_02 (1)
+      value: VentConnectorClosed_03
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: ca8e6d1747e8bef4fac933f966b8b49f, type: 3}
       propertyPath: m_Layer
@@ -14938,7 +15098,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7449782648777001352, guid: 59daa8228c4ecf041968b91456682f0e, type: 3}
       propertyPath: m_Name
-      value: SM_Prop_RockWall_01a (15)
+      value: RockWall_34
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -14989,7 +15149,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 698023810544783315, guid: d9e4f8f8ea31eff46b021e20fcc5008b, type: 3}
       propertyPath: m_Name
-      value: PF_Prop_WoodenPallet_01a (8)
+      value: WoodenPallet_20
       objectReference: {fileID: 0}
     - target: {fileID: 7915063437066982308, guid: d9e4f8f8ea31eff46b021e20fcc5008b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -15106,7 +15266,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8771091787928289351, guid: 5faaa3216527b2e4788c750023c5750d, type: 3}
       propertyPath: m_Name
-      value: OldBuilding01_08 (4)
+      value: OldBuilding01_37
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -15377,7 +15537,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8771091787928289351, guid: 5faaa3216527b2e4788c750023c5750d, type: 3}
       propertyPath: m_Name
-      value: OldBuilding01_03 (9)
+      value: OldBuilding01_17
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -15488,7 +15648,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8771091787928289351, guid: 5faaa3216527b2e4788c750023c5750d, type: 3}
       propertyPath: m_Name
-      value: OldBuilding01_04 (1)
+      value: OldBuilding01_23
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -15704,7 +15864,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 698023810544783315, guid: d9e4f8f8ea31eff46b021e20fcc5008b, type: 3}
       propertyPath: m_Name
-      value: PF_Prop_WoodenPallet_01a (5)
+      value: WoodenPallet_17
       objectReference: {fileID: 0}
     - target: {fileID: 7915063437066982308, guid: d9e4f8f8ea31eff46b021e20fcc5008b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -16809,7 +16969,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7449782648777001352, guid: ce481e0cd9d6f434ba741e7aab585ebc, type: 3}
       propertyPath: m_Name
-      value: OldBuilding04_02 (6)
+      value: OldBuilding04_10
       objectReference: {fileID: 0}
     - target: {fileID: 7449782648777001352, guid: ce481e0cd9d6f434ba741e7aab585ebc, type: 3}
       propertyPath: m_Layer
@@ -16904,7 +17064,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8342371458081184658, guid: d8388d9136183d343bd4ddc0402e175f, type: 3}
       propertyPath: m_Name
-      value: PF_Prop_OilDrum_01a (3)
+      value: OilDrum_17
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -17117,7 +17277,135 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8771091787928289351, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
       propertyPath: m_Name
-      value: "AtArabas\u0131V3 (1)"
+      value: HorseCart_02
+      objectReference: {fileID: 0}
+    - target: {fileID: -9194956587703205327, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: DoorHinge_03
+      objectReference: {fileID: 0}
+    - target: {fileID: -7539008317061606914, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: Bolts
+      objectReference: {fileID: 0}
+    - target: {fileID: -7423292665395797079, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: RearAxle
+      objectReference: {fileID: 0}
+    - target: {fileID: -6112224130079917507, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: DriverSeatCushion
+      objectReference: {fileID: 0}
+    - target: {fileID: -6019506194412061455, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: Brace_02
+      objectReference: {fileID: 0}
+    - target: {fileID: -6015795630693013532, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: EmptyNode
+      objectReference: {fileID: 0}
+    - target: {fileID: -4990196706659994949, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: DoorHandle_01
+      objectReference: {fileID: 0}
+    - target: {fileID: -4327459421183558536, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: DoorHandle_02
+      objectReference: {fileID: 0}
+    - target: {fileID: -3431045665771402271, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: LeafSprings_02
+      objectReference: {fileID: 0}
+    - target: {fileID: -3180050939096312747, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: DriverSeatRail
+      objectReference: {fileID: 0}
+    - target: {fileID: -2633545752863231247, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: Brace_01
+      objectReference: {fileID: 0}
+    - target: {fileID: -2599873265213217301, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: DoorHinge_01
+      objectReference: {fileID: 0}
+    - target: {fileID: -2111765933812610180, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: Hood
+      objectReference: {fileID: 0}
+    - target: {fileID: -2013863567698460154, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: DriverSeatBack
+      objectReference: {fileID: 0}
+    - target: {fileID: -1664034477188847322, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: AxleClamps
+      objectReference: {fileID: 0}
+    - target: {fileID: -1488240583194944360, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: TurningRing
+      objectReference: {fileID: 0}
+    - target: {fileID: -549657192374217041, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: FrontBody
+      objectReference: {fileID: 0}
+    - target: {fileID: -363014699383495178, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: DoorHandlePlate_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 937883348665177325, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: LeafSprings_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 983229589246498945, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: DriverSeatBase
+      objectReference: {fileID: 0}
+    - target: {fileID: 1289796849342039391, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: RearWheelHubs
+      objectReference: {fileID: 0}
+    - target: {fileID: 1914678736607767849, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: Door_02
+      objectReference: {fileID: 0}
+    - target: {fileID: 2569164660406035420, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: RearWheels
+      objectReference: {fileID: 0}
+    - target: {fileID: 4112044755523718325, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: Cabin
+      objectReference: {fileID: 0}
+    - target: {fileID: 4830590874818789711, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: DoorHinge_04
+      objectReference: {fileID: 0}
+    - target: {fileID: 5589165446427543880, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: Door_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 5964836965935786790, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: DoorHandlePlate_02
+      objectReference: {fileID: 0}
+    - target: {fileID: 6128893958182366200, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: Bracket
+      objectReference: {fileID: 0}
+    - target: {fileID: 7181854362740774065, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: FrontWheels
+      objectReference: {fileID: 0}
+    - target: {fileID: 7462295555914084348, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: FrontAxle
+      objectReference: {fileID: 0}
+    - target: {fileID: 8771570080469632000, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: DoorHinge_02
+      objectReference: {fileID: 0}
+    - target: {fileID: 9078206901791551878, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: FrontWheelHubs
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -17180,7 +17468,7 @@ GameObject:
   - component: {fileID: 693353359}
   - component: {fileID: 693353358}
   m_Layer: 0
-  m_Name: PointLight_01 (2)
+  m_Name: PointLight_12
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -17307,7 +17595,7 @@ GameObject:
   - component: {fileID: 696074107}
   - component: {fileID: 696074106}
   m_Layer: 0
-  m_Name: PointLight_01 (11)
+  m_Name: PointLight_21
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -17748,7 +18036,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -1410533004412215396, guid: 8c70cdcc19a2e27448acd5a573e7540f, type: 3}
       propertyPath: m_Name
-      value: SM_Prop_TrashBag_01a
+      value: TrashBag_04
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -17839,7 +18127,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: d0e8faa9aa0f9a3418e1f6152dd93089, type: 2}
     - target: {fileID: 919132149155446097, guid: 377ea432a6a252d4084debc7ca735d37, type: 3}
       propertyPath: m_Name
-      value: SK_Gunman (2)
+      value: Gunman_03
       objectReference: {fileID: 0}
     - target: {fileID: 5362880839058088821, guid: 377ea432a6a252d4084debc7ca735d37, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
@@ -18118,7 +18406,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8771091787928289351, guid: 5faaa3216527b2e4788c750023c5750d, type: 3}
       propertyPath: m_Name
-      value: OldBuilding01_04 (2)
+      value: OldBuilding01_24
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -18230,7 +18518,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8771091787928289351, guid: 5faaa3216527b2e4788c750023c5750d, type: 3}
       propertyPath: m_Name
-      value: OldBuilding01_03 (11)
+      value: OldBuilding01_19
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -18485,7 +18773,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3557694955480225060, guid: fde7ebce7a763ae419f488601ad116c6, type: 3}
       propertyPath: m_Name
-      value: StoneRoad_09 (1)
+      value: StoneRoad_57
       objectReference: {fileID: 0}
     - target: {fileID: 3557694955480225060, guid: fde7ebce7a763ae419f488601ad116c6, type: 3}
       propertyPath: m_Layer
@@ -18540,7 +18828,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2393038710957747942, guid: 4f8aac98386d9854887bd109b34feffd, type: 3}
       propertyPath: m_Name
-      value: OldBuilding03_03 (1)
+      value: OldBuilding03_05
       objectReference: {fileID: 0}
     - target: {fileID: 2393038710957747942, guid: 4f8aac98386d9854887bd109b34feffd, type: 3}
       propertyPath: m_Layer
@@ -18810,7 +19098,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8771091787928289351, guid: 5faaa3216527b2e4788c750023c5750d, type: 3}
       propertyPath: m_Name
-      value: OldBuilding01_03 (14)
+      value: OldBuilding01_22
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -19093,7 +19381,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7449782648777001352, guid: 59daa8228c4ecf041968b91456682f0e, type: 3}
       propertyPath: m_Name
-      value: SM_Prop_RockWall_01a (4)
+      value: RockWall_23
       objectReference: {fileID: 0}
     - target: {fileID: 7449782648777001352, guid: 59daa8228c4ecf041968b91456682f0e, type: 3}
       propertyPath: m_Layer
@@ -19745,7 +20033,135 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8771091787928289351, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
       propertyPath: m_Name
-      value: "AtArabas\u0131V3 (2)"
+      value: HorseCart_03
+      objectReference: {fileID: 0}
+    - target: {fileID: -9194956587703205327, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: DoorHinge_03
+      objectReference: {fileID: 0}
+    - target: {fileID: -7539008317061606914, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: Bolts
+      objectReference: {fileID: 0}
+    - target: {fileID: -7423292665395797079, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: RearAxle
+      objectReference: {fileID: 0}
+    - target: {fileID: -6112224130079917507, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: DriverSeatCushion
+      objectReference: {fileID: 0}
+    - target: {fileID: -6019506194412061455, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: Brace_02
+      objectReference: {fileID: 0}
+    - target: {fileID: -6015795630693013532, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: EmptyNode
+      objectReference: {fileID: 0}
+    - target: {fileID: -4990196706659994949, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: DoorHandle_01
+      objectReference: {fileID: 0}
+    - target: {fileID: -4327459421183558536, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: DoorHandle_02
+      objectReference: {fileID: 0}
+    - target: {fileID: -3431045665771402271, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: LeafSprings_02
+      objectReference: {fileID: 0}
+    - target: {fileID: -3180050939096312747, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: DriverSeatRail
+      objectReference: {fileID: 0}
+    - target: {fileID: -2633545752863231247, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: Brace_01
+      objectReference: {fileID: 0}
+    - target: {fileID: -2599873265213217301, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: DoorHinge_01
+      objectReference: {fileID: 0}
+    - target: {fileID: -2111765933812610180, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: Hood
+      objectReference: {fileID: 0}
+    - target: {fileID: -2013863567698460154, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: DriverSeatBack
+      objectReference: {fileID: 0}
+    - target: {fileID: -1664034477188847322, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: AxleClamps
+      objectReference: {fileID: 0}
+    - target: {fileID: -1488240583194944360, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: TurningRing
+      objectReference: {fileID: 0}
+    - target: {fileID: -549657192374217041, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: FrontBody
+      objectReference: {fileID: 0}
+    - target: {fileID: -363014699383495178, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: DoorHandlePlate_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 937883348665177325, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: LeafSprings_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 983229589246498945, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: DriverSeatBase
+      objectReference: {fileID: 0}
+    - target: {fileID: 1289796849342039391, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: RearWheelHubs
+      objectReference: {fileID: 0}
+    - target: {fileID: 1914678736607767849, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: Door_02
+      objectReference: {fileID: 0}
+    - target: {fileID: 2569164660406035420, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: RearWheels
+      objectReference: {fileID: 0}
+    - target: {fileID: 4112044755523718325, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: Cabin
+      objectReference: {fileID: 0}
+    - target: {fileID: 4830590874818789711, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: DoorHinge_04
+      objectReference: {fileID: 0}
+    - target: {fileID: 5589165446427543880, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: Door_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 5964836965935786790, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: DoorHandlePlate_02
+      objectReference: {fileID: 0}
+    - target: {fileID: 6128893958182366200, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: Bracket
+      objectReference: {fileID: 0}
+    - target: {fileID: 7181854362740774065, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: FrontWheels
+      objectReference: {fileID: 0}
+    - target: {fileID: 7462295555914084348, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: FrontAxle
+      objectReference: {fileID: 0}
+    - target: {fileID: 8771570080469632000, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: DoorHinge_02
+      objectReference: {fileID: 0}
+    - target: {fileID: 9078206901791551878, guid: a7f452d21b3c2794aaa0297ce211c87c, type: 3}
+      propertyPath: m_Name
+      value: FrontWheelHubs
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -20571,7 +20987,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4092984304417332890, guid: def7a44a9e7684f4ab8409a0568809fc, type: 3}
       propertyPath: m_Name
-      value: PF_Prop_Container_01a (4)
+      value: Container_05
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -20661,7 +21077,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 565395784611878288, guid: c6963b7c1804cb54fbce71cf67fda0ac, type: 3}
       propertyPath: m_Name
-      value: Dialogue_TwoNPCTalking (1)
+      value: Dialogue_NPCMan_05a
       objectReference: {fileID: 0}
     - target: {fileID: 5999314408794196853, guid: c6963b7c1804cb54fbce71cf67fda0ac, type: 3}
       propertyPath: dialogue
@@ -20789,7 +21205,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 698023810544783315, guid: d9e4f8f8ea31eff46b021e20fcc5008b, type: 3}
       propertyPath: m_Name
-      value: PF_Prop_WoodenPallet_01a (15)
+      value: WoodenPallet_27
       objectReference: {fileID: 0}
     - target: {fileID: 7915063437066982308, guid: d9e4f8f8ea31eff46b021e20fcc5008b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -20854,7 +21270,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3254264666982604603, guid: 539f68f5c11ed064480c5d2ce03d335c, type: 3}
       propertyPath: m_Name
-      value: PF_Wife (1)
+      value: MafiaWife_02
       objectReference: {fileID: 0}
     - target: {fileID: 4416910681544195939, guid: 539f68f5c11ed064480c5d2ce03d335c, type: 3}
       propertyPath: m_LocalPosition.x
@@ -21417,7 +21833,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6376390117566906871, guid: 6435411250f77e449812115676705bdd, type: 3}
       propertyPath: m_Name
-      value: SK_Outlow (3)
+      value: Outlaw_04
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -21549,7 +21965,7 @@ GameObject:
   - component: {fileID: 858270335}
   - component: {fileID: 858270334}
   m_Layer: 0
-  m_Name: PointLight_09 (4)
+  m_Name: PointLight_35
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -21734,7 +22150,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8771091787928289351, guid: 5faaa3216527b2e4788c750023c5750d, type: 3}
       propertyPath: m_Name
-      value: OldBuilding01_08 (5)
+      value: OldBuilding01_38
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -21825,7 +22241,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8342371458081184658, guid: d8388d9136183d343bd4ddc0402e175f, type: 3}
       propertyPath: m_Name
-      value: PF_Prop_OilDrum_01a (10)
+      value: OilDrum_24
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -21891,7 +22307,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9118743881176823193, guid: fa6f5c6fe0c0036488596edfd5072c5d, type: 3}
       propertyPath: m_Name
-      value: StreetLamp_03 (5)
+      value: StreetLamp_10
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -22736,7 +23152,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8342371458081184658, guid: d8388d9136183d343bd4ddc0402e175f, type: 3}
       propertyPath: m_Name
-      value: PF_Prop_OilDrum_01a (6)
+      value: OilDrum_20
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -22910,7 +23326,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9163731560777048348, guid: 8415df9d9bbbcbf45a4862c76e6dcee6, type: 3}
       propertyPath: m_Name
-      value: SM_Prop_TrashPileLarge_01a (21)
+      value: TrashPileLarge_22
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -22997,7 +23413,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9163731560777048348, guid: 8415df9d9bbbcbf45a4862c76e6dcee6, type: 3}
       propertyPath: m_Name
-      value: SM_Prop_TrashPileLarge_01a (10)
+      value: TrashPileLarge_11
+      objectReference: {fileID: 0}
+    - target: {fileID: 9163731560777048348, guid: 8415df9d9bbbcbf45a4862c76e6dcee6, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -23104,7 +23524,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8771091787928289351, guid: 5faaa3216527b2e4788c750023c5750d, type: 3}
       propertyPath: m_Name
-      value: OldBuilding01_08 (3)
+      value: OldBuilding01_36
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -23195,7 +23615,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9163731560777048348, guid: 8415df9d9bbbcbf45a4862c76e6dcee6, type: 3}
       propertyPath: m_Name
-      value: SM_Prop_TrashPileLarge_01a (18)
+      value: TrashPileLarge_19
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -23373,7 +23793,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9163731560777048348, guid: 8415df9d9bbbcbf45a4862c76e6dcee6, type: 3}
       propertyPath: m_Name
-      value: SM_Prop_TrashPileLarge_01a (7)
+      value: TrashPileLarge_08
+      objectReference: {fileID: 0}
+    - target: {fileID: 9163731560777048348, guid: 8415df9d9bbbcbf45a4862c76e6dcee6, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -23680,7 +24104,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8771091787928289351, guid: 5faaa3216527b2e4788c750023c5750d, type: 3}
       propertyPath: m_Name
-      value: OldBuilding01_08 (6)
+      value: OldBuilding01_39
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -23835,7 +24259,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8342371458081184658, guid: d8388d9136183d343bd4ddc0402e175f, type: 3}
       propertyPath: m_Name
-      value: PF_Prop_OilDrum_01a (23)
+      value: OilDrum_37
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -23998,7 +24422,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9163731560777048348, guid: 8415df9d9bbbcbf45a4862c76e6dcee6, type: 3}
       propertyPath: m_Name
-      value: SM_Prop_TrashPileLarge_01a (1)
+      value: TrashPileLarge_02
+      objectReference: {fileID: 0}
+    - target: {fileID: 9163731560777048348, guid: 8415df9d9bbbcbf45a4862c76e6dcee6, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -24120,7 +24548,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9118743881176823193, guid: fa6f5c6fe0c0036488596edfd5072c5d, type: 3}
       propertyPath: m_Name
-      value: StreetLamp_03 (4)
+      value: StreetLamp_09
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -24288,7 +24716,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8771091787928289351, guid: 5faaa3216527b2e4788c750023c5750d, type: 3}
       propertyPath: m_Name
-      value: OldBuilding01_08 (7)
+      value: OldBuilding01_40
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -24422,7 +24850,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7449782648777001352, guid: ce481e0cd9d6f434ba741e7aab585ebc, type: 3}
       propertyPath: m_Name
-      value: OldBuilding04_03 (1)
+      value: OldBuilding04_11
       objectReference: {fileID: 0}
     - target: {fileID: 7449782648777001352, guid: ce481e0cd9d6f434ba741e7aab585ebc, type: 3}
       propertyPath: m_Layer
@@ -24576,7 +25004,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 698023810544783315, guid: d9e4f8f8ea31eff46b021e20fcc5008b, type: 3}
       propertyPath: m_Name
-      value: PF_Prop_WoodenPallet_01a (13)
+      value: WoodenPallet_25
       objectReference: {fileID: 0}
     - target: {fileID: 7915063437066982308, guid: d9e4f8f8ea31eff46b021e20fcc5008b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -24716,7 +25144,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9163731560777048348, guid: 8415df9d9bbbcbf45a4862c76e6dcee6, type: 3}
       propertyPath: m_Name
-      value: SM_Prop_TrashPileLarge_01a (19)
+      value: TrashPileLarge_20
+      objectReference: {fileID: 0}
+    - target: {fileID: 9163731560777048348, guid: 8415df9d9bbbcbf45a4862c76e6dcee6, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -24864,7 +25296,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9118743881176823193, guid: fa6f5c6fe0c0036488596edfd5072c5d, type: 3}
       propertyPath: m_Name
-      value: StreetLamp_03 (7)
+      value: StreetLamp_12
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -25197,7 +25629,7 @@ GameObject:
   - component: {fileID: 1011113751}
   - component: {fileID: 1011113750}
   m_Layer: 0
-  m_Name: PointLight_01 (17)
+  m_Name: PointLight_27
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -25439,7 +25871,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8342371458081184658, guid: d8388d9136183d343bd4ddc0402e175f, type: 3}
       propertyPath: m_Name
-      value: PF_Prop_OilDrum_01a
+      value: OilDrum_14
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -25522,7 +25954,7 @@ GameObject:
   - component: {fileID: 1028557719}
   - component: {fileID: 1028557718}
   m_Layer: 0
-  m_Name: PointLight_09 (3)
+  m_Name: PointLight_34
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -26008,7 +26440,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8771091787928289351, guid: 5faaa3216527b2e4788c750023c5750d, type: 3}
       propertyPath: m_Name
-      value: OldBuilding01_08 (1)
+      value: OldBuilding01_34
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -26616,7 +27048,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8771091787928289351, guid: 5faaa3216527b2e4788c750023c5750d, type: 3}
       propertyPath: m_Name
-      value: OldBuilding01_05 (2)
+      value: OldBuilding01_29
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -26669,7 +27101,7 @@ GameObject:
   - component: {fileID: 1063074886}
   - component: {fileID: 1063074885}
   m_Layer: 0
-  m_Name: PointLight_01 (18)
+  m_Name: PointLight_28
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -27139,7 +27571,7 @@ GameObject:
   - component: {fileID: 1074906311}
   - component: {fileID: 1074906310}
   m_Layer: 0
-  m_Name: PointLight_01 (15)
+  m_Name: PointLight_25
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -27304,7 +27736,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4092984304417332890, guid: def7a44a9e7684f4ab8409a0568809fc, type: 3}
       propertyPath: m_Name
-      value: PF_Prop_Container_01a
+      value: Container_01
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -27353,7 +27785,7 @@ GameObject:
   - component: {fileID: 1078514253}
   - component: {fileID: 1078514252}
   m_Layer: 8
-  m_Name: PostBoxTop_05 (1)
+  m_Name: PostBoxTop_07
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -27593,7 +28025,7 @@ GameObject:
   - component: {fileID: 1084931710}
   - component: {fileID: 1084931709}
   m_Layer: 0
-  m_Name: PointLight_09 (1)
+  m_Name: PointLight_32
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -27758,7 +28190,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8342371458081184658, guid: d8388d9136183d343bd4ddc0402e175f, type: 3}
       propertyPath: m_Name
-      value: PF_Prop_OilDrum_01a (21)
+      value: OilDrum_35
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -27852,7 +28284,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7449782648777001352, guid: 59daa8228c4ecf041968b91456682f0e, type: 3}
       propertyPath: m_Name
-      value: SM_Prop_RockWall_01a (6)
+      value: RockWall_25
       objectReference: {fileID: 0}
     - target: {fileID: 7449782648777001352, guid: 59daa8228c4ecf041968b91456682f0e, type: 3}
       propertyPath: m_Layer
@@ -28420,7 +28852,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8771091787928289351, guid: 5faaa3216527b2e4788c750023c5750d, type: 3}
       propertyPath: m_Name
-      value: OldBuilding01_03 (13)
+      value: OldBuilding01_21
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -28807,7 +29239,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8342371458081184658, guid: d8388d9136183d343bd4ddc0402e175f, type: 3}
       propertyPath: m_Name
-      value: PF_Prop_OilDrum_01a (2)
+      value: OilDrum_16
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -29181,7 +29613,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4092984304417332890, guid: def7a44a9e7684f4ab8409a0568809fc, type: 3}
       propertyPath: m_Name
-      value: PF_Prop_Container_01a (6)
+      value: Container_07
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -29587,7 +30019,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9163731560777048348, guid: 8415df9d9bbbcbf45a4862c76e6dcee6, type: 3}
       propertyPath: m_Name
-      value: SM_Prop_TrashPileLarge_01a (5)
+      value: TrashPileLarge_06
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -29770,7 +30202,7 @@ GameObject:
   - component: {fileID: 1170376100}
   - component: {fileID: 1170376099}
   m_Layer: 0
-  m_Name: PointLight_01 (9)
+  m_Name: PointLight_19
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -30186,7 +30618,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7449782648777001352, guid: ce481e0cd9d6f434ba741e7aab585ebc, type: 3}
       propertyPath: m_Name
-      value: OldBuilding04_02 (4)
+      value: OldBuilding04_08
       objectReference: {fileID: 0}
     - target: {fileID: 7449782648777001352, guid: ce481e0cd9d6f434ba741e7aab585ebc, type: 3}
       propertyPath: m_Layer
@@ -30281,7 +30713,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9163731560777048348, guid: 8415df9d9bbbcbf45a4862c76e6dcee6, type: 3}
       propertyPath: m_Name
-      value: SM_Prop_TrashPileLarge_01a (16)
+      value: TrashPileLarge_17
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -30968,7 +31400,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4092984304417332890, guid: def7a44a9e7684f4ab8409a0568809fc, type: 3}
       propertyPath: m_Name
-      value: PF_Prop_Container_01a (5)
+      value: Container_06
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -31222,7 +31654,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7449782648777001352, guid: 59daa8228c4ecf041968b91456682f0e, type: 3}
       propertyPath: m_Name
-      value: SM_Prop_RockWall_01a (17)
+      value: RockWall_36
       objectReference: {fileID: 0}
     - target: {fileID: 7449782648777001352, guid: 59daa8228c4ecf041968b91456682f0e, type: 3}
       propertyPath: m_Layer
@@ -31286,7 +31718,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9163731560777048348, guid: 8415df9d9bbbcbf45a4862c76e6dcee6, type: 3}
       propertyPath: m_Name
-      value: SM_Prop_TrashPileLarge_01a (6)
+      value: TrashPileLarge_07
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -31381,7 +31813,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7449782648777001352, guid: 59daa8228c4ecf041968b91456682f0e, type: 3}
       propertyPath: m_Name
-      value: SM_Prop_RockWall_01a (10)
+      value: RockWall_29
       objectReference: {fileID: 0}
     - target: {fileID: 7449782648777001352, guid: 59daa8228c4ecf041968b91456682f0e, type: 3}
       propertyPath: m_Layer
@@ -31901,7 +32333,7 @@ GameObject:
   - component: {fileID: 1259227786}
   - component: {fileID: 1259227785}
   m_Layer: 0
-  m_Name: PointLight_01 (7)
+  m_Name: PointLight_17
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -32098,7 +32530,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 698023810544783315, guid: d9e4f8f8ea31eff46b021e20fcc5008b, type: 3}
       propertyPath: m_Name
-      value: PF_Prop_WoodenPallet_01a (12)
+      value: WoodenPallet_24
       objectReference: {fileID: 0}
     - target: {fileID: 7915063437066982308, guid: d9e4f8f8ea31eff46b021e20fcc5008b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -32377,7 +32809,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 75c48182cc6d94244acc8445cb42bf14, type: 2}
     - target: {fileID: 919132149155446097, guid: d4afdb212d09c9243989933c7d1f3f8e, type: 3}
       propertyPath: m_Name
-      value: SM_Prop_ParkBench_01a (1)
+      value: ParkBench_06
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -32615,7 +33047,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7449782648777001352, guid: 59daa8228c4ecf041968b91456682f0e, type: 3}
       propertyPath: m_Name
-      value: SM_Prop_RockWall_01a (2)
+      value: RockWall_21
       objectReference: {fileID: 0}
     - target: {fileID: 7449782648777001352, guid: 59daa8228c4ecf041968b91456682f0e, type: 3}
       propertyPath: m_Layer
@@ -33032,7 +33464,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7449782648777001352, guid: 59daa8228c4ecf041968b91456682f0e, type: 3}
       propertyPath: m_Name
-      value: SM_Prop_RockWall_01a (7)
+      value: RockWall_26
       objectReference: {fileID: 0}
     - target: {fileID: 7449782648777001352, guid: 59daa8228c4ecf041968b91456682f0e, type: 3}
       propertyPath: m_Layer
@@ -33237,7 +33669,7 @@ GameObject:
   - component: {fileID: 1312874316}
   - component: {fileID: 1312874315}
   m_Layer: 0
-  m_Name: PointLight_01 (5)
+  m_Name: PointLight_15
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -33623,7 +34055,7 @@ GameObject:
   - component: {fileID: 1321068950}
   - component: {fileID: 1321068949}
   m_Layer: 0
-  m_Name: PointLight_09 (2)
+  m_Name: PointLight_33
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -33879,7 +34311,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8342371458081184658, guid: d8388d9136183d343bd4ddc0402e175f, type: 3}
       propertyPath: m_Name
-      value: PF_Prop_OilDrum_01a (7)
+      value: OilDrum_21
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -34403,7 +34835,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7449782648777001352, guid: 59daa8228c4ecf041968b91456682f0e, type: 3}
       propertyPath: m_Name
-      value: SM_Prop_RockWall_01a (8)
+      value: RockWall_27
       objectReference: {fileID: 0}
     - target: {fileID: 7449782648777001352, guid: 59daa8228c4ecf041968b91456682f0e, type: 3}
       propertyPath: m_Layer
@@ -34458,8 +34890,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.4, y: 1, z: 2}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 0.54732996, y: 1, z: 2}
+  m_Center: {x: 0.07366502, y: 2.9730256e-11, z: 4.1943036e-13}
 --- !u!1001 &1358932423
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -34514,7 +34946,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 3a5e56fb87dfc66498fa3ca9c0dcfb48, type: 2}
     - target: {fileID: 919132149155446097, guid: 03f1a54be250d3b409c9f5042f6c0891, type: 3}
       propertyPath: m_Name
-      value: SM_Prop_TrashCan_02a (2)
+      value: TrashCan_06
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 03f1a54be250d3b409c9f5042f6c0891, type: 3}
       propertyPath: m_Layer
@@ -34745,7 +35177,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9163731560777048348, guid: 8415df9d9bbbcbf45a4862c76e6dcee6, type: 3}
       propertyPath: m_Name
-      value: SM_Prop_TrashPileLarge_01a (14)
+      value: TrashPileLarge_15
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -34856,7 +35288,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6376390117566906871, guid: 6435411250f77e449812115676705bdd, type: 3}
       propertyPath: m_Name
-      value: SK_Outlow
+      value: Outlaw_01
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -35026,7 +35458,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8771091787928289351, guid: 5faaa3216527b2e4788c750023c5750d, type: 3}
       propertyPath: m_Name
-      value: OldBuilding01_03 (10)
+      value: OldBuilding01_18
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -35295,7 +35727,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 4682bb5b047493849804c7961ae12ddf, type: 3}
       propertyPath: m_Name
-      value: SM_Prop_BirdNest_01a
+      value: BirdNest_04
+      objectReference: {fileID: 0}
+    - target: {fileID: -6200779044915245068, guid: 4682bb5b047493849804c7961ae12ddf, type: 3}
+      propertyPath: m_Name
+      value: BirdNestLOD1
+      objectReference: {fileID: 0}
+    - target: {fileID: 697985510826288046, guid: 4682bb5b047493849804c7961ae12ddf, type: 3}
+      propertyPath: m_Name
+      value: BirdNestLOD0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4476169375297087029, guid: 4682bb5b047493849804c7961ae12ddf, type: 3}
+      propertyPath: m_Name
+      value: BirdNestLOD2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -35352,7 +35796,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7449782648777001352, guid: 59daa8228c4ecf041968b91456682f0e, type: 3}
       propertyPath: m_Name
-      value: SM_Prop_RockWall_01a (12)
+      value: RockWall_31
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -36024,7 +36468,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4730370009950917960, guid: 79728c21d3e6543439a178bc83ce314e, type: 3}
       propertyPath: m_Name
-      value: SK_Gunman
+      value: Gunman_01
       objectReference: {fileID: 0}
     - target: {fileID: 5399383685058875378, guid: 79728c21d3e6543439a178bc83ce314e, type: 3}
       propertyPath: m_LocalPosition.x
@@ -36414,7 +36858,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9163731560777048348, guid: 8415df9d9bbbcbf45a4862c76e6dcee6, type: 3}
       propertyPath: m_Name
-      value: SM_Prop_TrashPileLarge_01a (4)
+      value: TrashPileLarge_05
+      objectReference: {fileID: 0}
+    - target: {fileID: 9163731560777048348, guid: 8415df9d9bbbcbf45a4862c76e6dcee6, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -36464,7 +36912,7 @@ GameObject:
   - component: {fileID: 1433756259}
   - component: {fileID: 1433756258}
   m_Layer: 8
-  m_Name: PostBoxTop_01 (1)
+  m_Name: PostBoxTop_06
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -36671,7 +37119,7 @@ GameObject:
   - component: {fileID: 1436927357}
   - component: {fileID: 1436927356}
   m_Layer: 0
-  m_Name: PointLight_01 (20)
+  m_Name: PointLight_30
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -37090,7 +37538,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8771091787928289351, guid: 210c4246ef4a0294280cd90d1018ccab, type: 3}
       propertyPath: m_Name
-      value: SM_Prop_CardboardFloor_01a (2)
+      value: CardboardFloor_06
+      objectReference: {fileID: 0}
+    - target: {fileID: 3031609220515429044, guid: 210c4246ef4a0294280cd90d1018ccab, type: 3}
+      propertyPath: m_Name
+      value: Cardboard_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 3326940248762598266, guid: 210c4246ef4a0294280cd90d1018ccab, type: 3}
+      propertyPath: m_Name
+      value: Cardboard_02
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -37224,7 +37680,7 @@ GameObject:
   - component: {fileID: 1451391483}
   - component: {fileID: 1451391482}
   m_Layer: 0
-  m_Name: PointLight_01 (10)
+  m_Name: PointLight_20
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -37424,7 +37880,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 75c48182cc6d94244acc8445cb42bf14, type: 2}
     - target: {fileID: 919132149155446097, guid: d4afdb212d09c9243989933c7d1f3f8e, type: 3}
       propertyPath: m_Name
-      value: SM_Prop_ParkBench_01a (2)
+      value: ParkBench_07
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: d4afdb212d09c9243989933c7d1f3f8e, type: 3}
       propertyPath: m_Layer
@@ -37701,7 +38157,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9163731560777048348, guid: 8415df9d9bbbcbf45a4862c76e6dcee6, type: 3}
       propertyPath: m_Name
-      value: SM_Prop_TrashPileLarge_01a (9)
+      value: TrashPileLarge_10
+      objectReference: {fileID: 0}
+    - target: {fileID: 9163731560777048348, guid: 8415df9d9bbbcbf45a4862c76e6dcee6, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -37934,7 +38394,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8812403953758058297, guid: 00d7487cb45cb8f43a0805a15963df3e, type: 3}
       propertyPath: m_Name
-      value: PF_Boss
+      value: MafiaBoss_01
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -38161,7 +38621,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8771091787928289351, guid: 5faaa3216527b2e4788c750023c5750d, type: 3}
       propertyPath: m_Name
-      value: OldBuilding01_04 (5)
+      value: OldBuilding01_27
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -38252,7 +38712,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8342371458081184658, guid: d8388d9136183d343bd4ddc0402e175f, type: 3}
       propertyPath: m_Name
-      value: PF_Prop_OilDrum_01a (14)
+      value: OilDrum_28
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -38340,7 +38800,7 @@ GameObject:
   - component: {fileID: 1503739578}
   - component: {fileID: 1503739577}
   m_Layer: 0
-  m_Name: PointLight_01 (4)
+  m_Name: PointLight_14
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -38510,7 +38970,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9163731560777048348, guid: 8415df9d9bbbcbf45a4862c76e6dcee6, type: 3}
       propertyPath: m_Name
-      value: SM_Prop_TrashPileLarge_01a (11)
+      value: TrashPileLarge_12
+      objectReference: {fileID: 0}
+    - target: {fileID: 9163731560777048348, guid: 8415df9d9bbbcbf45a4862c76e6dcee6, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -39000,7 +39464,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8771091787928289351, guid: e66b1b479530e014b979e7fe309e71a3, type: 3}
       propertyPath: m_Name
-      value: SM_Prop_TrashBin_01a
+      value: TrashBin_02
+      objectReference: {fileID: 0}
+    - target: {fileID: -678909663146211545, guid: e66b1b479530e014b979e7fe309e71a3, type: 3}
+      propertyPath: m_Name
+      value: BinBody
+      objectReference: {fileID: 0}
+    - target: {fileID: 2780794281283562105, guid: e66b1b479530e014b979e7fe309e71a3, type: 3}
+      propertyPath: m_Name
+      value: BinHandle
+      objectReference: {fileID: 0}
+    - target: {fileID: 2895422971990724085, guid: e66b1b479530e014b979e7fe309e71a3, type: 3}
+      propertyPath: m_Name
+      value: RecycleLabel
+      objectReference: {fileID: 0}
+    - target: {fileID: 6475036041665708925, guid: e66b1b479530e014b979e7fe309e71a3, type: 3}
+      propertyPath: m_Name
+      value: LidLabel
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -39163,7 +39643,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: d0e8faa9aa0f9a3418e1f6152dd93089, type: 2}
     - target: {fileID: 919132149155446097, guid: 377ea432a6a252d4084debc7ca735d37, type: 3}
       propertyPath: m_Name
-      value: SK_Gunman (3)
+      value: Gunman_04
       objectReference: {fileID: 0}
     - target: {fileID: 5362880839058088821, guid: 377ea432a6a252d4084debc7ca735d37, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
@@ -39294,7 +39774,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4092984304417332890, guid: def7a44a9e7684f4ab8409a0568809fc, type: 3}
       propertyPath: m_Name
-      value: PF_Prop_Container_01a (3)
+      value: Container_04
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -39546,7 +40026,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7449782648777001352, guid: 59daa8228c4ecf041968b91456682f0e, type: 3}
       propertyPath: m_Name
-      value: SM_Prop_RockWall_01a (9)
+      value: RockWall_28
       objectReference: {fileID: 0}
     - target: {fileID: 7449782648777001352, guid: 59daa8228c4ecf041968b91456682f0e, type: 3}
       propertyPath: m_Layer
@@ -39596,7 +40076,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1547430364}
   m_Layer: 0
-  m_Name: NPCs05
+  m_Name: NPC05
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -39678,7 +40158,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7449782648777001352, guid: 59daa8228c4ecf041968b91456682f0e, type: 3}
       propertyPath: m_Name
-      value: SM_Prop_RockWall_01a (11)
+      value: RockWall_30
       objectReference: {fileID: 0}
     - target: {fileID: 7449782648777001352, guid: 59daa8228c4ecf041968b91456682f0e, type: 3}
       propertyPath: m_Layer
@@ -39733,8 +40213,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.4, y: 1, z: 2}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 0.47562572, y: 1.114951, z: 2}
+  m_Center: {x: 0.037813053, y: -0.057475433, z: -2.993991e-13}
 --- !u!1001 &1552282039
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -39805,7 +40285,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8771091787928289351, guid: 5faaa3216527b2e4788c750023c5750d, type: 3}
       propertyPath: m_Name
-      value: OldBuilding01_05 (3)
+      value: OldBuilding01_30
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -39896,7 +40376,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4092984304417332890, guid: def7a44a9e7684f4ab8409a0568809fc, type: 3}
       propertyPath: m_Name
-      value: PF_Prop_Container_01a (2)
+      value: Container_03
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -40216,7 +40696,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 698023810544783315, guid: d9e4f8f8ea31eff46b021e20fcc5008b, type: 3}
       propertyPath: m_Name
-      value: PF_Prop_WoodenPallet_01a (10)
+      value: WoodenPallet_22
       objectReference: {fileID: 0}
     - target: {fileID: 7915063437066982308, guid: d9e4f8f8ea31eff46b021e20fcc5008b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -40773,7 +41253,7 @@ GameObject:
   - component: {fileID: 1573224394}
   - component: {fileID: 1573224393}
   m_Layer: 0
-  m_Name: PointLight_01 (13)
+  m_Name: PointLight_23
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -41030,7 +41510,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8771091787928289351, guid: 5faaa3216527b2e4788c750023c5750d, type: 3}
       propertyPath: m_Name
-      value: OldBuilding01_05 (5)
+      value: OldBuilding01_32
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -41533,7 +42013,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8342371458081184658, guid: d8388d9136183d343bd4ddc0402e175f, type: 3}
       propertyPath: m_Name
-      value: PF_Prop_OilDrum_01a (16)
+      value: OilDrum_30
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -41594,7 +42074,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9118743881176823193, guid: fa6f5c6fe0c0036488596edfd5072c5d, type: 3}
       propertyPath: m_Name
-      value: StreetLamp_03 (3)
+      value: StreetLamp_08
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -42146,7 +42626,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6376390117566906871, guid: 6435411250f77e449812115676705bdd, type: 3}
       propertyPath: m_Name
-      value: SK_Outlow (2)
+      value: Outlaw_03
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -42257,7 +42737,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8771091787928289351, guid: 5faaa3216527b2e4788c750023c5750d, type: 3}
       propertyPath: m_Name
-      value: OldBuilding01_03 (3)
+      value: OldBuilding01_11
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -42417,7 +42897,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7449782648777001352, guid: ce481e0cd9d6f434ba741e7aab585ebc, type: 3}
       propertyPath: m_Name
-      value: OldBuilding04_02 (2)
+      value: OldBuilding04_06
       objectReference: {fileID: 0}
     - target: {fileID: 7449782648777001352, guid: ce481e0cd9d6f434ba741e7aab585ebc, type: 3}
       propertyPath: m_Layer
@@ -42512,7 +42992,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9163731560777048348, guid: 8415df9d9bbbcbf45a4862c76e6dcee6, type: 3}
       propertyPath: m_Name
-      value: SM_Prop_TrashPileLarge_01a (12)
+      value: TrashPileLarge_13
+      objectReference: {fileID: 0}
+    - target: {fileID: 9163731560777048348, guid: 8415df9d9bbbcbf45a4862c76e6dcee6, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -42706,7 +43190,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9118743881176823193, guid: fa6f5c6fe0c0036488596edfd5072c5d, type: 3}
       propertyPath: m_Name
-      value: StreetLamp_03 (6)
+      value: StreetLamp_11
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -42809,7 +43293,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7449782648777001352, guid: ce481e0cd9d6f434ba741e7aab585ebc, type: 3}
       propertyPath: m_Name
-      value: OldBuilding04_02 (3)
+      value: OldBuilding04_07
       objectReference: {fileID: 0}
     - target: {fileID: 7449782648777001352, guid: ce481e0cd9d6f434ba741e7aab585ebc, type: 3}
       propertyPath: m_Layer
@@ -43135,7 +43619,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8771091787928289351, guid: 5faaa3216527b2e4788c750023c5750d, type: 3}
       propertyPath: m_Name
-      value: OldBuilding01_08 (2)
+      value: OldBuilding01_35
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -43226,7 +43710,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -1410533004412215396, guid: 8c70cdcc19a2e27448acd5a573e7540f, type: 3}
       propertyPath: m_Name
-      value: SM_Prop_TrashBag_01a (1)
+      value: TrashBag_05
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -43317,7 +43801,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9118743881176823193, guid: fa6f5c6fe0c0036488596edfd5072c5d, type: 3}
       propertyPath: m_Name
-      value: StreetLamp_03 (2)
+      value: StreetLamp_07
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -43925,7 +44409,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -1609227233618061487, guid: 64a9d3a03d24ebb49b1c9b3cc56ee0ca, type: 3}
       propertyPath: m_Name
-      value: SM_Prop_OpenedCan_01a
+      value: OpenedCan_02
+      objectReference: {fileID: 0}
+    - target: {fileID: 4990818403181718676, guid: 64a9d3a03d24ebb49b1c9b3cc56ee0ca, type: 3}
+      propertyPath: m_Name
+      value: EmptyNode
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -44158,7 +44646,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 565395784611878288, guid: c6963b7c1804cb54fbce71cf67fda0ac, type: 3}
       propertyPath: m_Name
-      value: Dialogue_TwoNPCTalking
+      value: Dialogue_TwoNPCsTalk
       objectReference: {fileID: 0}
     - target: {fileID: 5999314408794196853, guid: c6963b7c1804cb54fbce71cf67fda0ac, type: 3}
       propertyPath: dialogue
@@ -44421,7 +44909,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7449782648777001352, guid: ce481e0cd9d6f434ba741e7aab585ebc, type: 3}
       propertyPath: m_Name
-      value: OldBuilding04_03 (2)
+      value: OldBuilding04_12
       objectReference: {fileID: 0}
     - target: {fileID: 7449782648777001352, guid: ce481e0cd9d6f434ba741e7aab585ebc, type: 3}
       propertyPath: m_Layer
@@ -44613,7 +45101,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 698023810544783315, guid: d9e4f8f8ea31eff46b021e20fcc5008b, type: 3}
       propertyPath: m_Name
-      value: PF_Prop_WoodenPallet_01a (7)
+      value: WoodenPallet_19
       objectReference: {fileID: 0}
     - target: {fileID: 7915063437066982308, guid: d9e4f8f8ea31eff46b021e20fcc5008b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -44813,7 +45301,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 698023810544783315, guid: d9e4f8f8ea31eff46b021e20fcc5008b, type: 3}
       propertyPath: m_Name
-      value: PF_Prop_WoodenPallet_01a (4)
+      value: WoodenPallet_16
       objectReference: {fileID: 0}
     - target: {fileID: 7915063437066982308, guid: d9e4f8f8ea31eff46b021e20fcc5008b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -45061,7 +45549,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 698023810544783315, guid: d9e4f8f8ea31eff46b021e20fcc5008b, type: 3}
       propertyPath: m_Name
-      value: PF_Prop_WoodenPallet_01a (14)
+      value: WoodenPallet_26
       objectReference: {fileID: 0}
     - target: {fileID: 7915063437066982308, guid: d9e4f8f8ea31eff46b021e20fcc5008b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -45806,7 +46294,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9163731560777048348, guid: 8415df9d9bbbcbf45a4862c76e6dcee6, type: 3}
       propertyPath: m_Name
-      value: SM_Prop_TrashPileLarge_01a (13)
+      value: TrashPileLarge_14
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -46158,7 +46646,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8771091787928289351, guid: 5faaa3216527b2e4788c750023c5750d, type: 3}
       propertyPath: m_Name
-      value: OldBuilding01_03 (1)
+      value: OldBuilding01_09
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -46626,7 +47114,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8342371458081184658, guid: d8388d9136183d343bd4ddc0402e175f, type: 3}
       propertyPath: m_Name
-      value: PF_Prop_OilDrum_01a (9)
+      value: OilDrum_23
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -47014,7 +47502,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 698023810544783315, guid: d9e4f8f8ea31eff46b021e20fcc5008b, type: 3}
       propertyPath: m_Name
-      value: PF_Prop_WoodenPallet_01a (9)
+      value: WoodenPallet_21
       objectReference: {fileID: 0}
     - target: {fileID: 7915063437066982308, guid: d9e4f8f8ea31eff46b021e20fcc5008b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -47486,7 +47974,7 @@ GameObject:
   - component: {fileID: 1846824274}
   - component: {fileID: 1846824273}
   m_Layer: 0
-  m_Name: PointLight_01 (12)
+  m_Name: PointLight_22
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -47835,7 +48323,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7449782648777001352, guid: 59daa8228c4ecf041968b91456682f0e, type: 3}
       propertyPath: m_Name
-      value: SM_Prop_RockWall_01a (3)
+      value: RockWall_22
       objectReference: {fileID: 0}
     - target: {fileID: 7449782648777001352, guid: 59daa8228c4ecf041968b91456682f0e, type: 3}
       propertyPath: m_Layer
@@ -48362,7 +48850,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9118743881176823193, guid: fa6f5c6fe0c0036488596edfd5072c5d, type: 3}
       propertyPath: m_Name
-      value: StreetLamp_03 (8)
+      value: StreetLamp_13
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -48785,7 +49273,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9163731560777048348, guid: 8415df9d9bbbcbf45a4862c76e6dcee6, type: 3}
       propertyPath: m_Name
-      value: SM_Prop_TrashPileLarge_01a (3)
+      value: TrashPileLarge_04
+      objectReference: {fileID: 0}
+    - target: {fileID: 9163731560777048348, guid: 8415df9d9bbbcbf45a4862c76e6dcee6, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -50106,7 +50598,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 698023810544783315, guid: d9e4f8f8ea31eff46b021e20fcc5008b, type: 3}
       propertyPath: m_Name
-      value: PF_Prop_WoodenPallet_01a (11)
+      value: WoodenPallet_23
       objectReference: {fileID: 0}
     - target: {fileID: 7915063437066982308, guid: d9e4f8f8ea31eff46b021e20fcc5008b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -50283,7 +50775,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8342371458081184658, guid: d8388d9136183d343bd4ddc0402e175f, type: 3}
       propertyPath: m_Name
-      value: PF_Prop_OilDrum_01a (1)
+      value: OilDrum_15
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -50474,7 +50966,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2393038710957747942, guid: 4f8aac98386d9854887bd109b34feffd, type: 3}
       propertyPath: m_Name
-      value: OldBuilding03_03 (2)
+      value: OldBuilding03_06
       objectReference: {fileID: 0}
     - target: {fileID: 2393038710957747942, guid: 4f8aac98386d9854887bd109b34feffd, type: 3}
       propertyPath: m_Layer
@@ -50660,7 +51152,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7449782648777001352, guid: 59daa8228c4ecf041968b91456682f0e, type: 3}
       propertyPath: m_Name
-      value: SM_Prop_RockWall_01a (14)
+      value: RockWall_33
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -50714,7 +51206,7 @@ GameObject:
   - component: {fileID: 1929324586}
   - component: {fileID: 1929324585}
   m_Layer: 0
-  m_Name: PointLight_01 (14)
+  m_Name: PointLight_24
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -50976,7 +51468,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8342371458081184658, guid: d8388d9136183d343bd4ddc0402e175f, type: 3}
       propertyPath: m_Name
-      value: PF_Prop_OilDrum_01a (17)
+      value: OilDrum_31
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -51059,7 +51551,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7449782648777001352, guid: 59daa8228c4ecf041968b91456682f0e, type: 3}
       propertyPath: m_Name
-      value: SM_Prop_RockWall_01a (19)
+      value: RockWall_38
       objectReference: {fileID: 0}
     - target: {fileID: 7449782648777001352, guid: 59daa8228c4ecf041968b91456682f0e, type: 3}
       propertyPath: m_Layer
@@ -51197,7 +51689,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 698023810544783315, guid: d9e4f8f8ea31eff46b021e20fcc5008b, type: 3}
       propertyPath: m_Name
-      value: PF_Prop_WoodenPallet_01a (16)
+      value: WoodenPallet_28
       objectReference: {fileID: 0}
     - target: {fileID: 7915063437066982308, guid: d9e4f8f8ea31eff46b021e20fcc5008b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -51294,7 +51786,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8342371458081184658, guid: d8388d9136183d343bd4ddc0402e175f, type: 3}
       propertyPath: m_Name
-      value: PF_Prop_OilDrum_01a (8)
+      value: OilDrum_22
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -51363,7 +51855,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8771091787928289351, guid: 780ef9092520d3144b33c8fc32e3989b, type: 3}
       propertyPath: m_Name
-      value: AirConditioner_05 (1)
+      value: AirConditioner_10
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -51775,7 +52267,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6376390117566906871, guid: 6435411250f77e449812115676705bdd, type: 3}
       propertyPath: m_Name
-      value: SK_Outlow (1)
+      value: Outlaw_02
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -51962,7 +52454,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7449782648777001352, guid: 59daa8228c4ecf041968b91456682f0e, type: 3}
       propertyPath: m_Name
-      value: SM_Prop_RockWall_01a
+      value: RockWall_19
       objectReference: {fileID: 0}
     - target: {fileID: 7449782648777001352, guid: 59daa8228c4ecf041968b91456682f0e, type: 3}
       propertyPath: m_Layer
@@ -52020,7 +52512,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3254264666982604603, guid: 539f68f5c11ed064480c5d2ce03d335c, type: 3}
       propertyPath: m_Name
-      value: PF_Wife
+      value: MafiaWife_01
       objectReference: {fileID: 0}
     - target: {fileID: 4416910681544195939, guid: 539f68f5c11ed064480c5d2ce03d335c, type: 3}
       propertyPath: m_LocalPosition.x
@@ -52779,7 +53271,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8342371458081184658, guid: d8388d9136183d343bd4ddc0402e175f, type: 3}
       propertyPath: m_Name
-      value: PF_Prop_OilDrum_01a (19)
+      value: OilDrum_33
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -53071,7 +53563,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7449782648777001352, guid: 59daa8228c4ecf041968b91456682f0e, type: 3}
       propertyPath: m_Name
-      value: SM_Prop_RockWall_01a (5)
+      value: RockWall_24
       objectReference: {fileID: 0}
     - target: {fileID: 7449782648777001352, guid: 59daa8228c4ecf041968b91456682f0e, type: 3}
       propertyPath: m_Layer
@@ -53173,7 +53665,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7449782648777001352, guid: ce481e0cd9d6f434ba741e7aab585ebc, type: 3}
       propertyPath: m_Name
-      value: OldBuilding04_02 (5)
+      value: OldBuilding04_09
       objectReference: {fileID: 0}
     - target: {fileID: 7449782648777001352, guid: ce481e0cd9d6f434ba741e7aab585ebc, type: 3}
       propertyPath: m_Layer
@@ -53617,7 +54109,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8342371458081184658, guid: d8388d9136183d343bd4ddc0402e175f, type: 3}
       propertyPath: m_Name
-      value: PF_Prop_OilDrum_01a (15)
+      value: OilDrum_29
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -53725,7 +54217,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8771091787928289351, guid: 5faaa3216527b2e4788c750023c5750d, type: 3}
       propertyPath: m_Name
-      value: OldBuilding01_04 (3)
+      value: OldBuilding01_25
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -54197,7 +54689,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 3a5e56fb87dfc66498fa3ca9c0dcfb48, type: 2}
     - target: {fileID: 919132149155446097, guid: 03f1a54be250d3b409c9f5042f6c0891, type: 3}
       propertyPath: m_Name
-      value: SM_Prop_TrashCan_02a
+      value: TrashCan_04
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -54729,7 +55221,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7449782648777001352, guid: ce481e0cd9d6f434ba741e7aab585ebc, type: 3}
       propertyPath: m_Name
-      value: OldBuilding04_02 (1)
+      value: OldBuilding04_05
       objectReference: {fileID: 0}
     - target: {fileID: 7449782648777001352, guid: ce481e0cd9d6f434ba741e7aab585ebc, type: 3}
       propertyPath: m_Layer
@@ -55162,7 +55654,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7449782648777001352, guid: 59daa8228c4ecf041968b91456682f0e, type: 3}
       propertyPath: m_Name
-      value: SM_Prop_RockWall_01a (13)
+      value: RockWall_32
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -55248,7 +55740,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8342371458081184658, guid: d8388d9136183d343bd4ddc0402e175f, type: 3}
       propertyPath: m_Name
-      value: PF_Prop_OilDrum_01a (22)
+      value: OilDrum_36
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -55875,7 +56367,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 698023810544783315, guid: d9e4f8f8ea31eff46b021e20fcc5008b, type: 3}
       propertyPath: m_Name
-      value: PF_Prop_WoodenPallet_01a
+      value: WoodenPallet_12
       objectReference: {fileID: 0}
     - target: {fileID: 7915063437066982308, guid: d9e4f8f8ea31eff46b021e20fcc5008b, type: 3}
       propertyPath: m_LocalScale.x
@@ -56102,7 +56594,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8771091787928289351, guid: 5faaa3216527b2e4788c750023c5750d, type: 3}
       propertyPath: m_Name
-      value: OldBuilding01_04 (4)
+      value: OldBuilding01_26
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -56193,7 +56685,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9163731560777048348, guid: 8415df9d9bbbcbf45a4862c76e6dcee6, type: 3}
       propertyPath: m_Name
-      value: SM_Prop_TrashPileLarge_01a (2)
+      value: TrashPileLarge_03
+      objectReference: {fileID: 0}
+    - target: {fileID: 9163731560777048348, guid: 8415df9d9bbbcbf45a4862c76e6dcee6, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -56296,7 +56792,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8771091787928289351, guid: 5faaa3216527b2e4788c750023c5750d, type: 3}
       propertyPath: m_Name
-      value: OldBuilding01_03 (12)
+      value: OldBuilding01_20
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -56399,7 +56895,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9163731560777048348, guid: 8415df9d9bbbcbf45a4862c76e6dcee6, type: 3}
       propertyPath: m_Name
-      value: SM_Prop_TrashPileLarge_01a (15)
+      value: TrashPileLarge_16
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -56486,7 +56982,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8342371458081184658, guid: d8388d9136183d343bd4ddc0402e175f, type: 3}
       propertyPath: m_Name
-      value: PF_Prop_OilDrum_01a (5)
+      value: OilDrum_19
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -56605,7 +57101,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9163731560777048348, guid: 8415df9d9bbbcbf45a4862c76e6dcee6, type: 3}
       propertyPath: m_Name
-      value: SM_Prop_TrashPileLarge_01a (17)
+      value: TrashPileLarge_18
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -56764,7 +57260,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8342371458081184658, guid: d8388d9136183d343bd4ddc0402e175f, type: 3}
       propertyPath: m_Name
-      value: PF_Prop_OilDrum_01a (11)
+      value: OilDrum_25
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

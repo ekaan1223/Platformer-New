@@ -7,14 +7,37 @@ using UnityEngine.SceneManagement; // gives us SceneManager, to load the next sc
 // Shows the good or the bad ending after the boss is defeated, then loads the next scene.
 // Hook "Play" into the On Defeated event of BossRoundFight (and leave its Next Scene Name empty).
 //
-// Good ending: the player collected at least "Good Ending Memories" main memories in the levels before. Otherwise: bad ending.
+// Good ending: the player collected every memory in the "Needed For Good Ending" list. One missing = bad ending.
+// Afterwards the game goes back to the start screen (Fallback Scene).
 // The two screens are normal UI objects with a CanvasGroup. Edit their texts on the text objects in the scene.
+
+// The memories one level must give for the good ending (one element of the list in the Inspector).
+[System.Serializable] // lets Unity show it in the Inspector
+public class LevelMemories
+{
+    public string sceneName;         // the level: the exact name of its scene
+    [Min(0)] public int smallMemories; // how many small memories the player needs there
+    public bool mainMemory;          // on = the main memory is needed too
+
+    public LevelMemories(string sceneName, int smallMemories, bool mainMemory)
+    {
+        this.sceneName = sceneName;
+        this.smallMemories = smallMemories;
+        this.mainMemory = mainMemory;
+    }
+}
 
 public class BossEnding : MonoBehaviour // MonoBehaviour = a script Unity can put on an object
 {
     [Header("Which ending")]
-    [Tooltip("This many main memories (or more) give the good ending.")]
-    [SerializeField, Min(0)] private int goodEndingMemories = 2;
+    [Tooltip("Every memory in this list is needed for the good ending. The Boss Level has 2 small memories and no main one.")]
+    [SerializeField] private LevelMemories[] neededForGoodEnding =
+    {
+        new LevelMemories("Level01", 3, true),
+        new LevelMemories("Level02", 3, true),
+        new LevelMemories("Level03", 3, true),
+        new LevelMemories("BossLevel", 2, false)
+    };
 
     [Header("Screens")]
     [SerializeField] private CanvasGroup goodScreen;
@@ -61,9 +84,27 @@ public class BossEnding : MonoBehaviour // MonoBehaviour = a script Unity can pu
         StartCoroutine(PlayEnding());
     }
 
+    // True if every memory in the list was collected.
+    private bool HasEveryMemory()
+    {
+        bool complete = true;
+        for (int i = 0; i < neededForGoodEnding.Length; i++)
+        {
+            LevelMemories level = neededForGoodEnding[i];
+            int small = MemoryProgressStore.CountSmallCollected(level.sceneName);
+            bool main = MemoryProgressStore.IsMainCollected(level.sceneName);
+
+            if (Application.isEditor) Debug.Log("Ending: " + level.sceneName + " small " + small + "/" + level.smallMemories + ", main memory: " + main, this);
+
+            if (small < level.smallMemories) complete = false;    // a small memory is missing
+            if (level.mainMemory && !main) complete = false;      // the main memory is missing
+        }
+        return complete;
+    }
+
     private IEnumerator PlayEnding()
     {
-        bool good = MemoryProgressStore.MainCollectedCount >= goodEndingMemories;
+        bool good = HasEveryMemory();
         yield return new WaitForSeconds(delaySeconds);
 
         if (player != null) player.enabled = false; // no more moving
@@ -102,6 +143,8 @@ public class BossEnding : MonoBehaviour // MonoBehaviour = a script Unity can pu
             yield break;
         }
         GamePause.ResetAll(); // the next scene must not start frozen
+        Cursor.lockState = CursorLockMode.None; // free the mouse, so the start screen's buttons can be clicked
+        Cursor.visible = true;
         SceneManager.LoadScene(sceneName);
     }
 }
