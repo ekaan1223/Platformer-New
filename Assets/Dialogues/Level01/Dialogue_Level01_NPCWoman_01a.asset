@@ -17,29 +17,29 @@ MonoBehaviour:
     border: {fileID: 0}
     speakerName: Woman
     text: '"I do not even have a single copper to my name."'
-    voiceLine: {fileID: 0}
-    secondsOnScreen: 5
+    voiceLine: {fileID: 8300000, guid: 8a495cf1ae1c7d449baca69d897bca80, type: 3}
+    secondsOnScreen: 2
   - portrait: {fileID: 21300000, guid: c6ba06507fb42914eae2d7d85e69148a, type: 3}
     border: {fileID: 0}
     speakerName: Ellis
     text: '"Might you know where my friend has gone?"'
-    voiceLine: {fileID: 0}
-    secondsOnScreen: 5
+    voiceLine: {fileID: 8300000, guid: 8a495cf1ae1c7d449baca69d897bca80, type: 3}
+    secondsOnScreen: 2
   - portrait: {fileID: 0}
     border: {fileID: 0}
     speakerName: Woman
-    text: '".."'
-    voiceLine: {fileID: 0}
-    secondsOnScreen: 5
+    text: '"..."'
+    voiceLine: {fileID: 8300000, guid: 8a495cf1ae1c7d449baca69d897bca80, type: 3}
+    secondsOnScreen: 2
   - portrait: {fileID: 21300000, guid: 0e8ecab24e387cb4cb22a83f2ac08c9f, type: 3}
     border: {fileID: 0}
     speakerName: Ellis
     text: '"...ma''am?" '
-    voiceLine: {fileID: 0}
-    secondsOnScreen: 5
+    voiceLine: {fileID: 8300000, guid: 8a495cf1ae1c7d449baca69d897bca80, type: 3}
+    secondsOnScreen: 2
   - portrait: {fileID: 21300000, guid: c6ba06507fb42914eae2d7d85e69148a, type: 3}
     border: {fileID: 0}
     speakerName: Ellis
     text: ("Why will they not answer?")
-    voiceLine: {fileID: 0}
-    secondsOnScreen: 5
+    voiceLine: {fileID: 8300000, guid: 8a495cf1ae1c7d449baca69d897bca80, type: 3}
+    secondsOnScreen: 2

@@ -17,5 +17,5 @@ MonoBehaviour:
     border: {fileID: 0}
     speakerName: Ellis
     text: '"I can''t reach this memory yet... I need to find the other 3 first."'
-    voiceLine: {fileID: 0}
+    voiceLine: {fileID: 8300000, guid: 8a495cf1ae1c7d449baca69d897bca80, type: 3}
     secondsOnScreen: 0

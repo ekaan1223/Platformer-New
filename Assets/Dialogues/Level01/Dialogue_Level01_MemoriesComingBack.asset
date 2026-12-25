@@ -18,17 +18,17 @@ MonoBehaviour:
     speakerName: Ellis
     text: '"Memories keep coming back to me... yet I cannot even be certain they
       are true."'
-    voiceLine: {fileID: 0}
+    voiceLine: {fileID: 8300000, guid: 8a495cf1ae1c7d449baca69d897bca80, type: 3}
     secondsOnScreen: 3
   - portrait: {fileID: 21300000, guid: c6ba06507fb42914eae2d7d85e69148a, type: 3}
     border: {fileID: 0}
     speakerName: Ellis
     text: '"I need to find Violet right away and ask her about all of this."'
-    voiceLine: {fileID: 0}
+    voiceLine: {fileID: 8300000, guid: 8a495cf1ae1c7d449baca69d897bca80, type: 3}
     secondsOnScreen: 3
   - portrait: {fileID: 21300000, guid: c6ba06507fb42914eae2d7d85e69148a, type: 3}
     border: {fileID: 0}
     speakerName: Ellis
     text: '"I am sure she misses me as well."'
-    voiceLine: {fileID: 0}
+    voiceLine: {fileID: 8300000, guid: 8a495cf1ae1c7d449baca69d897bca80, type: 3}
     secondsOnScreen: 3

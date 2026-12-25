@@ -16,12 +16,18 @@ MonoBehaviour:
   - portrait: {fileID: 21300000, guid: 2d8bd438389c8ea4998c7da7d539a510, type: 3}
     border: {fileID: 0}
     speakerName: Violet
-    text: '"I don''t want him!"'
-    voiceLine: {fileID: 0}
-    secondsOnScreen: 3
+    text: '"Ugh, I do not want Ellis sitting here. It ruins the view."'
+    voiceLine: {fileID: 8300000, guid: 8a495cf1ae1c7d449baca69d897bca80, type: 3}
+    secondsOnScreen: 2
   - portrait: {fileID: 21300000, guid: c6ba06507fb42914eae2d7d85e69148a, type: 3}
     border: {fileID: 0}
     speakerName: Ellis
-    text: '"But i... i was your best friend..." '
-    voiceLine: {fileID: 0}
-    secondsOnScreen: 3
+    text: '"When she moved me, I thought our game was over."'
+    voiceLine: {fileID: 8300000, guid: 8a495cf1ae1c7d449baca69d897bca80, type: 3}
+    secondsOnScreen: 2
+  - portrait: {fileID: 21300000, guid: c6ba06507fb42914eae2d7d85e69148a, type: 3}
+    border: {fileID: 0}
+    speakerName: Ellis
+    text: '"Did she not truly want me? I do not recall her ever saying such a thing."'
+    voiceLine: {fileID: 8300000, guid: 8a495cf1ae1c7d449baca69d897bca80, type: 3}
+    secondsOnScreen: 2

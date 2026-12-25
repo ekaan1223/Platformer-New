@@ -17,17 +17,17 @@ MonoBehaviour:
     border: {fileID: 0}
     speakerName: Violet
     text: '"Ellis shouldn''t be there. It''s not his chair!"'
-    voiceLine: {fileID: 0}
-    secondsOnScreen: 3
+    voiceLine: {fileID: 8300000, guid: 8a495cf1ae1c7d449baca69d897bca80, type: 3}
+    secondsOnScreen: 2
   - portrait: {fileID: 21300000, guid: c6ba06507fb42914eae2d7d85e69148a, type: 3}
     border: {fileID: 0}
     speakerName: Ellis
-    text: '"Is that not what she said?"'
-    voiceLine: {fileID: 0}
-    secondsOnScreen: 3
-  - portrait: {fileID: 21300000, guid: c6ba06507fb42914eae2d7d85e69148a, type: 3}
+    text: '"Did I just hear Violet''s voice? She must be nearby?"'
+    voiceLine: {fileID: 8300000, guid: 8a495cf1ae1c7d449baca69d897bca80, type: 3}
+    secondsOnScreen: 2
+  - portrait: {fileID: 21300000, guid: 0e8ecab24e387cb4cb22a83f2ac08c9f, type: 3}
     border: {fileID: 0}
     speakerName: Ellis
-    text: '"I probably heard wrong, yes..."'
-    voiceLine: {fileID: 0}
-    secondsOnScreen: 3
+    text: '"Violet!!!"'
+    voiceLine: {fileID: 8300000, guid: 8a495cf1ae1c7d449baca69d897bca80, type: 3}
+    secondsOnScreen: 2

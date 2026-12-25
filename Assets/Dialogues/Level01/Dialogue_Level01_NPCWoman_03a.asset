@@ -18,5 +18,11 @@ MonoBehaviour:
     speakerName: Woman
     text: '"I beg of you, please help us; my husband is without work, and I can no
       longer walk."'
-    voiceLine: {fileID: 0}
+    voiceLine: {fileID: 8300000, guid: 8a495cf1ae1c7d449baca69d897bca80, type: 3}
+    secondsOnScreen: 2
+  - portrait: {fileID: 21300000, guid: c6ba06507fb42914eae2d7d85e69148a, type: 3}
+    border: {fileID: 0}
+    speakerName: Ellis
+    text: '"How may I assist you, madam?"'
+    voiceLine: {fileID: 8300000, guid: 8a495cf1ae1c7d449baca69d897bca80, type: 3}
     secondsOnScreen: 2

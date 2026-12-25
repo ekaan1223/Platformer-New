@@ -17,5 +17,5 @@ MonoBehaviour:
     border: {fileID: 0}
     speakerName: Ellis
     text: '"I wonder if I can jump across over this pile of trash?"'
-    voiceLine: {fileID: 0}
-    secondsOnScreen: 3
+    voiceLine: {fileID: 8300000, guid: 8a495cf1ae1c7d449baca69d897bca80, type: 3}
+    secondsOnScreen: 2

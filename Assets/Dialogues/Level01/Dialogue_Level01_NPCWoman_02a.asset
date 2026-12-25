@@ -17,29 +17,29 @@ MonoBehaviour:
     border: {fileID: 0}
     speakerName: Woman
     text: '"How I wish I had their fortune..."'
-    voiceLine: {fileID: 0}
-    secondsOnScreen: 5
+    voiceLine: {fileID: 8300000, guid: 8a495cf1ae1c7d449baca69d897bca80, type: 3}
+    secondsOnScreen: 2
   - portrait: {fileID: 0}
     border: {fileID: 0}
     speakerName: Woman
     text: '"At least my children would go to sleep warm and fed."'
-    voiceLine: {fileID: 0}
-    secondsOnScreen: 5
+    voiceLine: {fileID: 8300000, guid: 8a495cf1ae1c7d449baca69d897bca80, type: 3}
+    secondsOnScreen: 2
   - portrait: {fileID: 21300000, guid: 0e8ecab24e387cb4cb22a83f2ac08c9f, type: 3}
     border: {fileID: 0}
     speakerName: Ellis
     text: '"Is there anything I might do to help?"'
-    voiceLine: {fileID: 0}
-    secondsOnScreen: 5
+    voiceLine: {fileID: 8300000, guid: 8a495cf1ae1c7d449baca69d897bca80, type: 3}
+    secondsOnScreen: 2
   - portrait: {fileID: 0}
     border: {fileID: 0}
     speakerName: Woman
     text: '"..."'
-    voiceLine: {fileID: 0}
-    secondsOnScreen: 5
+    voiceLine: {fileID: 8300000, guid: 8a495cf1ae1c7d449baca69d897bca80, type: 3}
+    secondsOnScreen: 2
   - portrait: {fileID: 21300000, guid: 0e8ecab24e387cb4cb22a83f2ac08c9f, type: 3}
     border: {fileID: 0}
     speakerName: Ellis
     text: '"...sorry?" '
-    voiceLine: {fileID: 0}
-    secondsOnScreen: 5
+    voiceLine: {fileID: 8300000, guid: 8a495cf1ae1c7d449baca69d897bca80, type: 3}
+    secondsOnScreen: 2
