@@ -119,6 +119,14 @@ public class PlayerSwordAttack : MonoBehaviour // MonoBehaviour = a script Unity
             return;
         }
 
+        // A conversation is on screen: no attacking. The left click or J must not swing the sword while reading.
+        if (DialoguePlayer.Current != null && DialoguePlayer.Current.IsConversationShowing)
+        {
+            if (IsAttacking) EndAttack(); // a swing that was going on when the conversation started stops
+            player.ClearAttackPress();    // throw the click away, so it doesn't swing the moment the conversation ends
+            return;
+        }
+
         if (phase == AttackPhase.Idle) // no swing yet: see if the player clicked
         {
             if (hitStunRemaining > 0f) // still playing the Hit animation: no attacking

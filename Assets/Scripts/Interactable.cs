@@ -158,7 +158,7 @@ public class Interactable : MonoBehaviour // MonoBehaviour = a script Unity can 
     {
         if (prompt == null || IsUsedUp()) return;             // no prompt, or nothing left to interact with
         if (DialoguePlayer.Current == null) return;           // no dialogue UI in the scene: nowhere to show it
-        DialoguePlayer.Current.Play(prompt, false, promptShowsBorder); // show it (false = never freeze the game for a prompt)
+        DialoguePlayer.Current.Play(prompt, false, promptShowsBorder, true); // show it (false = never freeze the game for a prompt, true = it is a prompt: attacking stays allowed)
     }
 
     // Stops this object's sound and closes its text, if they are still going. Used when the player walks away.

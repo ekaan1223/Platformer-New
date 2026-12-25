@@ -710,6 +710,9 @@ public class EnemyAI : MonoBehaviour // MonoBehaviour = a script Unity can put o
 
     private void TryDamagePlayer()
     {
+        // A conversation is on screen: the player can't attack then (see PlayerSwordAttack), so our touch doesn't hurt either.
+        if (DialoguePlayer.Current != null && DialoguePlayer.Current.IsConversationShowing) return;
+
         if (playerHealth == null || damageCooldownRemaining > 0f || !IsTouchingPlayer()) return;
 
         if (stompable != null && stompable.IsBeingStomped(playerCollider.bounds)) return; // a stomp, not a touch (Stompable decides)

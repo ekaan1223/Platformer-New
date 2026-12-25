@@ -84,6 +84,13 @@ public class EnemyWeaponAttack : MonoBehaviour // MonoBehaviour = a script Unity
         if (cooldownRemaining > 0f) cooldownRemaining -= Time.deltaTime; // count down the wait between attacks
         if (hitStunRemaining > 0f) hitStunRemaining -= Time.deltaTime;   // count down the Hit animation
 
+        // A conversation is on screen: the player can't attack then (see PlayerSwordAttack), so we don't attack either.
+        if (DialoguePlayer.Current != null && DialoguePlayer.Current.IsConversationShowing)
+        {
+            if (phase != AttackPhase.Ready) StopAttack(); // a swing that was going on when the conversation started stops
+            return;
+        }
+
         if (phase == AttackPhase.Ready) // not attacking: see if the player is close enough
         {
             if (cooldownRemaining <= 0f && hitStunRemaining <= 0f && IsPlayerInRange()) StartAttack();

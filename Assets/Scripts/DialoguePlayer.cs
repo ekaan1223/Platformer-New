@@ -37,6 +37,14 @@ public class DialoguePlayer : MonoBehaviour // MonoBehaviour = a script Unity ca
     public bool IsPlaying { get; private set; } // true while a conversation is on screen
     public DialogueData CurrentDialogue { get; private set; } // the conversation on screen right now (null = none). Interactable reads it
 
+    // True while a real conversation is on screen. A small "Press E" prompt (Interactable) does not count.
+    // PlayerSwordAttack, EnemyWeaponAttack and EnemyAI read it: nobody hurts anybody during a conversation.
+    public bool IsConversationShowing
+    {
+        get { return IsPlaying && !isPrompt; }
+    }
+
+    private bool isPrompt;          // true if what is on screen is only a "Press E" prompt (set in Play)
     private bool pausedTheGame;     // true if the conversation on screen froze the game (so Finish knows to unfreeze it)
     private bool showBorder = true; // false = the border stays hidden for the whole conversation (set in Play)
     private bool voicePausedByMenu; // true while the pause menu has paused the voice line (so it can carry on afterwards)
@@ -82,11 +90,13 @@ public class DialoguePlayer : MonoBehaviour // MonoBehaviour = a script Unity ca
 
     // Starts a conversation. Called by DialogueTrigger and Interactable. Returns false if another one is already playing.
     // showBorder = false hides the border for the whole conversation (left out = true, the border shows as usual).
-    public bool Play(DialogueData dialogue, bool pauseGame, bool showBorder = true)
+    // isPrompt = true means it is only a "Press E" prompt, so the player may keep attacking.
+    public bool Play(DialogueData dialogue, bool pauseGame, bool showBorder = true, bool isPrompt = false)
     {
         if (IsPlaying || dialogue == null) return false; // busy, or nothing to play
 
         this.showBorder = showBorder; // remember it for ShowLine ("this." = our field, not the parameter with the same name)
+        this.isPrompt = isPrompt;     // remember it for IsConversationShowing
 
         StartCoroutine(PlayRoutine(dialogue, pauseGame)); // play the lines over the next frames
         return true;
